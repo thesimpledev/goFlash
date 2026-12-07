@@ -1,0 +1,33 @@
+{
+  "title": "unicode/utf16",
+  "cards": [
+    {
+      "front": "unicode/utf16.AppendRune",
+      "back": "func AppendRune(a []uint16, r rune) []uint16\n\nAppendRune appends the UTF-16 encoding of the Unicode code point r to the end of p and returns the extended buffer."
+    },
+    {
+      "front": "unicode/utf16.Decode",
+      "back": "func Decode(s []uint16) []rune\n\nDecode returns the Unicode code point sequence represented by the UTF-16 encoding s."
+    },
+    {
+      "front": "unicode/utf16.DecodeRune",
+      "back": "func DecodeRune(r1, r2 rune) rune\n\nDecodeRune returns the UTF-16 decoding of a surrogate pair."
+    },
+    {
+      "front": "unicode/utf16.Encode",
+      "back": "func Encode(s []rune) []uint16\n\nEncode returns the UTF-16 encoding of the Unicode code point sequence s."
+    },
+    {
+      "front": "unicode/utf16.EncodeRune",
+      "back": "func EncodeRune(r rune) (r1, r2 rune)\n\nEncodeRune returns the UTF-16 surrogate pair r1, r2 for the given rune."
+    },
+    {
+      "front": "unicode/utf16.IsSurrogate",
+      "back": "func IsSurrogate(r rune) bool\n\nIsSurrogate reports whether the specified Unicode code point can appear in a surrogate pair."
+    },
+    {
+      "front": "unicode/utf16.RuneLen",
+      "back": "func RuneLen(r rune) int\n\nRuneLen returns the number of 16-bit words in the UTF-16 encoding of the rune."
+    }
+  ]
+}

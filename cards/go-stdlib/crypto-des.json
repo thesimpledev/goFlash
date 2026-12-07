@@ -1,0 +1,13 @@
+{
+  "title": "crypto/des",
+  "cards": [
+    {
+      "front": "crypto/des.NewCipher",
+      "back": "func NewCipher(key []byte) (cipher.Block, error)\n\nNewCipher creates and returns a new cipher.Block."
+    },
+    {
+      "front": "crypto/des.NewTripleDESCipher",
+      "back": "func NewTripleDESCipher(key []byte) (cipher.Block, error)\n\nNewTripleDESCipher creates and returns a new cipher.Block."
+    }
+  ]
+}

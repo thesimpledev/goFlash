@@ -1,0 +1,29 @@
+{
+  "title": "hash/crc32",
+  "cards": [
+    {
+      "front": "hash/crc32.Checksum",
+      "back": "func Checksum(data []byte, tab *Table) uint32\n\nChecksum returns the CRC-32 checksum of data using the polynomial represented by the Table."
+    },
+    {
+      "front": "hash/crc32.ChecksumIEEE",
+      "back": "func ChecksumIEEE(data []byte) uint32\n\nChecksumIEEE returns the CRC-32 checksum of data using the IEEE polynomial."
+    },
+    {
+      "front": "hash/crc32.MakeTable",
+      "back": "func MakeTable(poly uint32) *Table\n\nMakeTable returns a Table constructed from the specified polynomial."
+    },
+    {
+      "front": "hash/crc32.New",
+      "back": "func New(tab *Table) hash.Hash32\n\nNew creates a new hash.Hash32 computing the CRC-32 checksum using the polynomial represented by the Table."
+    },
+    {
+      "front": "hash/crc32.NewIEEE",
+      "back": "func NewIEEE() hash.Hash32\n\nNewIEEE creates a new hash.Hash32 computing the CRC-32 checksum using the IEEE polynomial."
+    },
+    {
+      "front": "hash/crc32.Update",
+      "back": "func Update(crc uint32, tab *Table, p []byte) uint32\n\nUpdate returns the result of adding the bytes in p to the crc."
+    }
+  ]
+}

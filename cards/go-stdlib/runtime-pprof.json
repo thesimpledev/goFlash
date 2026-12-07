@@ -1,0 +1,53 @@
+{
+  "title": "runtime/pprof",
+  "cards": [
+    {
+      "front": "runtime/pprof.Do",
+      "back": "func Do(ctx context.Context, labels LabelSet, f func(context.Context))\n\nDo calls f with a copy of the parent context with the given labels added to the parent's label map."
+    },
+    {
+      "front": "runtime/pprof.ForLabels",
+      "back": "func ForLabels(ctx context.Context, f func(key, value string) bool)\n\nForLabels invokes f with each label set on the context."
+    },
+    {
+      "front": "runtime/pprof.Label",
+      "back": "func Label(ctx context.Context, key string) (string, bool)\n\nLabel returns the value of the label with the given key on ctx, and a boolean indicating whether that label exists."
+    },
+    {
+      "front": "runtime/pprof.Labels",
+      "back": "func Labels(args ...string) LabelSet\n\nLabels takes an even number of strings representing key-value pairs and makes a LabelSet containing them."
+    },
+    {
+      "front": "runtime/pprof.Lookup",
+      "back": "func Lookup(name string) *Profile\n\nLookup returns the profile with the given name, or nil if no such profile exists."
+    },
+    {
+      "front": "runtime/pprof.NewProfile",
+      "back": "func NewProfile(name string) *Profile\n\nNewProfile creates a new profile with the given name."
+    },
+    {
+      "front": "runtime/pprof.Profiles",
+      "back": "func Profiles() []*Profile\n\nProfiles returns a slice of all the known profiles, sorted by name."
+    },
+    {
+      "front": "runtime/pprof.SetGoroutineLabels",
+      "back": "func SetGoroutineLabels(ctx context.Context)\n\nSetGoroutineLabels sets the current goroutine's labels to match ctx."
+    },
+    {
+      "front": "runtime/pprof.StartCPUProfile",
+      "back": "func StartCPUProfile(w io.Writer) error\n\nStartCPUProfile enables CPU profiling for the current process."
+    },
+    {
+      "front": "runtime/pprof.StopCPUProfile",
+      "back": "func StopCPUProfile()\n\nStopCPUProfile stops the current CPU profile, if any."
+    },
+    {
+      "front": "runtime/pprof.WithLabels",
+      "back": "func WithLabels(ctx context.Context, labels LabelSet) context.Context\n\nWithLabels returns a new context.Context with the given labels added."
+    },
+    {
+      "front": "runtime/pprof.WriteHeapProfile",
+      "back": "func WriteHeapProfile(w io.Writer) error\n\nWriteHeapProfile is shorthand for Lookup(\"heap\").WriteTo(w, 0)."
+    }
+  ]
+}

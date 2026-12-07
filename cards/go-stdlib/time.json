@@ -1,0 +1,81 @@
+{
+  "title": "time",
+  "cards": [
+    {
+      "front": "time.After",
+      "back": "func After(d Duration) <-chan Time\n\nAfter waits for the duration to elapse and then sends the current time on the returned channel."
+    },
+    {
+      "front": "time.AfterFunc",
+      "back": "func AfterFunc(d Duration, f func()) *Timer\n\nAfterFunc waits for the duration to elapse and then calls f in its own goroutine."
+    },
+    {
+      "front": "time.Date",
+      "back": "func Date(year int, month Month, day, hour, min, sec, nsec int, loc *Location) Time\n\nDate returns the Time corresponding to"
+    },
+    {
+      "front": "time.FixedZone",
+      "back": "func FixedZone(name string, offset int) *Location\n\nFixedZone returns a Location that always uses the given zone name and offset (seconds east of UTC)."
+    },
+    {
+      "front": "time.LoadLocation",
+      "back": "func LoadLocation(name string) (*Location, error)\n\nLoadLocation returns a Location with the given name."
+    },
+    {
+      "front": "time.LoadLocationFromTZData",
+      "back": "func LoadLocationFromTZData(name string, data []byte) (*Location, error)\n\nLoadLocationFromTZData returns a new Location with the given name initialized from the IANA Time Zone database-formatted data."
+    },
+    {
+      "front": "time.NewTicker",
+      "back": "func NewTicker(d Duration) *Ticker\n\nNewTicker returns a new Ticker containing a channel that will send the current time on the channel after each tick."
+    },
+    {
+      "front": "time.NewTimer",
+      "back": "func NewTimer(d Duration) *Timer\n\nNewTimer creates a new Timer that will send the current time on its channel after at least duration d."
+    },
+    {
+      "front": "time.Now",
+      "back": "func Now() Time\n\nNow returns the current local time."
+    },
+    {
+      "front": "time.Parse",
+      "back": "func Parse(layout, value string) (Time, error)\n\nParse parses a formatted string and returns the time value it represents."
+    },
+    {
+      "front": "time.ParseDuration",
+      "back": "func ParseDuration(s string) (Duration, error)\n\nParseDuration parses a duration string."
+    },
+    {
+      "front": "time.ParseInLocation",
+      "back": "func ParseInLocation(layout, value string, loc *Location) (Time, error)\n\nParseInLocation is like Parse but differs in two important ways."
+    },
+    {
+      "front": "time.Since",
+      "back": "func Since(t Time) Duration\n\nSince returns the time elapsed since t."
+    },
+    {
+      "front": "time.Sleep",
+      "back": "func Sleep(d Duration)\n\nSleep pauses the current goroutine for at least the duration d."
+    },
+    {
+      "front": "time.Tick",
+      "back": "func Tick(d Duration) <-chan Time\n\nTick is a convenience wrapper for NewTicker providing access to the ticking channel only."
+    },
+    {
+      "front": "time.Unix",
+      "back": "func Unix(sec int64, nsec int64) Time\n\nUnix returns the local Time corresponding to the given Unix time, sec seconds and nsec nanoseconds since January 1, 1970 UTC."
+    },
+    {
+      "front": "time.UnixMicro",
+      "back": "func UnixMicro(usec int64) Time\n\nUnixMicro returns the local Time corresponding to the given Unix time, usec microseconds since January 1, 1970 UTC."
+    },
+    {
+      "front": "time.UnixMilli",
+      "back": "func UnixMilli(msec int64) Time\n\nUnixMilli returns the local Time corresponding to the given Unix time, msec milliseconds since January 1, 1970 UTC."
+    },
+    {
+      "front": "time.Until",
+      "back": "func Until(t Time) Duration\n\nUntil returns the duration until t."
+    }
+  ]
+}

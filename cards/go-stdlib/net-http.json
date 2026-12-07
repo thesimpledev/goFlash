@@ -1,0 +1,185 @@
+{
+  "title": "net/http",
+  "cards": [
+    {
+      "front": "net/http.AllowQuerySemicolons",
+      "back": "func AllowQuerySemicolons(h Handler) Handler\n\nAllowQuerySemicolons returns a handler that serves requests by converting any unescaped semicolons in the URL query to ampersands, and invoking the handler h."
+    },
+    {
+      "front": "net/http.CanonicalHeaderKey",
+      "back": "func CanonicalHeaderKey(s string) string\n\nCanonicalHeaderKey returns the canonical format of the header key s."
+    },
+    {
+      "front": "net/http.DetectContentType",
+      "back": "func DetectContentType(data []byte) string\n\nDetectContentType implements the algorithm described at https://mimesniff.spec.whatwg.org/ to determine the Content-Type of the given data."
+    },
+    {
+      "front": "net/http.Error",
+      "back": "func Error(w ResponseWriter, error string, code int)\n\nError replies to the request with the specified error message and HTTP code."
+    },
+    {
+      "front": "net/http.FS",
+      "back": "func FS(fsys fs.FS) FileSystem\n\nFS converts fsys to a FileSystem implementation, for use with FileServer and NewFileTransport."
+    },
+    {
+      "front": "net/http.FileServer",
+      "back": "func FileServer(root FileSystem) Handler\n\nFileServer returns a handler that serves HTTP requests with the contents of the file system rooted at root."
+    },
+    {
+      "front": "net/http.FileServerFS",
+      "back": "func FileServerFS(root fs.FS) Handler\n\nFileServerFS returns a handler that serves HTTP requests with the contents of the file system fsys."
+    },
+    {
+      "front": "net/http.Get",
+      "back": "func Get(url string) (resp *Response, err error)\n\nGet issues a GET to the specified URL."
+    },
+    {
+      "front": "net/http.Handle",
+      "back": "func Handle(pattern string, handler Handler)\n\nHandle registers the handler for the given pattern in DefaultServeMux."
+    },
+    {
+      "front": "net/http.HandleFunc",
+      "back": "func HandleFunc(pattern string, handler func(ResponseWriter, *Request))\n\nHandleFunc registers the handler function for the given pattern in DefaultServeMux."
+    },
+    {
+      "front": "net/http.Head",
+      "back": "func Head(url string) (resp *Response, err error)\n\nHead issues a HEAD to the specified URL."
+    },
+    {
+      "front": "net/http.ListenAndServe",
+      "back": "func ListenAndServe(addr string, handler Handler) error\n\nListenAndServe listens on the TCP network address addr and then calls Serve with handler to handle requests on incoming connections."
+    },
+    {
+      "front": "net/http.ListenAndServeTLS",
+      "back": "func ListenAndServeTLS(addr, certFile, keyFile string, handler Handler) error\n\nListenAndServeTLS acts identically to ListenAndServe, except that it expects HTTPS connections."
+    },
+    {
+      "front": "net/http.MaxBytesHandler",
+      "back": "func MaxBytesHandler(h Handler, n int64) Handler\n\nMaxBytesHandler returns a Handler that runs h with its ResponseWriter and Request.Body wrapped by a MaxBytesReader."
+    },
+    {
+      "front": "net/http.MaxBytesReader",
+      "back": "func MaxBytesReader(w ResponseWriter, r io.ReadCloser, n int64) io.ReadCloser\n\nMaxBytesReader is similar to io.LimitReader but is intended for limiting the size of incoming request bodies."
+    },
+    {
+      "front": "net/http.NewCrossOriginProtection",
+      "back": "func NewCrossOriginProtection() *CrossOriginProtection\n\nNewCrossOriginProtection returns a new CrossOriginProtection value."
+    },
+    {
+      "front": "net/http.NewFileTransport",
+      "back": "func NewFileTransport(fs FileSystem) RoundTripper\n\nNewFileTransport returns a new RoundTripper, serving the provided FileSystem."
+    },
+    {
+      "front": "net/http.NewFileTransportFS",
+      "back": "func NewFileTransportFS(fsys fs.FS) RoundTripper\n\nNewFileTransportFS returns a new RoundTripper, serving the provided file system fsys."
+    },
+    {
+      "front": "net/http.NewRequest",
+      "back": "func NewRequest(method, url string, body io.Reader) (*Request, error)\n\nNewRequest wraps NewRequestWithContext using context.Background."
+    },
+    {
+      "front": "net/http.NewRequestWithContext",
+      "back": "func NewRequestWithContext(ctx context.Context, method, url string, body io.Reader) (*Request, error)\n\nNewRequestWithContext returns a new Request given a method, URL, and optional body."
+    },
+    {
+      "front": "net/http.NewResponseController",
+      "back": "func NewResponseController(rw ResponseWriter) *ResponseController\n\nNewResponseController creates a ResponseController for a request."
+    },
+    {
+      "front": "net/http.NewServeMux",
+      "back": "func NewServeMux() *ServeMux\n\nNewServeMux allocates and returns a new ServeMux."
+    },
+    {
+      "front": "net/http.NotFound",
+      "back": "func NotFound(w ResponseWriter, r *Request)\n\nNotFound replies to the request with an HTTP 404 not found error."
+    },
+    {
+      "front": "net/http.NotFoundHandler",
+      "back": "func NotFoundHandler() Handler\n\nNotFoundHandler returns a simple request handler that replies to each request with a “404 page not found” reply."
+    },
+    {
+      "front": "net/http.ParseCookie",
+      "back": "func ParseCookie(line string) ([]*Cookie, error)\n\nParseCookie parses a Cookie header value and returns all the cookies which were set in it."
+    },
+    {
+      "front": "net/http.ParseHTTPVersion",
+      "back": "func ParseHTTPVersion(vers string) (major, minor int, ok bool)\n\nParseHTTPVersion parses an HTTP version string according to RFC 7230, section 2.6."
+    },
+    {
+      "front": "net/http.ParseSetCookie",
+      "back": "func ParseSetCookie(line string) (*Cookie, error)\n\nParseSetCookie parses a Set-Cookie header value and returns a cookie."
+    },
+    {
+      "front": "net/http.ParseTime",
+      "back": "func ParseTime(text string) (t time.Time, err error)\n\nParseTime parses a time header (such as the Date: header), trying each of the three formats allowed by HTTP/1.1: TimeFormat, time.RFC850, and time.ANSIC."
+    },
+    {
+      "front": "net/http.Post",
+      "back": "func Post(url, contentType string, body io.Reader) (resp *Response, err error)\n\nPost issues a POST to the specified URL."
+    },
+    {
+      "front": "net/http.PostForm",
+      "back": "func PostForm(url string, data url.Values) (resp *Response, err error)\n\nPostForm issues a POST to the specified URL, with data's keys and values URL-encoded as the request body."
+    },
+    {
+      "front": "net/http.ProxyFromEnvironment",
+      "back": "func ProxyFromEnvironment(req *Request) (*url.URL, error)\n\nProxyFromEnvironment returns the URL of the proxy to use for a given request, as indicated by the environment variables HTTP_PROXY, HTTPS_PROXY and NO_PROXY (or the lowercase versions thereof)."
+    },
+    {
+      "front": "net/http.ProxyURL",
+      "back": "func ProxyURL(fixedURL *url.URL) func(*Request) (*url.URL, error)\n\nProxyURL returns a proxy function (for use in a Transport) that always returns the same URL."
+    },
+    {
+      "front": "net/http.ReadRequest",
+      "back": "func ReadRequest(b *bufio.Reader) (*Request, error)\n\nReadRequest reads and parses an incoming request from b."
+    },
+    {
+      "front": "net/http.ReadResponse",
+      "back": "func ReadResponse(r *bufio.Reader, req *Request) (*Response, error)\n\nReadResponse reads and returns an HTTP response from r."
+    },
+    {
+      "front": "net/http.Redirect",
+      "back": "func Redirect(w ResponseWriter, r *Request, url string, code int)\n\nRedirect replies to the request with a redirect to url, which may be a path relative to the request path."
+    },
+    {
+      "front": "net/http.RedirectHandler",
+      "back": "func RedirectHandler(url string, code int) Handler\n\nRedirectHandler returns a request handler that redirects each request it receives to the given url using the given status code."
+    },
+    {
+      "front": "net/http.Serve",
+      "back": "func Serve(l net.Listener, handler Handler) error\n\nServe accepts incoming HTTP connections on the listener l, creating a new service goroutine for each."
+    },
+    {
+      "front": "net/http.ServeContent",
+      "back": "func ServeContent(w ResponseWriter, req *Request, name string, modtime time.Time, content io.ReadSeeker)\n\nServeContent replies to the request using the content in the provided ReadSeeker."
+    },
+    {
+      "front": "net/http.ServeFile",
+      "back": "func ServeFile(w ResponseWriter, r *Request, name string)\n\nServeFile replies to the request with the contents of the named file or directory."
+    },
+    {
+      "front": "net/http.ServeFileFS",
+      "back": "func ServeFileFS(w ResponseWriter, r *Request, fsys fs.FS, name string)\n\nServeFileFS replies to the request with the contents of the named file or directory from the file system fsys."
+    },
+    {
+      "front": "net/http.ServeTLS",
+      "back": "func ServeTLS(l net.Listener, handler Handler, certFile, keyFile string) error\n\nServeTLS accepts incoming HTTPS connections on the listener l, creating a new service goroutine for each."
+    },
+    {
+      "front": "net/http.SetCookie",
+      "back": "func SetCookie(w ResponseWriter, cookie *Cookie)\n\nSetCookie adds a Set-Cookie header to the provided ResponseWriter's headers."
+    },
+    {
+      "front": "net/http.StatusText",
+      "back": "func StatusText(code int) string\n\nStatusText returns a text for the HTTP status code."
+    },
+    {
+      "front": "net/http.StripPrefix",
+      "back": "func StripPrefix(prefix string, h Handler) Handler\n\nStripPrefix returns a handler that serves HTTP requests by removing the given prefix from the request URL's Path (and RawPath if set) and invoking the handler h."
+    },
+    {
+      "front": "net/http.TimeoutHandler",
+      "back": "func TimeoutHandler(h Handler, dt time.Duration, msg string) Handler\n\nTimeoutHandler returns a Handler that runs h with the given time limit."
+    }
+  ]
+}

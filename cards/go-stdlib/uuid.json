@@ -1,0 +1,33 @@
+{
+  "title": "uuid",
+  "cards": [
+    {
+      "front": "uuid.Max",
+      "back": "func Max() UUID\n\nMax returns the Max UUID ffffffff-ffff-ffff-ffff-ffffffffffff."
+    },
+    {
+      "front": "uuid.MustParse",
+      "back": "func MustParse(s string) UUID\n\nMustParse returns the UUID represented by s."
+    },
+    {
+      "front": "uuid.New",
+      "back": "func New() UUID\n\nNew returns a new UUID."
+    },
+    {
+      "front": "uuid.NewV4",
+      "back": "func NewV4() UUID\n\nNewV4 returns a new version 4 UUID."
+    },
+    {
+      "front": "uuid.NewV7",
+      "back": "func NewV7() UUID\n\nNewV7 returns a new version 7 UUID."
+    },
+    {
+      "front": "uuid.Nil",
+      "back": "func Nil() UUID\n\nNil returns the Nil UUID 00000000-0000-0000-0000-000000000000."
+    },
+    {
+      "front": "uuid.Parse",
+      "back": "func Parse(s string) (UUID, error)\n\nParse returns the UUID represented by s."
+    }
+  ]
+}

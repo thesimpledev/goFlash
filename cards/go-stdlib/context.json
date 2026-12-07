@@ -1,0 +1,53 @@
+{
+  "title": "context",
+  "cards": [
+    {
+      "front": "context.AfterFunc",
+      "back": "func AfterFunc(ctx Context, f func()) (stop func() bool)\n\nAfterFunc arranges to call f in its own goroutine after ctx is canceled."
+    },
+    {
+      "front": "context.Background",
+      "back": "func Background() Context\n\nBackground returns a non-nil, empty Context."
+    },
+    {
+      "front": "context.Cause",
+      "back": "func Cause(c Context) error\n\nCause returns a non-nil error explaining why c was canceled."
+    },
+    {
+      "front": "context.TODO",
+      "back": "func TODO() Context\n\nTODO returns a non-nil, empty Context."
+    },
+    {
+      "front": "context.WithCancel",
+      "back": "func WithCancel(parent Context) (ctx Context, cancel CancelFunc)\n\nWithCancel returns a derived context that points to the parent context but has a new Done channel."
+    },
+    {
+      "front": "context.WithCancelCause",
+      "back": "func WithCancelCause(parent Context) (ctx Context, cancel CancelCauseFunc)\n\nWithCancelCause behaves like WithCancel but returns a CancelCauseFunc instead of a CancelFunc."
+    },
+    {
+      "front": "context.WithDeadline",
+      "back": "func WithDeadline(parent Context, d time.Time) (Context, CancelFunc)\n\nWithDeadline returns a derived context that points to the parent context but has the deadline adjusted to be no later than d."
+    },
+    {
+      "front": "context.WithDeadlineCause",
+      "back": "func WithDeadlineCause(parent Context, d time.Time, cause error) (Context, CancelFunc)\n\nWithDeadlineCause behaves like WithDeadline but also sets the cause of the returned Context when the deadline is exceeded."
+    },
+    {
+      "front": "context.WithTimeout",
+      "back": "func WithTimeout(parent Context, timeout time.Duration) (Context, CancelFunc)\n\nWithTimeout returns WithDeadline(parent, time.Now().Add(timeout))."
+    },
+    {
+      "front": "context.WithTimeoutCause",
+      "back": "func WithTimeoutCause(parent Context, timeout time.Duration, cause error) (Context, CancelFunc)\n\nWithTimeoutCause behaves like WithTimeout but also sets the cause of the returned Context when the timeout expires."
+    },
+    {
+      "front": "context.WithValue",
+      "back": "func WithValue(parent Context, key, val any) Context\n\nWithValue returns a derived context that points to the parent Context."
+    },
+    {
+      "front": "context.WithoutCancel",
+      "back": "func WithoutCancel(parent Context) Context\n\nWithoutCancel returns a derived context that points to the parent context and is not canceled when parent is canceled."
+    }
+  ]
+}

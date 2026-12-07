@@ -1,0 +1,257 @@
+{
+  "title": "os",
+  "cards": [
+    {
+      "front": "os.Chdir",
+      "back": "func Chdir(dir string) error\n\nChdir changes the current working directory to the named directory."
+    },
+    {
+      "front": "os.Chmod",
+      "back": "func Chmod(name string, mode FileMode) error\n\nChmod changes the mode of the named file to mode."
+    },
+    {
+      "front": "os.Chown",
+      "back": "func Chown(name string, uid, gid int) error\n\nChown changes the numeric uid and gid of the named file."
+    },
+    {
+      "front": "os.Chtimes",
+      "back": "func Chtimes(name string, atime time.Time, mtime time.Time) error\n\nChtimes changes the access and modification times of the named file, similar to the Unix utime() or utimes() functions."
+    },
+    {
+      "front": "os.Clearenv",
+      "back": "func Clearenv()\n\nClearenv deletes all environment variables."
+    },
+    {
+      "front": "os.CopyFS",
+      "back": "func CopyFS(dir string, fsys fs.FS) error\n\nCopyFS copies the file system fsys into the directory dir, creating dir if necessary."
+    },
+    {
+      "front": "os.Create",
+      "back": "func Create(name string) (*File, error)\n\nCreate creates or truncates the named file."
+    },
+    {
+      "front": "os.CreateTemp",
+      "back": "func CreateTemp(dir, pattern string) (*File, error)\n\nCreateTemp creates a new temporary file in the directory dir, opens the file for reading and writing, and returns the resulting file."
+    },
+    {
+      "front": "os.DirFS",
+      "back": "func DirFS(dir string) fs.FS\n\nDirFS returns a file system (an fs.FS) for the tree of files rooted at the directory dir."
+    },
+    {
+      "front": "os.Environ",
+      "back": "func Environ() []string\n\nEnviron returns a copy of strings representing the environment, in the form \"key=value\"."
+    },
+    {
+      "front": "os.Executable",
+      "back": "func Executable() (string, error)\n\nExecutable returns the path name for the executable that started the current process."
+    },
+    {
+      "front": "os.Exit",
+      "back": "func Exit(code int)\n\nExit causes the current program to exit with the given status code."
+    },
+    {
+      "front": "os.Expand",
+      "back": "func Expand(s string, mapping func(string) string) string\n\nExpand replaces ${var} or $var in the string based on the mapping function."
+    },
+    {
+      "front": "os.ExpandEnv",
+      "back": "func ExpandEnv(s string) string\n\nExpandEnv replaces ${var} or $var in the string according to the values of the current environment variables."
+    },
+    {
+      "front": "os.FindProcess",
+      "back": "func FindProcess(pid int) (*Process, error)\n\nFindProcess looks for a running process by its pid."
+    },
+    {
+      "front": "os.Getegid",
+      "back": "func Getegid() int\n\nGetegid returns the numeric effective group id of the caller."
+    },
+    {
+      "front": "os.Getenv",
+      "back": "func Getenv(key string) string\n\nGetenv retrieves the value of the environment variable named by the key."
+    },
+    {
+      "front": "os.Geteuid",
+      "back": "func Geteuid() int\n\nGeteuid returns the numeric effective user id of the caller."
+    },
+    {
+      "front": "os.Getgid",
+      "back": "func Getgid() int\n\nGetgid returns the numeric group id of the caller."
+    },
+    {
+      "front": "os.Getgroups",
+      "back": "func Getgroups() ([]int, error)\n\nGetgroups returns a list of the numeric ids of groups that the caller belongs to."
+    },
+    {
+      "front": "os.Getpagesize",
+      "back": "func Getpagesize() int\n\nGetpagesize returns the underlying system's memory page size."
+    },
+    {
+      "front": "os.Getpid",
+      "back": "func Getpid() int\n\nGetpid returns the process id of the caller."
+    },
+    {
+      "front": "os.Getppid",
+      "back": "func Getppid() int\n\nGetppid returns the process id of the caller's parent."
+    },
+    {
+      "front": "os.Getuid",
+      "back": "func Getuid() int\n\nGetuid returns the numeric user id of the caller."
+    },
+    {
+      "front": "os.Getwd",
+      "back": "func Getwd() (dir string, err error)\n\nGetwd returns an absolute path name corresponding to the current directory."
+    },
+    {
+      "front": "os.Hostname",
+      "back": "func Hostname() (name string, err error)\n\nHostname returns the host name reported by the kernel."
+    },
+    {
+      "front": "os.IsExist",
+      "back": "func IsExist(err error) bool\n\nIsExist returns a boolean indicating whether its argument is known to report that a file or directory already exists."
+    },
+    {
+      "front": "os.IsNotExist",
+      "back": "func IsNotExist(err error) bool\n\nIsNotExist returns a boolean indicating whether its argument is known to report that a file or directory does not exist."
+    },
+    {
+      "front": "os.IsPathSeparator",
+      "back": "func IsPathSeparator(c uint8) bool\n\nIsPathSeparator reports whether c is a directory separator character."
+    },
+    {
+      "front": "os.IsPermission",
+      "back": "func IsPermission(err error) bool\n\nIsPermission returns a boolean indicating whether its argument is known to report that permission is denied."
+    },
+    {
+      "front": "os.IsTimeout",
+      "back": "func IsTimeout(err error) bool\n\nIsTimeout returns a boolean indicating whether its argument is known to report that a timeout occurred."
+    },
+    {
+      "front": "os.Lchown",
+      "back": "func Lchown(name string, uid, gid int) error\n\nLchown changes the numeric uid and gid of the named file."
+    },
+    {
+      "front": "os.Link",
+      "back": "func Link(oldname, newname string) error\n\nLink creates newname as a hard link to the oldname file."
+    },
+    {
+      "front": "os.LookupEnv",
+      "back": "func LookupEnv(key string) (string, bool)\n\nLookupEnv retrieves the value of the environment variable named by the key."
+    },
+    {
+      "front": "os.Lstat",
+      "back": "func Lstat(name string) (FileInfo, error)\n\nLstat returns a FileInfo describing the named file."
+    },
+    {
+      "front": "os.Mkdir",
+      "back": "func Mkdir(name string, perm FileMode) error\n\nMkdir creates a new directory with the specified name and permission bits (before umask)."
+    },
+    {
+      "front": "os.MkdirAll",
+      "back": "func MkdirAll(path string, perm FileMode) error\n\nMkdirAll creates a directory named path, along with any necessary parents, and returns nil, or else returns an error."
+    },
+    {
+      "front": "os.MkdirTemp",
+      "back": "func MkdirTemp(dir, pattern string) (string, error)\n\nMkdirTemp creates a new temporary directory in the directory dir and returns the pathname of the new directory."
+    },
+    {
+      "front": "os.NewFile",
+      "back": "func NewFile(fd uintptr, name string) *File\n\nNewFile returns a new File with the given file descriptor and name."
+    },
+    {
+      "front": "os.NewSyscallError",
+      "back": "func NewSyscallError(syscall string, err error) error\n\nNewSyscallError returns, as an error, a new SyscallError with the given system call name and error details."
+    },
+    {
+      "front": "os.Open",
+      "back": "func Open(name string) (*File, error)\n\nOpen opens the named file for reading."
+    },
+    {
+      "front": "os.OpenFile",
+      "back": "func OpenFile(name string, flag int, perm FileMode) (*File, error)\n\nOpenFile is the generalized open call; most users will use Open or Create instead."
+    },
+    {
+      "front": "os.OpenInRoot",
+      "back": "func OpenInRoot(dir, name string) (*File, error)\n\nOpenInRoot opens the file name in the directory dir."
+    },
+    {
+      "front": "os.OpenRoot",
+      "back": "func OpenRoot(name string) (*Root, error)\n\nOpenRoot opens the named directory."
+    },
+    {
+      "front": "os.Pipe",
+      "back": "func Pipe() (r *File, w *File, err error)\n\nPipe returns a connected pair of Files; reads from r return bytes written to w."
+    },
+    {
+      "front": "os.ReadDir",
+      "back": "func ReadDir(name string) ([]DirEntry, error)\n\nReadDir reads the named directory, returning all its directory entries sorted by filename."
+    },
+    {
+      "front": "os.ReadFile",
+      "back": "func ReadFile(name string) ([]byte, error)\n\nReadFile reads the named file and returns the contents."
+    },
+    {
+      "front": "os.Readlink",
+      "back": "func Readlink(name string) (string, error)\n\nReadlink returns the destination of the named symbolic link."
+    },
+    {
+      "front": "os.Remove",
+      "back": "func Remove(name string) error\n\nRemove removes the named file or (empty) directory."
+    },
+    {
+      "front": "os.RemoveAll",
+      "back": "func RemoveAll(path string) error\n\nRemoveAll removes path and any children it contains."
+    },
+    {
+      "front": "os.Rename",
+      "back": "func Rename(oldpath, newpath string) error\n\nRename renames (moves) oldpath to newpath."
+    },
+    {
+      "front": "os.SameFile",
+      "back": "func SameFile(fi1, fi2 FileInfo) bool\n\nSameFile reports whether fi1 and fi2 describe the same file."
+    },
+    {
+      "front": "os.Setenv",
+      "back": "func Setenv(key, value string) error\n\nSetenv sets the value of the environment variable named by the key."
+    },
+    {
+      "front": "os.StartProcess",
+      "back": "func StartProcess(name string, argv []string, attr *ProcAttr) (*Process, error)\n\nStartProcess starts a new process with the program, arguments and attributes specified by name, argv and attr."
+    },
+    {
+      "front": "os.Stat",
+      "back": "func Stat(name string) (FileInfo, error)\n\nStat returns a FileInfo describing the named file."
+    },
+    {
+      "front": "os.Symlink",
+      "back": "func Symlink(oldname, newname string) error\n\nSymlink creates newname as a symbolic link to oldname."
+    },
+    {
+      "front": "os.TempDir",
+      "back": "func TempDir() string\n\nTempDir returns the default directory to use for temporary files."
+    },
+    {
+      "front": "os.Truncate",
+      "back": "func Truncate(name string, size int64) error\n\nTruncate changes the size of the named file."
+    },
+    {
+      "front": "os.Unsetenv",
+      "back": "func Unsetenv(key string) error\n\nUnsetenv unsets a single environment variable."
+    },
+    {
+      "front": "os.UserCacheDir",
+      "back": "func UserCacheDir() (string, error)\n\nUserCacheDir returns the default root directory to use for user-specific cached data."
+    },
+    {
+      "front": "os.UserConfigDir",
+      "back": "func UserConfigDir() (string, error)\n\nUserConfigDir returns the default root directory to use for user-specific configuration data."
+    },
+    {
+      "front": "os.UserHomeDir",
+      "back": "func UserHomeDir() (string, error)\n\nUserHomeDir returns the current user's home directory."
+    },
+    {
+      "front": "os.WriteFile",
+      "back": "func WriteFile(name string, data []byte, perm FileMode) error\n\nWriteFile writes data to the named file, creating it if necessary."
+    }
+  ]
+}

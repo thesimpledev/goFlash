@@ -1,0 +1,45 @@
+{
+  "title": "maps",
+  "cards": [
+    {
+      "front": "maps.All",
+      "back": "func All[Map ~map[K]V, K comparable, V any](m Map) iter.Seq2[K, V]\n\nAll returns an iterator over key-value pairs from m."
+    },
+    {
+      "front": "maps.Clone",
+      "back": "func Clone[M ~map[K]V, K comparable, V any](m M) M\n\nClone returns a copy of m."
+    },
+    {
+      "front": "maps.Collect",
+      "back": "func Collect[K comparable, V any](seq iter.Seq2[K, V]) map[K]V\n\nCollect collects key-value pairs from seq into a new map and returns it."
+    },
+    {
+      "front": "maps.Copy",
+      "back": "func Copy[M1 ~map[K]V, M2 ~map[K]V, K comparable, V any](dst M1, src M2)\n\nCopy copies all key/value pairs in src adding them to dst."
+    },
+    {
+      "front": "maps.DeleteFunc",
+      "back": "func DeleteFunc[M ~map[K]V, K comparable, V any](m M, del func(K, V) bool)\n\nDeleteFunc deletes any key/value pairs from m for which del returns true."
+    },
+    {
+      "front": "maps.Equal",
+      "back": "func Equal[M1, M2 ~map[K]V, K, V comparable](m1 M1, m2 M2) bool\n\nEqual reports whether two maps contain the same key/value pairs."
+    },
+    {
+      "front": "maps.EqualFunc",
+      "back": "func EqualFunc[M1 ~map[K]V1, M2 ~map[K]V2, K comparable, V1, V2 any](m1 M1, m2 M2, eq func(V1, V2) bool) bool\n\nEqualFunc is like Equal, but compares values using eq."
+    },
+    {
+      "front": "maps.Insert",
+      "back": "func Insert[Map ~map[K]V, K comparable, V any](m Map, seq iter.Seq2[K, V])\n\nInsert adds the key-value pairs from seq to m."
+    },
+    {
+      "front": "maps.Keys",
+      "back": "func Keys[Map ~map[K]V, K comparable, V any](m Map) iter.Seq[K]\n\nKeys returns an iterator over keys in m."
+    },
+    {
+      "front": "maps.Values",
+      "back": "func Values[Map ~map[K]V, K comparable, V any](m Map) iter.Seq[V]\n\nValues returns an iterator over values in m."
+    }
+  ]
+}

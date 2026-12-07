@@ -1,0 +1,37 @@
+{
+  "title": "path",
+  "cards": [
+    {
+      "front": "path.Base",
+      "back": "func Base(path string) string\n\nBase returns the last element of path."
+    },
+    {
+      "front": "path.Clean",
+      "back": "func Clean(path string) string\n\nClean returns the shortest path name equivalent to path by purely lexical processing."
+    },
+    {
+      "front": "path.Dir",
+      "back": "func Dir(path string) string\n\nDir returns all but the last element of path, typically the path's directory."
+    },
+    {
+      "front": "path.Ext",
+      "back": "func Ext(path string) string\n\nExt returns the file name extension used by path."
+    },
+    {
+      "front": "path.IsAbs",
+      "back": "func IsAbs(path string) bool\n\nIsAbs reports whether the path is absolute."
+    },
+    {
+      "front": "path.Join",
+      "back": "func Join(elem ...string) string\n\nJoin joins any number of path elements into a single path, separating them with slashes."
+    },
+    {
+      "front": "path.Match",
+      "back": "func Match(pattern, name string) (matched bool, err error)\n\nMatch reports whether name matches the shell pattern."
+    },
+    {
+      "front": "path.Split",
+      "back": "func Split(path string) (dir, file string)\n\nSplit splits path immediately following the final slash, separating it into a directory and file name component."
+    }
+  ]
+}

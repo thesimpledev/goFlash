@@ -1,0 +1,25 @@
+{
+  "title": "mime",
+  "cards": [
+    {
+      "front": "mime.AddExtensionType",
+      "back": "func AddExtensionType(ext, typ string) error\n\nAddExtensionType sets the MIME type associated with the extension ext to typ."
+    },
+    {
+      "front": "mime.ExtensionsByType",
+      "back": "func ExtensionsByType(typ string) ([]string, error)\n\nExtensionsByType returns the extensions known to be associated with the MIME type typ."
+    },
+    {
+      "front": "mime.FormatMediaType",
+      "back": "func FormatMediaType(t string, param map[string]string) string\n\nFormatMediaType serializes mediatype t and the parameters param as a media type conforming to RFC 2045 and RFC 2616."
+    },
+    {
+      "front": "mime.ParseMediaType",
+      "back": "func ParseMediaType(v string) (mediatype string, params map[string]string, err error)\n\nParseMediaType parses a media type value and any optional parameters, per RFC 1521."
+    },
+    {
+      "front": "mime.TypeByExtension",
+      "back": "func TypeByExtension(ext string) string\n\nTypeByExtension returns the MIME type associated with the file extension ext."
+    }
+  ]
+}

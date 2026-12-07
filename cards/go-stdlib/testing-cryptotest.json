@@ -1,0 +1,9 @@
+{
+  "title": "testing/cryptotest",
+  "cards": [
+    {
+      "front": "testing/cryptotest.SetGlobalRandom",
+      "back": "func SetGlobalRandom(t *testing.T, seed uint64)\n\nSetGlobalRandom sets a global, deterministic cryptographic randomness source for the duration of test t."
+    }
+  ]
+}

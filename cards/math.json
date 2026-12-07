@@ -1,0 +1,9 @@
+{
+  "title": "Math",
+  "sets": [
+    "math/addition.json",
+    "math/subtraction.json",
+    "math/multiplication.json",
+    "math/division.json"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "net/http/httptrace",
+  "cards": [
+    {
+      "front": "net/http/httptrace.ContextClientTrace",
+      "back": "func ContextClientTrace(ctx context.Context) *ClientTrace\n\nContextClientTrace returns the ClientTrace associated with the provided context."
+    },
+    {
+      "front": "net/http/httptrace.WithClientTrace",
+      "back": "func WithClientTrace(ctx context.Context, trace *ClientTrace) context.Context\n\nWithClientTrace returns a new context based on the provided parent ctx."
+    }
+  ]
+}

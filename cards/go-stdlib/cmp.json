@@ -1,0 +1,17 @@
+{
+  "title": "cmp",
+  "cards": [
+    {
+      "front": "cmp.Compare",
+      "back": "func Compare[T Ordered](x, y T) int\n\nCompare returns"
+    },
+    {
+      "front": "cmp.Less",
+      "back": "func Less[T Ordered](x, y T) bool\n\nLess reports whether x is less than y."
+    },
+    {
+      "front": "cmp.Or",
+      "back": "func Or[T comparable](vals ...T) T\n\nOr returns the first of its arguments that is not equal to the zero value."
+    }
+  ]
+}

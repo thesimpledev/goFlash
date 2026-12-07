@@ -1,0 +1,13 @@
+{
+  "title": "crypto/sha1",
+  "cards": [
+    {
+      "front": "crypto/sha1.New",
+      "back": "func New() hash.Hash\n\nNew returns a new hash.Hash computing the SHA1 checksum."
+    },
+    {
+      "front": "crypto/sha1.Sum",
+      "back": "func Sum(data []byte) [Size]byte\n\nSum returns the SHA-1 checksum of the data."
+    }
+  ]
+}

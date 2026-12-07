@@ -1,0 +1,17 @@
+{
+  "title": "go/version",
+  "cards": [
+    {
+      "front": "go/version.Compare",
+      "back": "func Compare(x, y string) int\n\nCompare returns -1, 0, or +1 depending on whether x < y, x == y, or x > y, interpreted as Go versions."
+    },
+    {
+      "front": "go/version.IsValid",
+      "back": "func IsValid(x string) bool\n\nIsValid reports whether the version x is valid."
+    },
+    {
+      "front": "go/version.Lang",
+      "back": "func Lang(x string) string\n\nLang returns the Go language version for version x."
+    }
+  ]
+}

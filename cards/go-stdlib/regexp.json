@@ -1,0 +1,37 @@
+{
+  "title": "regexp",
+  "cards": [
+    {
+      "front": "regexp.Compile",
+      "back": "func Compile(expr string) (*Regexp, error)\n\nCompile parses a regular expression and returns, if successful, a Regexp object that can be used to match against text."
+    },
+    {
+      "front": "regexp.CompilePOSIX",
+      "back": "func CompilePOSIX(expr string) (*Regexp, error)\n\nCompilePOSIX is like Compile but restricts the regular expression to POSIX ERE (egrep) syntax and changes the match semantics to leftmost-longest."
+    },
+    {
+      "front": "regexp.Match",
+      "back": "func Match(pattern string, b []byte) (matched bool, err error)\n\nMatch reports whether the byte slice b contains any match of the regular expression pattern."
+    },
+    {
+      "front": "regexp.MatchReader",
+      "back": "func MatchReader(pattern string, r io.RuneReader) (matched bool, err error)\n\nMatchReader reports whether the text returned by the io.RuneReader contains any match of the regular expression pattern."
+    },
+    {
+      "front": "regexp.MatchString",
+      "back": "func MatchString(pattern string, s string) (matched bool, err error)\n\nMatchString reports whether the string s contains any match of the regular expression pattern."
+    },
+    {
+      "front": "regexp.MustCompile",
+      "back": "func MustCompile(str string) *Regexp\n\nMustCompile is like Compile but panics if the expression cannot be parsed."
+    },
+    {
+      "front": "regexp.MustCompilePOSIX",
+      "back": "func MustCompilePOSIX(str string) *Regexp\n\nMustCompilePOSIX is like CompilePOSIX but panics if the expression cannot be parsed."
+    },
+    {
+      "front": "regexp.QuoteMeta",
+      "back": "func QuoteMeta(s string) string\n\nQuoteMeta returns a string that escapes all regular expression metacharacters inside the argument text; the returned string is a regular expression matching the literal text."
+    }
+  ]
+}

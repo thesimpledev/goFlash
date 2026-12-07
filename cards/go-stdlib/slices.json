@@ -1,0 +1,165 @@
+{
+  "title": "slices",
+  "cards": [
+    {
+      "front": "slices.All",
+      "back": "func All[Slice ~[]E, E any](s Slice) iter.Seq2[int, E]\n\nAll returns an iterator over index-value pairs in the slice in the usual order."
+    },
+    {
+      "front": "slices.AppendSeq",
+      "back": "func AppendSeq[Slice ~[]E, E any](s Slice, seq iter.Seq[E]) Slice\n\nAppendSeq appends the values from seq to the slice and returns the extended slice."
+    },
+    {
+      "front": "slices.Backward",
+      "back": "func Backward[Slice ~[]E, E any](s Slice) iter.Seq2[int, E]\n\nBackward returns an iterator over index-value pairs in the slice, traversing it backward with descending indices."
+    },
+    {
+      "front": "slices.BinarySearch",
+      "back": "func BinarySearch[S ~[]E, E cmp.Ordered](x S, target E) (int, bool)\n\nBinarySearch searches for target in a sorted slice and returns the earliest position where target is found, or the position where target would appear in the sort order; it also returns a bool saying whether the target is really found in the slice."
+    },
+    {
+      "front": "slices.BinarySearchFunc",
+      "back": "func BinarySearchFunc[S ~[]E, E, T any](x S, target T, cmp func(E, T) int) (int, bool)\n\nBinarySearchFunc works like BinarySearch, but uses a custom comparison function."
+    },
+    {
+      "front": "slices.Chunk",
+      "back": "func Chunk[Slice ~[]E, E any](s Slice, n int) iter.Seq[Slice]\n\nChunk returns an iterator over consecutive sub-slices of up to n elements of s."
+    },
+    {
+      "front": "slices.Clip",
+      "back": "func Clip[S ~[]E, E any](s S) S\n\nClip removes unused capacity from the slice, returning s[:len(s):len(s)]."
+    },
+    {
+      "front": "slices.Clone",
+      "back": "func Clone[S ~[]E, E any](s S) S\n\nClone returns a copy of the slice."
+    },
+    {
+      "front": "slices.Collect",
+      "back": "func Collect[E any](seq iter.Seq[E]) []E\n\nCollect collects values from seq into a new slice and returns it."
+    },
+    {
+      "front": "slices.Compact",
+      "back": "func Compact[S ~[]E, E comparable](s S) S\n\nCompact replaces consecutive runs of equal elements with a single copy."
+    },
+    {
+      "front": "slices.CompactFunc",
+      "back": "func CompactFunc[S ~[]E, E any](s S, eq func(E, E) bool) S\n\nCompactFunc is like Compact but uses an equality function to compare elements."
+    },
+    {
+      "front": "slices.Compare",
+      "back": "func Compare[S ~[]E, E cmp.Ordered](s1, s2 S) int\n\nCompare compares the elements of s1 and s2, using cmp.Compare on each pair of elements."
+    },
+    {
+      "front": "slices.CompareFunc",
+      "back": "func CompareFunc[S1 ~[]E1, S2 ~[]E2, E1, E2 any](s1 S1, s2 S2, cmp func(E1, E2) int) int\n\nCompareFunc is like Compare but uses a custom comparison function on each pair of elements."
+    },
+    {
+      "front": "slices.Concat",
+      "back": "func Concat[S ~[]E, E any](slices ...S) S\n\nConcat returns a new slice concatenating the passed in slices."
+    },
+    {
+      "front": "slices.Contains",
+      "back": "func Contains[S ~[]E, E comparable](s S, v E) bool\n\nContains reports whether v is present in s."
+    },
+    {
+      "front": "slices.ContainsFunc",
+      "back": "func ContainsFunc[S ~[]E, E any](s S, f func(E) bool) bool\n\nContainsFunc reports whether at least one element e of s satisfies f(e)."
+    },
+    {
+      "front": "slices.Delete",
+      "back": "func Delete[S ~[]E, E any](s S, i, j int) S\n\nDelete modifies s in place by removing the elements s[i:j], and returns the modified slice."
+    },
+    {
+      "front": "slices.DeleteFunc",
+      "back": "func DeleteFunc[S ~[]E, E any](s S, del func(E) bool) S\n\nDeleteFunc modifies s in place by removing any elements for which del returns true, and returns the modified slice."
+    },
+    {
+      "front": "slices.Equal",
+      "back": "func Equal[S ~[]E, E comparable](s1, s2 S) bool\n\nEqual reports whether two slices are equal: the same length and all elements equal."
+    },
+    {
+      "front": "slices.EqualFunc",
+      "back": "func EqualFunc[S1 ~[]E1, S2 ~[]E2, E1, E2 any](s1 S1, s2 S2, eq func(E1, E2) bool) bool\n\nEqualFunc reports whether two slices are equal using an equality function on each pair of elements."
+    },
+    {
+      "front": "slices.Grow",
+      "back": "func Grow[S ~[]E, E any](s S, n int) S\n\nGrow increases the slice's capacity, if necessary, to guarantee space for another n elements."
+    },
+    {
+      "front": "slices.Index",
+      "back": "func Index[S ~[]E, E comparable](s S, v E) int\n\nIndex returns the index of the first occurrence of v in s, or -1 if not present."
+    },
+    {
+      "front": "slices.IndexFunc",
+      "back": "func IndexFunc[S ~[]E, E any](s S, f func(E) bool) int\n\nIndexFunc returns the first index i satisfying f(s[i]), or -1 if none do."
+    },
+    {
+      "front": "slices.Insert",
+      "back": "func Insert[S ~[]E, E any](s S, i int, v ...E) S\n\nInsert modifies s in place by inserting the values v..."
+    },
+    {
+      "front": "slices.IsSorted",
+      "back": "func IsSorted[S ~[]E, E cmp.Ordered](x S) bool\n\nIsSorted reports whether x is sorted in ascending order."
+    },
+    {
+      "front": "slices.IsSortedFunc",
+      "back": "func IsSortedFunc[S ~[]E, E any](x S, cmp func(a, b E) int) bool\n\nIsSortedFunc reports whether x is sorted in ascending order, with cmp as the comparison function as defined by SortFunc."
+    },
+    {
+      "front": "slices.Max",
+      "back": "func Max[S ~[]E, E cmp.Ordered](x S) E\n\nMax returns the maximal value in x."
+    },
+    {
+      "front": "slices.MaxFunc",
+      "back": "func MaxFunc[S ~[]E, E any](x S, cmp func(a, b E) int) E\n\nMaxFunc returns the maximal value in x, using cmp to compare elements."
+    },
+    {
+      "front": "slices.Min",
+      "back": "func Min[S ~[]E, E cmp.Ordered](x S) E\n\nMin returns the minimal value in x."
+    },
+    {
+      "front": "slices.MinFunc",
+      "back": "func MinFunc[S ~[]E, E any](x S, cmp func(a, b E) int) E\n\nMinFunc returns the minimal value in x, using cmp to compare elements."
+    },
+    {
+      "front": "slices.Repeat",
+      "back": "func Repeat[S ~[]E, E any](x S, count int) S\n\nRepeat returns a new slice that repeats the provided slice the given number of times."
+    },
+    {
+      "front": "slices.Replace",
+      "back": "func Replace[S ~[]E, E any](s S, i, j int, v ...E) S\n\nReplace modifies s in place by replacing the elements s[i:j] with the given v, and returns the modified slice."
+    },
+    {
+      "front": "slices.Reverse",
+      "back": "func Reverse[S ~[]E, E any](s S)\n\nReverse reverses the elements of the slice in place."
+    },
+    {
+      "front": "slices.Sort",
+      "back": "func Sort[S ~[]E, E cmp.Ordered](x S)\n\nSort sorts a slice of any ordered type in ascending order."
+    },
+    {
+      "front": "slices.SortFunc",
+      "back": "func SortFunc[S ~[]E, E any](x S, cmp func(a, b E) int)\n\nSortFunc sorts the slice x in ascending order as determined by the cmp function."
+    },
+    {
+      "front": "slices.SortStableFunc",
+      "back": "func SortStableFunc[S ~[]E, E any](x S, cmp func(a, b E) int)\n\nSortStableFunc sorts the slice x while keeping the original order of equal elements, using cmp to compare elements in the same way as SortFunc."
+    },
+    {
+      "front": "slices.Sorted",
+      "back": "func Sorted[E cmp.Ordered](seq iter.Seq[E]) []E\n\nSorted collects values from seq into a new slice, sorts the slice, and returns it."
+    },
+    {
+      "front": "slices.SortedFunc",
+      "back": "func SortedFunc[E any](seq iter.Seq[E], cmp func(E, E) int) []E\n\nSortedFunc collects values from seq into a new slice, sorts the slice using the comparison function, and returns it."
+    },
+    {
+      "front": "slices.SortedStableFunc",
+      "back": "func SortedStableFunc[E any](seq iter.Seq[E], cmp func(E, E) int) []E\n\nSortedStableFunc collects values from seq into a new slice."
+    },
+    {
+      "front": "slices.Values",
+      "back": "func Values[Slice ~[]E, E any](s Slice) iter.Seq[E]\n\nValues returns an iterator that yields the slice elements in order."
+    }
+  ]
+}

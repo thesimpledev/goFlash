@@ -1,0 +1,9 @@
+{
+  "title": "unique",
+  "cards": [
+    {
+      "front": "unique.Make",
+      "back": "func Make[T comparable](value T) Handle[T]\n\nMake returns a globally unique handle for a value of type T. Handles are equal if and only if the values used to produce them are equal."
+    }
+  ]
+}

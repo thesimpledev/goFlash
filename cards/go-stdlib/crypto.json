@@ -1,0 +1,13 @@
+{
+  "title": "crypto",
+  "cards": [
+    {
+      "front": "crypto.RegisterHash",
+      "back": "func RegisterHash(h Hash, f func() hash.Hash)\n\nRegisterHash registers a function that returns a new instance of the given hash function."
+    },
+    {
+      "front": "crypto.SignMessage",
+      "back": "func SignMessage(signer Signer, rand io.Reader, msg []byte, opts SignerOpts) (signature []byte, err error)\n\nSignMessage signs msg with signer."
+    }
+  ]
+}

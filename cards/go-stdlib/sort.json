@@ -1,0 +1,77 @@
+{
+  "title": "sort",
+  "cards": [
+    {
+      "front": "sort.Find",
+      "back": "func Find(n int, cmp func(int) int) (i int, found bool)\n\nFind uses binary search to find and return the smallest index i in [0, n) at which cmp(i) <= 0."
+    },
+    {
+      "front": "sort.Float64s",
+      "back": "func Float64s(x []float64)\n\nFloat64s sorts a slice of float64s in increasing order."
+    },
+    {
+      "front": "sort.Float64sAreSorted",
+      "back": "func Float64sAreSorted(x []float64) bool\n\nFloat64sAreSorted reports whether the slice x is sorted in increasing order, with not-a-number (NaN) values before any other values."
+    },
+    {
+      "front": "sort.Ints",
+      "back": "func Ints(x []int)\n\nInts sorts a slice of ints in increasing order."
+    },
+    {
+      "front": "sort.IntsAreSorted",
+      "back": "func IntsAreSorted(x []int) bool\n\nIntsAreSorted reports whether the slice x is sorted in increasing order."
+    },
+    {
+      "front": "sort.IsSorted",
+      "back": "func IsSorted(data Interface) bool\n\nIsSorted reports whether data is sorted."
+    },
+    {
+      "front": "sort.Reverse",
+      "back": "func Reverse(data Interface) Interface\n\nReverse returns the reverse order for data."
+    },
+    {
+      "front": "sort.Search",
+      "back": "func Search(n int, f func(int) bool) int\n\nSearch uses binary search to find and return the smallest index i in [0, n) at which f(i) is true, assuming that on the range [0, n), f(i) == true implies f(i+1) == true."
+    },
+    {
+      "front": "sort.SearchFloat64s",
+      "back": "func SearchFloat64s(a []float64, x float64) int\n\nSearchFloat64s searches for x in a sorted slice of float64s and returns the index as specified by Search."
+    },
+    {
+      "front": "sort.SearchInts",
+      "back": "func SearchInts(a []int, x int) int\n\nSearchInts searches for x in a sorted slice of ints and returns the index as specified by Search."
+    },
+    {
+      "front": "sort.SearchStrings",
+      "back": "func SearchStrings(a []string, x string) int\n\nSearchStrings searches for x in a sorted slice of strings and returns the index as specified by Search."
+    },
+    {
+      "front": "sort.Slice",
+      "back": "func Slice(x any, less func(i, j int) bool)\n\nSlice sorts the slice x given the provided less function."
+    },
+    {
+      "front": "sort.SliceIsSorted",
+      "back": "func SliceIsSorted(x any, less func(i, j int) bool) bool\n\nSliceIsSorted reports whether the slice x is sorted according to the provided less function."
+    },
+    {
+      "front": "sort.SliceStable",
+      "back": "func SliceStable(x any, less func(i, j int) bool)\n\nSliceStable sorts the slice x using the provided less function, keeping equal elements in their original order."
+    },
+    {
+      "front": "sort.Sort",
+      "back": "func Sort(data Interface)\n\nSort sorts data in ascending order as determined by the Less method."
+    },
+    {
+      "front": "sort.Stable",
+      "back": "func Stable(data Interface)\n\nStable sorts data in ascending order as determined by the Less method, while keeping the original order of equal elements."
+    },
+    {
+      "front": "sort.Strings",
+      "back": "func Strings(x []string)\n\nStrings sorts a slice of strings in increasing order."
+    },
+    {
+      "front": "sort.StringsAreSorted",
+      "back": "func StringsAreSorted(x []string) bool\n\nStringsAreSorted reports whether the slice x is sorted in increasing order."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "expvar",
+  "cards": [
+    {
+      "front": "expvar.Do",
+      "back": "func Do(f func(KeyValue))\n\nDo calls f for each exported variable."
+    },
+    {
+      "front": "expvar.Get",
+      "back": "func Get(name string) Var\n\nGet retrieves a named exported variable."
+    },
+    {
+      "front": "expvar.Handler",
+      "back": "func Handler() http.Handler\n\nHandler returns the expvar HTTP Handler."
+    },
+    {
+      "front": "expvar.NewFloat",
+      "back": "func NewFloat(name string) *Float\n\n(no doc comment)"
+    },
+    {
+      "front": "expvar.NewInt",
+      "back": "func NewInt(name string) *Int\n\n(no doc comment)"
+    },
+    {
+      "front": "expvar.NewMap",
+      "back": "func NewMap(name string) *Map\n\n(no doc comment)"
+    },
+    {
+      "front": "expvar.NewString",
+      "back": "func NewString(name string) *String\n\n(no doc comment)"
+    },
+    {
+      "front": "expvar.Publish",
+      "back": "func Publish(name string, v Var)\n\nPublish declares a named exported variable."
+    }
+  ]
+}

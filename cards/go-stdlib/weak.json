@@ -1,0 +1,9 @@
+{
+  "title": "weak",
+  "cards": [
+    {
+      "front": "weak.Make",
+      "back": "func Make[T any](ptr *T) Pointer[T]\n\nMake creates a weak pointer from a pointer to some value of type T."
+    }
+  ]
+}

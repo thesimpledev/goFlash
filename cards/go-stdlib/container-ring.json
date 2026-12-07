@@ -1,0 +1,9 @@
+{
+  "title": "container/ring",
+  "cards": [
+    {
+      "front": "container/ring.New",
+      "back": "func New(n int) *Ring\n\nNew creates a ring of n elements."
+    }
+  ]
+}

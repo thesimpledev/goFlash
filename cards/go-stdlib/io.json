@@ -1,0 +1,65 @@
+{
+  "title": "io",
+  "cards": [
+    {
+      "front": "io.Copy",
+      "back": "func Copy(dst Writer, src Reader) (written int64, err error)\n\nCopy copies from src to dst until either EOF is reached on src or an error occurs."
+    },
+    {
+      "front": "io.CopyBuffer",
+      "back": "func CopyBuffer(dst Writer, src Reader, buf []byte) (written int64, err error)\n\nCopyBuffer is identical to Copy except that it stages through the provided buffer (if one is required) rather than allocating a temporary one."
+    },
+    {
+      "front": "io.CopyN",
+      "back": "func CopyN(dst Writer, src Reader, n int64) (written int64, err error)\n\nCopyN copies n bytes (or until an error) from src to dst."
+    },
+    {
+      "front": "io.LimitReader",
+      "back": "func LimitReader(r Reader, n int64) Reader\n\nLimitReader returns a Reader that reads from r but stops with EOF after n bytes."
+    },
+    {
+      "front": "io.MultiReader",
+      "back": "func MultiReader(readers ...Reader) Reader\n\nMultiReader returns a Reader that's the logical concatenation of the provided input readers."
+    },
+    {
+      "front": "io.MultiWriter",
+      "back": "func MultiWriter(writers ...Writer) Writer\n\nMultiWriter creates a writer that duplicates its writes to all the provided writers, similar to the Unix tee(1) command."
+    },
+    {
+      "front": "io.NewOffsetWriter",
+      "back": "func NewOffsetWriter(w WriterAt, off int64) *OffsetWriter\n\nNewOffsetWriter returns an OffsetWriter that writes to w starting at offset off."
+    },
+    {
+      "front": "io.NewSectionReader",
+      "back": "func NewSectionReader(r ReaderAt, off int64, n int64) *SectionReader\n\nNewSectionReader returns a SectionReader that reads from r starting at offset off and stops with EOF after n bytes."
+    },
+    {
+      "front": "io.NopCloser",
+      "back": "func NopCloser(r Reader) ReadCloser\n\nNopCloser returns a ReadCloser with a no-op Close method wrapping the provided Reader r."
+    },
+    {
+      "front": "io.Pipe",
+      "back": "func Pipe() (*PipeReader, *PipeWriter)\n\nPipe creates a synchronous in-memory pipe."
+    },
+    {
+      "front": "io.ReadAll",
+      "back": "func ReadAll(r Reader) ([]byte, error)\n\nReadAll reads from r until an error or EOF and returns the data it read."
+    },
+    {
+      "front": "io.ReadAtLeast",
+      "back": "func ReadAtLeast(r Reader, buf []byte, min int) (n int, err error)\n\nReadAtLeast reads from r into buf until it has read at least min bytes."
+    },
+    {
+      "front": "io.ReadFull",
+      "back": "func ReadFull(r Reader, buf []byte) (n int, err error)\n\nReadFull reads exactly len(buf) bytes from r into buf."
+    },
+    {
+      "front": "io.TeeReader",
+      "back": "func TeeReader(r Reader, w Writer) Reader\n\nTeeReader returns a Reader that writes to w what it reads from r."
+    },
+    {
+      "front": "io.WriteString",
+      "back": "func WriteString(w Writer, s string) (n int, err error)\n\nWriteString writes the contents of the string s to w, which accepts a slice of bytes."
+    }
+  ]
+}

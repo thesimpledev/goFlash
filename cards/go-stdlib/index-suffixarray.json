@@ -1,0 +1,9 @@
+{
+  "title": "index/suffixarray",
+  "cards": [
+    {
+      "front": "index/suffixarray.New",
+      "back": "func New(data []byte) *Index\n\nNew creates a new Index for data."
+    }
+  ]
+}

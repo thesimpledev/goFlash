@@ -1,0 +1,77 @@
+{
+  "title": "image",
+  "cards": [
+    {
+      "front": "image.Decode",
+      "back": "func Decode(r io.Reader) (Image, string, error)\n\nDecode decodes an image that has been encoded in a registered format."
+    },
+    {
+      "front": "image.DecodeConfig",
+      "back": "func DecodeConfig(r io.Reader) (Config, string, error)\n\nDecodeConfig decodes the color model and dimensions of an image that has been encoded in a registered format."
+    },
+    {
+      "front": "image.NewAlpha",
+      "back": "func NewAlpha(r Rectangle) *Alpha\n\nNewAlpha returns a new Alpha image with the given bounds."
+    },
+    {
+      "front": "image.NewAlpha16",
+      "back": "func NewAlpha16(r Rectangle) *Alpha16\n\nNewAlpha16 returns a new Alpha16 image with the given bounds."
+    },
+    {
+      "front": "image.NewCMYK",
+      "back": "func NewCMYK(r Rectangle) *CMYK\n\nNewCMYK returns a new CMYK image with the given bounds."
+    },
+    {
+      "front": "image.NewGray",
+      "back": "func NewGray(r Rectangle) *Gray\n\nNewGray returns a new Gray image with the given bounds."
+    },
+    {
+      "front": "image.NewGray16",
+      "back": "func NewGray16(r Rectangle) *Gray16\n\nNewGray16 returns a new Gray16 image with the given bounds."
+    },
+    {
+      "front": "image.NewNRGBA",
+      "back": "func NewNRGBA(r Rectangle) *NRGBA\n\nNewNRGBA returns a new NRGBA image with the given bounds."
+    },
+    {
+      "front": "image.NewNRGBA64",
+      "back": "func NewNRGBA64(r Rectangle) *NRGBA64\n\nNewNRGBA64 returns a new NRGBA64 image with the given bounds."
+    },
+    {
+      "front": "image.NewNYCbCrA",
+      "back": "func NewNYCbCrA(r Rectangle, subsampleRatio YCbCrSubsampleRatio) *NYCbCrA\n\nNewNYCbCrA returns a new NYCbCrA image with the given bounds and subsample ratio."
+    },
+    {
+      "front": "image.NewPaletted",
+      "back": "func NewPaletted(r Rectangle, p color.Palette) *Paletted\n\nNewPaletted returns a new Paletted image with the given width, height and palette."
+    },
+    {
+      "front": "image.NewRGBA",
+      "back": "func NewRGBA(r Rectangle) *RGBA\n\nNewRGBA returns a new RGBA image with the given bounds."
+    },
+    {
+      "front": "image.NewRGBA64",
+      "back": "func NewRGBA64(r Rectangle) *RGBA64\n\nNewRGBA64 returns a new RGBA64 image with the given bounds."
+    },
+    {
+      "front": "image.NewUniform",
+      "back": "func NewUniform(c color.Color) *Uniform\n\nNewUniform returns a new Uniform image of the given color."
+    },
+    {
+      "front": "image.NewYCbCr",
+      "back": "func NewYCbCr(r Rectangle, subsampleRatio YCbCrSubsampleRatio) *YCbCr\n\nNewYCbCr returns a new YCbCr image with the given bounds and subsample ratio."
+    },
+    {
+      "front": "image.Pt",
+      "back": "func Pt(X, Y int) Point\n\nPt is shorthand for Point{X, Y}."
+    },
+    {
+      "front": "image.Rect",
+      "back": "func Rect(x0, y0, x1, y1 int) Rectangle\n\nRect is shorthand for Rectangle{Pt(x0, y0), Pt(x1, y1)}."
+    },
+    {
+      "front": "image.RegisterFormat",
+      "back": "func RegisterFormat(name, magic string, decode func(io.Reader) (Image, error), decodeConfig func(io.Reader) (Config, error))\n\nRegisterFormat registers an image format for use by Decode."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "crypto/subtle",
+  "cards": [
+    {
+      "front": "crypto/subtle.ConstantTimeByteEq",
+      "back": "func ConstantTimeByteEq(x, y uint8) int\n\nConstantTimeByteEq returns 1 if x == y and 0 otherwise."
+    },
+    {
+      "front": "crypto/subtle.ConstantTimeCompare",
+      "back": "func ConstantTimeCompare(x, y []byte) int\n\nConstantTimeCompare returns 1 if the two slices, x and y, have equal contents and 0 otherwise."
+    },
+    {
+      "front": "crypto/subtle.ConstantTimeCopy",
+      "back": "func ConstantTimeCopy(v int, x, y []byte)\n\nConstantTimeCopy copies the contents of y into x (a slice of equal length) if v == 1."
+    },
+    {
+      "front": "crypto/subtle.ConstantTimeEq",
+      "back": "func ConstantTimeEq(x, y int32) int\n\nConstantTimeEq returns 1 if x == y and 0 otherwise."
+    },
+    {
+      "front": "crypto/subtle.ConstantTimeLessOrEq",
+      "back": "func ConstantTimeLessOrEq(x, y int) int\n\nConstantTimeLessOrEq returns 1 if x <= y and 0 otherwise."
+    },
+    {
+      "front": "crypto/subtle.ConstantTimeSelect",
+      "back": "func ConstantTimeSelect(v, x, y int) int\n\nConstantTimeSelect returns x if v == 1 and y if v == 0."
+    },
+    {
+      "front": "crypto/subtle.WithDataIndependentTiming",
+      "back": "func WithDataIndependentTiming(f func())\n\nWithDataIndependentTiming enables architecture specific features which ensure that the timing of specific instructions is independent of their inputs before executing f."
+    },
+    {
+      "front": "crypto/subtle.XORBytes",
+      "back": "func XORBytes(dst, x, y []byte) int\n\nXORBytes sets dst[i] = x[i] ^ y[i] for all i < n = min(len(x), len(y)), returning n, the number of bytes written to dst."
+    }
+  ]
+}

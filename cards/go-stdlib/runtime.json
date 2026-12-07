@@ -1,0 +1,145 @@
+{
+  "title": "runtime",
+  "cards": [
+    {
+      "front": "runtime.AddCleanup",
+      "back": "func AddCleanup[T, S any](ptr *T, cleanup func(S), arg S) Cleanup\n\nAddCleanup attaches a cleanup function to ptr."
+    },
+    {
+      "front": "runtime.BlockProfile",
+      "back": "func BlockProfile(p []BlockProfileRecord) (n int, ok bool)\n\nBlockProfile returns n, the number of records in the current blocking profile."
+    },
+    {
+      "front": "runtime.Breakpoint",
+      "back": "func Breakpoint()\n\nBreakpoint executes a breakpoint trap."
+    },
+    {
+      "front": "runtime.CPUProfile",
+      "back": "func CPUProfile() []byte\n\nCPUProfile panics."
+    },
+    {
+      "front": "runtime.Caller",
+      "back": "func Caller(skip int) (pc uintptr, file string, line int, ok bool)\n\nCaller reports file and line number information about function invocations on the calling goroutine's stack."
+    },
+    {
+      "front": "runtime.Callers",
+      "back": "func Callers(skip int, pc []uintptr) int\n\nCallers fills the slice pc with the return program counters of function invocations on the calling goroutine's stack."
+    },
+    {
+      "front": "runtime.CallersFrames",
+      "back": "func CallersFrames(callers []uintptr) *Frames\n\nCallersFrames takes a slice of PC values returned by Callers and prepares to return function/file/line information."
+    },
+    {
+      "front": "runtime.FuncForPC",
+      "back": "func FuncForPC(pc uintptr) *Func\n\nFuncForPC returns a *Func describing the function that contains the given program counter address, or else nil."
+    },
+    {
+      "front": "runtime.GC",
+      "back": "func GC()\n\nGC runs a garbage collection and blocks the caller until the garbage collection is complete."
+    },
+    {
+      "front": "runtime.GOMAXPROCS",
+      "back": "func GOMAXPROCS(n int) int\n\nGOMAXPROCS sets the maximum number of CPUs that can be executing simultaneously and returns the previous setting."
+    },
+    {
+      "front": "runtime.GOROOT",
+      "back": "func GOROOT() string\n\nGOROOT returns the root of the Go tree."
+    },
+    {
+      "front": "runtime.Goexit",
+      "back": "func Goexit()\n\nGoexit terminates the goroutine that calls it."
+    },
+    {
+      "front": "runtime.GoroutineProfile",
+      "back": "func GoroutineProfile(p []StackRecord) (n int, ok bool)\n\nGoroutineProfile returns n, the number of records in the active goroutine stack profile."
+    },
+    {
+      "front": "runtime.Gosched",
+      "back": "func Gosched()\n\nGosched yields the processor, allowing other goroutines to run."
+    },
+    {
+      "front": "runtime.KeepAlive",
+      "back": "func KeepAlive(x any)\n\nKeepAlive marks its argument as currently reachable."
+    },
+    {
+      "front": "runtime.LockOSThread",
+      "back": "func LockOSThread()\n\nLockOSThread wires the calling goroutine to its current operating system thread."
+    },
+    {
+      "front": "runtime.MemProfile",
+      "back": "func MemProfile(p []MemProfileRecord, inuseZero bool) (n int, ok bool)\n\nMemProfile returns a profile of memory allocated and freed per allocation site."
+    },
+    {
+      "front": "runtime.MutexProfile",
+      "back": "func MutexProfile(p []BlockProfileRecord) (n int, ok bool)\n\nMutexProfile returns n, the number of records in the current mutex profile."
+    },
+    {
+      "front": "runtime.NumCPU",
+      "back": "func NumCPU() int\n\nNumCPU returns the number of logical CPUs usable by the current process."
+    },
+    {
+      "front": "runtime.NumCgoCall",
+      "back": "func NumCgoCall() int64\n\nNumCgoCall returns the number of cgo calls made by the current process."
+    },
+    {
+      "front": "runtime.NumGoroutine",
+      "back": "func NumGoroutine() int\n\nNumGoroutine returns the number of goroutines that currently exist."
+    },
+    {
+      "front": "runtime.ReadMemStats",
+      "back": "func ReadMemStats(m *MemStats)\n\nReadMemStats populates m with memory allocator statistics."
+    },
+    {
+      "front": "runtime.ReadTrace",
+      "back": "func ReadTrace() (buf []byte)\n\nReadTrace returns the next chunk of binary tracing data, blocking until data is available."
+    },
+    {
+      "front": "runtime.SetBlockProfileRate",
+      "back": "func SetBlockProfileRate(rate int)\n\nSetBlockProfileRate controls the fraction of goroutine blocking events that are reported in the blocking profile."
+    },
+    {
+      "front": "runtime.SetCPUProfileRate",
+      "back": "func SetCPUProfileRate(hz int)\n\nSetCPUProfileRate sets the CPU profiling rate to hz samples per second."
+    },
+    {
+      "front": "runtime.SetCgoTraceback",
+      "back": "func SetCgoTraceback(version int, traceback, context, symbolizer unsafe.Pointer)\n\nSetCgoTraceback records three C functions to use to gather traceback information from C code and to convert that traceback information into symbolic information."
+    },
+    {
+      "front": "runtime.SetDefaultGOMAXPROCS",
+      "back": "func SetDefaultGOMAXPROCS()\n\nSetDefaultGOMAXPROCS updates the GOMAXPROCS setting to the runtime default, as described by GOMAXPROCS, ignoring the GOMAXPROCS environment variable."
+    },
+    {
+      "front": "runtime.SetFinalizer",
+      "back": "func SetFinalizer(obj any, finalizer any)\n\nSetFinalizer sets the finalizer associated with obj to the provided finalizer function."
+    },
+    {
+      "front": "runtime.SetMutexProfileFraction",
+      "back": "func SetMutexProfileFraction(rate int) int\n\nSetMutexProfileFraction controls the fraction of mutex contention events that are reported in the mutex profile."
+    },
+    {
+      "front": "runtime.Stack",
+      "back": "func Stack(buf []byte, all bool) int\n\nStack formats a stack trace of the calling goroutine into buf and returns the number of bytes written to buf."
+    },
+    {
+      "front": "runtime.StartTrace",
+      "back": "func StartTrace() error\n\nStartTrace enables tracing for the current process."
+    },
+    {
+      "front": "runtime.StopTrace",
+      "back": "func StopTrace()\n\nStopTrace stops tracing, if it was previously enabled."
+    },
+    {
+      "front": "runtime.ThreadCreateProfile",
+      "back": "func ThreadCreateProfile(p []StackRecord) (n int, ok bool)\n\nThreadCreateProfile returns n, the number of records in the thread creation profile."
+    },
+    {
+      "front": "runtime.UnlockOSThread",
+      "back": "func UnlockOSThread()\n\nUnlockOSThread undoes an earlier call to LockOSThread."
+    },
+    {
+      "front": "runtime.Version",
+      "back": "func Version() string\n\nVersion returns the Go tree's version string."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "image/jpeg",
+  "cards": [
+    {
+      "front": "image/jpeg.Decode",
+      "back": "func Decode(r io.Reader) (image.Image, error)\n\nDecode reads a JPEG image from r and returns it as an image.Image."
+    },
+    {
+      "front": "image/jpeg.DecodeConfig",
+      "back": "func DecodeConfig(r io.Reader) (image.Config, error)\n\nDecodeConfig returns the color model and dimensions of a JPEG image without decoding the entire image."
+    },
+    {
+      "front": "image/jpeg.Encode",
+      "back": "func Encode(w io.Writer, m image.Image, o *Options) error\n\nEncode writes the Image m to w in JPEG 4:2:0 baseline format with the given options."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "os/exec",
+  "cards": [
+    {
+      "front": "os/exec.Command",
+      "back": "func Command(name string, arg ...string) *Cmd\n\nCommand returns the Cmd struct to execute the named program with the given arguments."
+    },
+    {
+      "front": "os/exec.CommandContext",
+      "back": "func CommandContext(ctx context.Context, name string, arg ...string) *Cmd\n\nCommandContext is like Command but includes a context."
+    },
+    {
+      "front": "os/exec.LookPath",
+      "back": "func LookPath(file string) (string, error)\n\nLookPath searches for an executable named file in the current path, following the conventions of the host operating system."
+    }
+  ]
+}

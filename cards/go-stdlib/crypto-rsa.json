@@ -1,0 +1,53 @@
+{
+  "title": "crypto/rsa",
+  "cards": [
+    {
+      "front": "crypto/rsa.DecryptOAEP",
+      "back": "func DecryptOAEP(hash hash.Hash, random io.Reader, priv *PrivateKey, ciphertext []byte, label []byte) ([]byte, error)\n\nDecryptOAEP decrypts ciphertext using RSA-OAEP."
+    },
+    {
+      "front": "crypto/rsa.DecryptPKCS1v15",
+      "back": "func DecryptPKCS1v15(random io.Reader, priv *PrivateKey, ciphertext []byte) ([]byte, error)\n\nDecryptPKCS1v15 decrypts a plaintext using RSA and the padding scheme from PKCS #1 v1.5."
+    },
+    {
+      "front": "crypto/rsa.DecryptPKCS1v15SessionKey",
+      "back": "func DecryptPKCS1v15SessionKey(random io.Reader, priv *PrivateKey, ciphertext []byte, key []byte) error\n\nDecryptPKCS1v15SessionKey decrypts a session key using RSA and the padding scheme from PKCS #1 v1.5."
+    },
+    {
+      "front": "crypto/rsa.EncryptOAEP",
+      "back": "func EncryptOAEP(hash hash.Hash, random io.Reader, pub *PublicKey, msg []byte, label []byte) ([]byte, error)\n\nEncryptOAEP encrypts the given message with RSA-OAEP."
+    },
+    {
+      "front": "crypto/rsa.EncryptOAEPWithOptions",
+      "back": "func EncryptOAEPWithOptions(random io.Reader, pub *PublicKey, msg []byte, opts *OAEPOptions) ([]byte, error)\n\nEncryptOAEPWithOptions encrypts the given message with RSA-OAEP using the provided options."
+    },
+    {
+      "front": "crypto/rsa.EncryptPKCS1v15",
+      "back": "func EncryptPKCS1v15(random io.Reader, pub *PublicKey, msg []byte) ([]byte, error)\n\nEncryptPKCS1v15 encrypts the given message with RSA and the padding scheme from PKCS #1 v1.5."
+    },
+    {
+      "front": "crypto/rsa.GenerateKey",
+      "back": "func GenerateKey(random io.Reader, bits int) (*PrivateKey, error)\n\nGenerateKey generates a random RSA private key of the given bit size."
+    },
+    {
+      "front": "crypto/rsa.GenerateMultiPrimeKey",
+      "back": "func GenerateMultiPrimeKey(random io.Reader, nprimes int, bits int) (*PrivateKey, error)\n\nGenerateMultiPrimeKey generates a multi-prime RSA keypair of the given bit size and the given random source."
+    },
+    {
+      "front": "crypto/rsa.SignPKCS1v15",
+      "back": "func SignPKCS1v15(random io.Reader, priv *PrivateKey, hash crypto.Hash, hashed []byte) ([]byte, error)\n\nSignPKCS1v15 calculates the signature of hashed using RSASSA-PKCS1-V1_5-SIGN from RSA PKCS #1 v1.5."
+    },
+    {
+      "front": "crypto/rsa.SignPSS",
+      "back": "func SignPSS(random io.Reader, priv *PrivateKey, hash crypto.Hash, digest []byte, opts *PSSOptions) ([]byte, error)\n\nSignPSS calculates the signature of digest using PSS."
+    },
+    {
+      "front": "crypto/rsa.VerifyPKCS1v15",
+      "back": "func VerifyPKCS1v15(pub *PublicKey, hash crypto.Hash, hashed []byte, sig []byte) error\n\nVerifyPKCS1v15 verifies an RSA PKCS #1 v1.5 signature."
+    },
+    {
+      "front": "crypto/rsa.VerifyPSS",
+      "back": "func VerifyPSS(pub *PublicKey, hash crypto.Hash, digest []byte, sig []byte, opts *PSSOptions) error\n\nVerifyPSS verifies a PSS signature."
+    }
+  ]
+}

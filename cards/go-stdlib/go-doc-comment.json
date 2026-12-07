@@ -1,0 +1,9 @@
+{
+  "title": "go/doc/comment",
+  "cards": [
+    {
+      "front": "go/doc/comment.DefaultLookupPackage",
+      "back": "func DefaultLookupPackage(name string) (importPath string, ok bool)\n\nDefaultLookupPackage is the default package lookup function, used when Parser.LookupPackage is nil."
+    }
+  ]
+}

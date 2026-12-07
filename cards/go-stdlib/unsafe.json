@@ -1,0 +1,37 @@
+{
+  "title": "unsafe",
+  "cards": [
+    {
+      "front": "unsafe.Add",
+      "back": "func Add(ptr Pointer, len IntegerType) Pointer\n\nThe function Add adds len to ptr and returns the updated pointer Pointer(uintptr(ptr) + uintptr(len))."
+    },
+    {
+      "front": "unsafe.Alignof",
+      "back": "func Alignof(x ArbitraryType) uintptr\n\nAlignof takes an expression x of any type and returns the required alignment of a hypothetical variable v as if v was declared via var v = x."
+    },
+    {
+      "front": "unsafe.Offsetof",
+      "back": "func Offsetof(x ArbitraryType) uintptr\n\nOffsetof returns the offset within the struct of the field represented by x, which must be of the form structValue.field."
+    },
+    {
+      "front": "unsafe.Sizeof",
+      "back": "func Sizeof(x ArbitraryType) uintptr\n\nSizeof takes an expression x of any type and returns the size in bytes of a hypothetical variable v as if v was declared via var v = x."
+    },
+    {
+      "front": "unsafe.Slice",
+      "back": "func Slice(ptr *ArbitraryType, len IntegerType) []ArbitraryType\n\nThe function Slice returns a slice whose underlying array starts at ptr and whose length and capacity are len."
+    },
+    {
+      "front": "unsafe.SliceData",
+      "back": "func SliceData(slice []ArbitraryType) *ArbitraryType\n\nSliceData returns a pointer to the underlying array of the argument slice."
+    },
+    {
+      "front": "unsafe.String",
+      "back": "func String(ptr *byte, len IntegerType) string\n\nString returns a string value whose underlying bytes start at ptr and whose length is len."
+    },
+    {
+      "front": "unsafe.StringData",
+      "back": "func StringData(str string) *byte\n\nStringData returns a pointer to the underlying bytes of str."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "mime/quotedprintable",
+  "cards": [
+    {
+      "front": "mime/quotedprintable.NewReader",
+      "back": "func NewReader(r io.Reader) *Reader\n\nNewReader returns a quoted-printable reader, decoding from r."
+    },
+    {
+      "front": "mime/quotedprintable.NewWriter",
+      "back": "func NewWriter(w io.Writer) *Writer\n\nNewWriter returns a new Writer that writes to w."
+    }
+  ]
+}

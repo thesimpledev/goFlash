@@ -1,0 +1,17 @@
+{
+  "title": "image/png",
+  "cards": [
+    {
+      "front": "image/png.Decode",
+      "back": "func Decode(r io.Reader) (image.Image, error)\n\nDecode reads a PNG image from r and returns it as an image.Image."
+    },
+    {
+      "front": "image/png.DecodeConfig",
+      "back": "func DecodeConfig(r io.Reader) (image.Config, error)\n\nDecodeConfig returns the color model and dimensions of a PNG image without decoding the entire image."
+    },
+    {
+      "front": "image/png.Encode",
+      "back": "func Encode(w io.Writer, m image.Image) error\n\nEncode writes the Image m to w in PNG format."
+    }
+  ]
+}

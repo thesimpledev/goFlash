@@ -1,0 +1,101 @@
+{
+  "title": "encoding/json/v2",
+  "cards": [
+    {
+      "front": "encoding/json/v2.DefaultOptionsV2",
+      "back": "func DefaultOptionsV2() Options\n\nDefaultOptionsV2 is the full set of all options that define v2 semantics."
+    },
+    {
+      "front": "encoding/json/v2.Deterministic",
+      "back": "func Deterministic(v bool) Options\n\nDeterministic specifies that marshaling the same input value will always serialize as the same output bytes."
+    },
+    {
+      "front": "encoding/json/v2.FormatNilMapAsNull",
+      "back": "func FormatNilMapAsNull(v bool) Options\n\nFormatNilMapAsNull specifies that a nil Go map should marshal as a JSON null instead of the default representation as an empty JSON object."
+    },
+    {
+      "front": "encoding/json/v2.FormatNilSliceAsNull",
+      "back": "func FormatNilSliceAsNull(v bool) Options\n\nFormatNilSliceAsNull specifies that a nil Go slice should marshal as a JSON null instead of the default representation as an empty JSON array (or an empty JSON string in the case of ~[]byte)."
+    },
+    {
+      "front": "encoding/json/v2.GetOption",
+      "back": "func GetOption[T any](opts Options, setter func(T) Options) (T, bool)\n\nGetOption returns the value stored in opts with the provided setter, reporting whether the value is present."
+    },
+    {
+      "front": "encoding/json/v2.JoinMarshalers",
+      "back": "func JoinMarshalers(ms ...*Marshalers) *Marshalers\n\nJoinMarshalers constructs a flattened list of marshal functions."
+    },
+    {
+      "front": "encoding/json/v2.JoinOptions",
+      "back": "func JoinOptions(srcs ...Options) Options\n\nJoinOptions coalesces the provided list of options into a single Options."
+    },
+    {
+      "front": "encoding/json/v2.JoinUnmarshalers",
+      "back": "func JoinUnmarshalers(us ...*Unmarshalers) *Unmarshalers\n\nJoinUnmarshalers constructs a flattened list of unmarshal functions."
+    },
+    {
+      "front": "encoding/json/v2.Marshal",
+      "back": "func Marshal(in any, opts ...Options) (out []byte, err error)\n\nMarshal serializes a Go value as a []byte according to the provided marshal and encode options (while ignoring unmarshal or decode options)."
+    },
+    {
+      "front": "encoding/json/v2.MarshalEncode",
+      "back": "func MarshalEncode(out *jsontext.Encoder, in any, opts ...Options) (err error)\n\nMarshalEncode serializes a Go value into an jsontext.Encoder according to the provided marshal or encode options (while ignoring unmarshal or decode options)."
+    },
+    {
+      "front": "encoding/json/v2.MarshalFunc",
+      "back": "func MarshalFunc[T any](fn func(T) ([]byte, error)) *Marshalers\n\nMarshalFunc constructs a type-specific marshaler that specifies how to marshal values of type T. T can be any type except a named pointer."
+    },
+    {
+      "front": "encoding/json/v2.MarshalToFunc",
+      "back": "func MarshalToFunc[T any](fn func(*jsontext.Encoder, T) error) *Marshalers\n\nMarshalToFunc constructs a type-specific marshaler that specifies how to marshal values of type T. T can be any type except a named pointer."
+    },
+    {
+      "front": "encoding/json/v2.MarshalWrite",
+      "back": "func MarshalWrite(out io.Writer, in any, opts ...Options) (err error)\n\nMarshalWrite serializes a Go value into an io.Writer according to the provided marshal and encode options (while ignoring unmarshal or decode options)."
+    },
+    {
+      "front": "encoding/json/v2.MatchCaseInsensitiveNames",
+      "back": "func MatchCaseInsensitiveNames(v bool) Options\n\nMatchCaseInsensitiveNames specifies that JSON object members are matched against Go struct fields using a case-insensitive match of the name."
+    },
+    {
+      "front": "encoding/json/v2.OmitZeroStructFields",
+      "back": "func OmitZeroStructFields(v bool) Options\n\nOmitZeroStructFields specifies that zero-valued fields of Go struct should be omitted from the marshaled output."
+    },
+    {
+      "front": "encoding/json/v2.RejectUnknownMembers",
+      "back": "func RejectUnknownMembers(v bool) Options\n\nRejectUnknownMembers specifies that unknown members should be rejected when unmarshaling a JSON object."
+    },
+    {
+      "front": "encoding/json/v2.StringifyNumbers",
+      "back": "func StringifyNumbers(v bool) Options\n\nStringifyNumbers specifies that types that would normally be encoded as a JSON number instead be encoded as a JSON string containing the equivalent JSON number value."
+    },
+    {
+      "front": "encoding/json/v2.Unmarshal",
+      "back": "func Unmarshal(in []byte, out any, opts ...Options) (err error)\n\nUnmarshal decodes a []byte input into a Go value according to the provided unmarshal and decode options (while ignoring marshal or encode options)."
+    },
+    {
+      "front": "encoding/json/v2.UnmarshalDecode",
+      "back": "func UnmarshalDecode(in *jsontext.Decoder, out any, opts ...Options) (err error)\n\nUnmarshalDecode deserializes a Go value from a jsontext.Decoder according to the provided unmarshal or decode options (while ignoring marshal or encode options)."
+    },
+    {
+      "front": "encoding/json/v2.UnmarshalFromFunc",
+      "back": "func UnmarshalFromFunc[T any](fn func(*jsontext.Decoder, T) error) *Unmarshalers\n\nUnmarshalFromFunc constructs a type-specific unmarshaler that specifies how to unmarshal values of type T. T must be an unnamed pointer or an interface type."
+    },
+    {
+      "front": "encoding/json/v2.UnmarshalFunc",
+      "back": "func UnmarshalFunc[T any](fn func([]byte, T) error) *Unmarshalers\n\nUnmarshalFunc constructs a type-specific unmarshaler that specifies how to unmarshal values of type T. T must be an unnamed pointer or an interface type."
+    },
+    {
+      "front": "encoding/json/v2.UnmarshalRead",
+      "back": "func UnmarshalRead(in io.Reader, out any, opts ...Options) (err error)\n\nUnmarshalRead deserializes a Go value from an io.Reader according to the provided unmarshal and decode options (while ignoring marshal or encode options)."
+    },
+    {
+      "front": "encoding/json/v2.WithMarshalers",
+      "back": "func WithMarshalers(v *Marshalers) Options\n\nWithMarshalers specifies a list of type-specific marshalers to use, which can be used to override the default marshal behavior for values of particular types."
+    },
+    {
+      "front": "encoding/json/v2.WithUnmarshalers",
+      "back": "func WithUnmarshalers(v *Unmarshalers) Options\n\nWithUnmarshalers specifies a list of type-specific unmarshalers to use, which can be used to override the default unmarshal behavior for values of particular types."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "go/token",
+  "cards": [
+    {
+      "front": "go/token.IsExported",
+      "back": "func IsExported(name string) bool\n\nIsExported reports whether name starts with an upper-case letter."
+    },
+    {
+      "front": "go/token.IsIdentifier",
+      "back": "func IsIdentifier(name string) bool\n\nIsIdentifier reports whether name is a Go identifier, that is, a non-empty string made up of letters, digits, and underscores, where the first character is not a digit."
+    },
+    {
+      "front": "go/token.IsKeyword",
+      "back": "func IsKeyword(name string) bool\n\nIsKeyword reports whether name is a Go keyword, such as \"func\" or \"return\"."
+    },
+    {
+      "front": "go/token.Lookup",
+      "back": "func Lookup(ident string) Token\n\nLookup maps an identifier to its keyword token or IDENT (if not a keyword)."
+    },
+    {
+      "front": "go/token.NewFileSet",
+      "back": "func NewFileSet() *FileSet\n\nNewFileSet creates a new file set."
+    }
+  ]
+}

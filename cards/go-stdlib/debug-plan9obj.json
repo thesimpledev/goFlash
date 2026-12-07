@@ -1,0 +1,13 @@
+{
+  "title": "debug/plan9obj",
+  "cards": [
+    {
+      "front": "debug/plan9obj.NewFile",
+      "back": "func NewFile(r io.ReaderAt) (*File, error)\n\nNewFile creates a new File for accessing a Plan 9 binary in an underlying reader."
+    },
+    {
+      "front": "debug/plan9obj.Open",
+      "back": "func Open(name string) (*File, error)\n\nOpen opens the named file using os.Open and prepares it for use as a Plan 9 a.out binary."
+    }
+  ]
+}

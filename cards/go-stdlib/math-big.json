@@ -1,0 +1,25 @@
+{
+  "title": "math/big",
+  "cards": [
+    {
+      "front": "math/big.Jacobi",
+      "back": "func Jacobi(x, y *Int) int\n\nJacobi returns the Jacobi symbol (x/y), either +1, -1, or 0."
+    },
+    {
+      "front": "math/big.NewFloat",
+      "back": "func NewFloat(x float64) *Float\n\nNewFloat allocates and returns a new Float set to x, with precision 53 and rounding mode ToNearestEven."
+    },
+    {
+      "front": "math/big.NewInt",
+      "back": "func NewInt(x int64) *Int\n\nNewInt allocates and returns a new Int set to x."
+    },
+    {
+      "front": "math/big.NewRat",
+      "back": "func NewRat(a, b int64) *Rat\n\nNewRat creates a new Rat with numerator a and denominator b."
+    },
+    {
+      "front": "math/big.ParseFloat",
+      "back": "func ParseFloat(s string, base int, prec uint, mode RoundingMode) (f *Float, b int, err error)\n\nParseFloat is like f.Parse(s, base) with f set to the given precision and rounding mode."
+    }
+  ]
+}

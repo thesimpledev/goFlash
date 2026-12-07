@@ -1,0 +1,21 @@
+{
+  "title": "debug/macho",
+  "cards": [
+    {
+      "front": "debug/macho.NewFatFile",
+      "back": "func NewFatFile(r io.ReaderAt) (*FatFile, error)\n\nNewFatFile creates a new FatFile for accessing all the Mach-O images in a universal binary."
+    },
+    {
+      "front": "debug/macho.NewFile",
+      "back": "func NewFile(r io.ReaderAt) (*File, error)\n\nNewFile creates a new File for accessing a Mach-O binary in an underlying reader."
+    },
+    {
+      "front": "debug/macho.Open",
+      "back": "func Open(name string) (*File, error)\n\nOpen opens the named file using os.Open and prepares it for use as a Mach-O binary."
+    },
+    {
+      "front": "debug/macho.OpenFat",
+      "back": "func OpenFat(name string) (*FatFile, error)\n\nOpenFat opens the named file using os.Open and prepares it for use as a Mach-O universal binary."
+    }
+  ]
+}

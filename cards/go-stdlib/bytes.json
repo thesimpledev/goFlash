@@ -1,0 +1,249 @@
+{
+  "title": "bytes",
+  "cards": [
+    {
+      "front": "bytes.Clone",
+      "back": "func Clone(b []byte) []byte\n\nClone returns a copy of b[:len(b)]."
+    },
+    {
+      "front": "bytes.Compare",
+      "back": "func Compare(a, b []byte) int\n\nCompare returns an integer comparing two byte slices lexicographically."
+    },
+    {
+      "front": "bytes.Contains",
+      "back": "func Contains(b, subslice []byte) bool\n\nContains reports whether subslice is within b."
+    },
+    {
+      "front": "bytes.ContainsAny",
+      "back": "func ContainsAny(b []byte, chars string) bool\n\nContainsAny reports whether any of the UTF-8-encoded code points in chars are within b."
+    },
+    {
+      "front": "bytes.ContainsFunc",
+      "back": "func ContainsFunc(b []byte, f func(rune) bool) bool\n\nContainsFunc reports whether any of the UTF-8-encoded code points r within b satisfy f(r)."
+    },
+    {
+      "front": "bytes.ContainsRune",
+      "back": "func ContainsRune(b []byte, r rune) bool\n\nContainsRune reports whether the rune is contained in the UTF-8-encoded byte slice b."
+    },
+    {
+      "front": "bytes.Count",
+      "back": "func Count(s, sep []byte) int\n\nCount counts the number of non-overlapping instances of sep in s."
+    },
+    {
+      "front": "bytes.Cut",
+      "back": "func Cut(s, sep []byte) (before, after []byte, found bool)\n\nCut slices s around the first instance of sep, returning the text before and after sep."
+    },
+    {
+      "front": "bytes.CutLast",
+      "back": "func CutLast(s, sep []byte) (before, after []byte, found bool)\n\nCutLast slices s around the last instance of sep, returning the text before and after sep."
+    },
+    {
+      "front": "bytes.CutPrefix",
+      "back": "func CutPrefix(s, prefix []byte) (after []byte, found bool)\n\nCutPrefix returns s without the provided leading prefix byte slice and reports whether it found the prefix."
+    },
+    {
+      "front": "bytes.CutSuffix",
+      "back": "func CutSuffix(s, suffix []byte) (before []byte, found bool)\n\nCutSuffix returns s without the provided ending suffix byte slice and reports whether it found the suffix."
+    },
+    {
+      "front": "bytes.Equal",
+      "back": "func Equal(a, b []byte) bool\n\nEqual reports whether a and b are the same length and contain the same bytes."
+    },
+    {
+      "front": "bytes.EqualFold",
+      "back": "func EqualFold(s, t []byte) bool\n\nEqualFold reports whether s and t, interpreted as UTF-8 strings, are equal under simple Unicode case-folding, which is a more general form of case-insensitivity."
+    },
+    {
+      "front": "bytes.Fields",
+      "back": "func Fields(s []byte) [][]byte\n\nFields interprets s as a sequence of UTF-8-encoded code points."
+    },
+    {
+      "front": "bytes.FieldsFunc",
+      "back": "func FieldsFunc(s []byte, f func(rune) bool) [][]byte\n\nFieldsFunc interprets s as a sequence of UTF-8-encoded code points."
+    },
+    {
+      "front": "bytes.FieldsFuncSeq",
+      "back": "func FieldsFuncSeq(s []byte, f func(rune) bool) iter.Seq[[]byte]\n\nFieldsFuncSeq returns an iterator over subslices of s split around runs of Unicode code points satisfying f(c)."
+    },
+    {
+      "front": "bytes.FieldsSeq",
+      "back": "func FieldsSeq(s []byte) iter.Seq[[]byte]\n\nFieldsSeq returns an iterator over subslices of s split around runs of whitespace characters, as defined by unicode.IsSpace."
+    },
+    {
+      "front": "bytes.HasPrefix",
+      "back": "func HasPrefix(s, prefix []byte) bool\n\nHasPrefix reports whether the byte slice s begins with prefix."
+    },
+    {
+      "front": "bytes.HasSuffix",
+      "back": "func HasSuffix(s, suffix []byte) bool\n\nHasSuffix reports whether the byte slice s ends with suffix."
+    },
+    {
+      "front": "bytes.Index",
+      "back": "func Index(s, sep []byte) int\n\nIndex returns the index of the first instance of sep in s, or -1 if sep is not present in s."
+    },
+    {
+      "front": "bytes.IndexAny",
+      "back": "func IndexAny(s []byte, chars string) int\n\nIndexAny interprets s as a sequence of UTF-8-encoded Unicode code points."
+    },
+    {
+      "front": "bytes.IndexByte",
+      "back": "func IndexByte(b []byte, c byte) int\n\nIndexByte returns the index of the first instance of c in b, or -1 if c is not present in b."
+    },
+    {
+      "front": "bytes.IndexFunc",
+      "back": "func IndexFunc(s []byte, f func(r rune) bool) int\n\nIndexFunc interprets s as a sequence of UTF-8-encoded code points."
+    },
+    {
+      "front": "bytes.IndexRune",
+      "back": "func IndexRune(s []byte, r rune) int\n\nIndexRune interprets s as a sequence of UTF-8-encoded code points."
+    },
+    {
+      "front": "bytes.Join",
+      "back": "func Join(s [][]byte, sep []byte) []byte\n\nJoin concatenates the elements of s to create a new byte slice."
+    },
+    {
+      "front": "bytes.LastIndex",
+      "back": "func LastIndex(s, sep []byte) int\n\nLastIndex returns the index of the last instance of sep in s, or -1 if sep is not present in s."
+    },
+    {
+      "front": "bytes.LastIndexAny",
+      "back": "func LastIndexAny(s []byte, chars string) int\n\nLastIndexAny interprets s as a sequence of UTF-8-encoded Unicode code points."
+    },
+    {
+      "front": "bytes.LastIndexByte",
+      "back": "func LastIndexByte(s []byte, c byte) int\n\nLastIndexByte returns the index of the last instance of c in s, or -1 if c is not present in s."
+    },
+    {
+      "front": "bytes.LastIndexFunc",
+      "back": "func LastIndexFunc(s []byte, f func(r rune) bool) int\n\nLastIndexFunc interprets s as a sequence of UTF-8-encoded code points."
+    },
+    {
+      "front": "bytes.Lines",
+      "back": "func Lines(s []byte) iter.Seq[[]byte]\n\nLines returns an iterator over the newline-terminated lines in the byte slice s."
+    },
+    {
+      "front": "bytes.Map",
+      "back": "func Map(mapping func(r rune) rune, s []byte) []byte\n\nMap returns a copy of the byte slice s with all its characters modified according to the mapping function."
+    },
+    {
+      "front": "bytes.NewBuffer",
+      "back": "func NewBuffer(buf []byte) *Buffer\n\nNewBuffer creates and initializes a new Buffer using buf as its initial contents."
+    },
+    {
+      "front": "bytes.NewBufferString",
+      "back": "func NewBufferString(s string) *Buffer\n\nNewBufferString creates and initializes a new Buffer using string s as its initial contents."
+    },
+    {
+      "front": "bytes.NewReader",
+      "back": "func NewReader(b []byte) *Reader\n\nNewReader returns a new Reader reading from b."
+    },
+    {
+      "front": "bytes.Repeat",
+      "back": "func Repeat(b []byte, count int) []byte\n\nRepeat returns a new byte slice consisting of count copies of b."
+    },
+    {
+      "front": "bytes.Replace",
+      "back": "func Replace(s, old, new []byte, n int) []byte\n\nReplace returns a copy of the slice s with the first n non-overlapping instances of old replaced by new."
+    },
+    {
+      "front": "bytes.ReplaceAll",
+      "back": "func ReplaceAll(s, old, new []byte) []byte\n\nReplaceAll returns a copy of the slice s with all non-overlapping instances of old replaced by new."
+    },
+    {
+      "front": "bytes.Runes",
+      "back": "func Runes(s []byte) []rune\n\nRunes interprets s as a sequence of UTF-8-encoded code points."
+    },
+    {
+      "front": "bytes.Split",
+      "back": "func Split(s, sep []byte) [][]byte\n\nSplit slices s into all subslices separated by sep and returns a slice of the subslices between those separators."
+    },
+    {
+      "front": "bytes.SplitAfter",
+      "back": "func SplitAfter(s, sep []byte) [][]byte\n\nSplitAfter slices s into all subslices after each instance of sep and returns a slice of those subslices."
+    },
+    {
+      "front": "bytes.SplitAfterN",
+      "back": "func SplitAfterN(s, sep []byte, n int) [][]byte\n\nSplitAfterN slices s into subslices after each instance of sep and returns a slice of those subslices."
+    },
+    {
+      "front": "bytes.SplitAfterSeq",
+      "back": "func SplitAfterSeq(s, sep []byte) iter.Seq[[]byte]\n\nSplitAfterSeq returns an iterator over subslices of s split after each instance of sep."
+    },
+    {
+      "front": "bytes.SplitN",
+      "back": "func SplitN(s, sep []byte, n int) [][]byte\n\nSplitN slices s into subslices separated by sep and returns a slice of the subslices between those separators."
+    },
+    {
+      "front": "bytes.SplitSeq",
+      "back": "func SplitSeq(s, sep []byte) iter.Seq[[]byte]\n\nSplitSeq returns an iterator over all subslices of s separated by sep."
+    },
+    {
+      "front": "bytes.Title",
+      "back": "func Title(s []byte) []byte\n\nTitle treats s as UTF-8-encoded bytes and returns a copy with all Unicode letters that begin words mapped to their title case."
+    },
+    {
+      "front": "bytes.ToLower",
+      "back": "func ToLower(s []byte) []byte\n\nToLower returns a copy of the byte slice s with all Unicode letters mapped to their lower case."
+    },
+    {
+      "front": "bytes.ToLowerSpecial",
+      "back": "func ToLowerSpecial(c unicode.SpecialCase, s []byte) []byte\n\nToLowerSpecial treats s as UTF-8-encoded bytes and returns a copy with all the Unicode letters mapped to their lower case, giving priority to the special casing rules."
+    },
+    {
+      "front": "bytes.ToTitle",
+      "back": "func ToTitle(s []byte) []byte\n\nToTitle treats s as UTF-8-encoded bytes and returns a copy with all the Unicode letters mapped to their title case."
+    },
+    {
+      "front": "bytes.ToTitleSpecial",
+      "back": "func ToTitleSpecial(c unicode.SpecialCase, s []byte) []byte\n\nToTitleSpecial treats s as UTF-8-encoded bytes and returns a copy with all the Unicode letters mapped to their title case, giving priority to the special casing rules."
+    },
+    {
+      "front": "bytes.ToUpper",
+      "back": "func ToUpper(s []byte) []byte\n\nToUpper returns a copy of the byte slice s with all Unicode letters mapped to their upper case."
+    },
+    {
+      "front": "bytes.ToUpperSpecial",
+      "back": "func ToUpperSpecial(c unicode.SpecialCase, s []byte) []byte\n\nToUpperSpecial treats s as UTF-8-encoded bytes and returns a copy with all the Unicode letters mapped to their upper case, giving priority to the special casing rules."
+    },
+    {
+      "front": "bytes.ToValidUTF8",
+      "back": "func ToValidUTF8(s, replacement []byte) []byte\n\nToValidUTF8 treats s as UTF-8-encoded bytes and returns a copy with each run of bytes representing invalid UTF-8 replaced with the bytes in replacement, which may be empty."
+    },
+    {
+      "front": "bytes.Trim",
+      "back": "func Trim(s []byte, cutset string) []byte\n\nTrim returns a subslice of s by slicing off all leading and trailing UTF-8-encoded code points contained in cutset."
+    },
+    {
+      "front": "bytes.TrimFunc",
+      "back": "func TrimFunc(s []byte, f func(r rune) bool) []byte\n\nTrimFunc returns a subslice of s by slicing off all leading and trailing UTF-8-encoded code points c that satisfy f(c)."
+    },
+    {
+      "front": "bytes.TrimLeft",
+      "back": "func TrimLeft(s []byte, cutset string) []byte\n\nTrimLeft returns a subslice of s by slicing off all leading UTF-8-encoded code points contained in cutset."
+    },
+    {
+      "front": "bytes.TrimLeftFunc",
+      "back": "func TrimLeftFunc(s []byte, f func(r rune) bool) []byte\n\nTrimLeftFunc treats s as UTF-8-encoded bytes and returns a subslice of s by slicing off all leading UTF-8-encoded code points c that satisfy f(c)."
+    },
+    {
+      "front": "bytes.TrimPrefix",
+      "back": "func TrimPrefix(s, prefix []byte) []byte\n\nTrimPrefix returns s without the provided leading prefix string."
+    },
+    {
+      "front": "bytes.TrimRight",
+      "back": "func TrimRight(s []byte, cutset string) []byte\n\nTrimRight returns a subslice of s by slicing off all trailing UTF-8-encoded code points that are contained in cutset."
+    },
+    {
+      "front": "bytes.TrimRightFunc",
+      "back": "func TrimRightFunc(s []byte, f func(r rune) bool) []byte\n\nTrimRightFunc returns a subslice of s by slicing off all trailing UTF-8-encoded code points c that satisfy f(c)."
+    },
+    {
+      "front": "bytes.TrimSpace",
+      "back": "func TrimSpace(s []byte) []byte\n\nTrimSpace returns a subslice of s by slicing off all leading and trailing white space, as defined by Unicode."
+    },
+    {
+      "front": "bytes.TrimSuffix",
+      "back": "func TrimSuffix(s, suffix []byte) []byte\n\nTrimSuffix returns s without the provided trailing suffix string."
+    }
+  ]
+}

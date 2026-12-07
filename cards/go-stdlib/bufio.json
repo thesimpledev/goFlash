@@ -1,0 +1,45 @@
+{
+  "title": "bufio",
+  "cards": [
+    {
+      "front": "bufio.NewReadWriter",
+      "back": "func NewReadWriter(r *Reader, w *Writer) *ReadWriter\n\nNewReadWriter allocates a new ReadWriter that dispatches to r and w."
+    },
+    {
+      "front": "bufio.NewReader",
+      "back": "func NewReader(rd io.Reader) *Reader\n\nNewReader returns a new Reader whose buffer has the default size."
+    },
+    {
+      "front": "bufio.NewReaderSize",
+      "back": "func NewReaderSize(rd io.Reader, size int) *Reader\n\nNewReaderSize returns a new Reader whose buffer has at least the specified size."
+    },
+    {
+      "front": "bufio.NewScanner",
+      "back": "func NewScanner(r io.Reader) *Scanner\n\nNewScanner returns a new Scanner to read from r."
+    },
+    {
+      "front": "bufio.NewWriter",
+      "back": "func NewWriter(w io.Writer) *Writer\n\nNewWriter returns a new Writer whose buffer has the default size."
+    },
+    {
+      "front": "bufio.NewWriterSize",
+      "back": "func NewWriterSize(w io.Writer, size int) *Writer\n\nNewWriterSize returns a new Writer whose buffer has at least the specified size."
+    },
+    {
+      "front": "bufio.ScanBytes",
+      "back": "func ScanBytes(data []byte, atEOF bool) (advance int, token []byte, err error)\n\nScanBytes is a split function for a Scanner that returns each byte as a token."
+    },
+    {
+      "front": "bufio.ScanLines",
+      "back": "func ScanLines(data []byte, atEOF bool) (advance int, token []byte, err error)\n\nScanLines is a split function for a Scanner that returns each line of text, stripped of any trailing end-of-line marker."
+    },
+    {
+      "front": "bufio.ScanRunes",
+      "back": "func ScanRunes(data []byte, atEOF bool) (advance int, token []byte, err error)\n\nScanRunes is a split function for a Scanner that returns each UTF-8-encoded rune as a token."
+    },
+    {
+      "front": "bufio.ScanWords",
+      "back": "func ScanWords(data []byte, atEOF bool) (advance int, token []byte, err error)\n\nScanWords is a split function for a Scanner that returns each space-separated word of text, with surrounding spaces deleted."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "text/template/parse",
+  "cards": [
+    {
+      "front": "text/template/parse.IsEmptyTree",
+      "back": "func IsEmptyTree(n Node) bool\n\nIsEmptyTree reports whether this tree (node) is empty of everything but space or comments."
+    },
+    {
+      "front": "text/template/parse.New",
+      "back": "func New(name string, funcs ...map[string]any) *Tree\n\nNew allocates a new parse tree with the given name."
+    },
+    {
+      "front": "text/template/parse.NewIdentifier",
+      "back": "func NewIdentifier(ident string) *IdentifierNode\n\nNewIdentifier returns a new IdentifierNode with the given identifier name."
+    },
+    {
+      "front": "text/template/parse.Parse",
+      "back": "func Parse(name, text, leftDelim, rightDelim string, funcs ...map[string]any) (map[string]*Tree, error)\n\nParse returns a map from template name to Tree, created by parsing the templates described in the argument string."
+    }
+  ]
+}

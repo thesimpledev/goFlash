@@ -1,0 +1,29 @@
+{
+  "title": "errors",
+  "cards": [
+    {
+      "front": "errors.As",
+      "back": "func As(err error, target any) bool\n\nAs finds the first error in err's tree that matches target, and if one is found, sets target to that error value and returns true."
+    },
+    {
+      "front": "errors.AsType",
+      "back": "func AsType[E error](err error) (E, bool)\n\nAsType finds the first error in err's tree that matches the type E, and if one is found, returns that error value and true."
+    },
+    {
+      "front": "errors.Is",
+      "back": "func Is(err, target error) bool\n\nIs reports whether any error in err's tree matches target."
+    },
+    {
+      "front": "errors.Join",
+      "back": "func Join(errs ...error) error\n\nJoin returns an error that wraps the given errors."
+    },
+    {
+      "front": "errors.New",
+      "back": "func New(text string) error\n\nNew returns an error that formats as the given text."
+    },
+    {
+      "front": "errors.Unwrap",
+      "back": "func Unwrap(err error) error\n\nUnwrap returns the result of calling the Unwrap method on err, if err's type contains an Unwrap method returning error."
+    }
+  ]
+}

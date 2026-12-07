@@ -1,0 +1,13 @@
+{
+  "title": "debug/buildinfo",
+  "cards": [
+    {
+      "front": "debug/buildinfo.Read",
+      "back": "func Read(r io.ReaderAt) (*BuildInfo, error)\n\nRead returns build information embedded in a Go binary file accessed through the given ReaderAt."
+    },
+    {
+      "front": "debug/buildinfo.ReadFile",
+      "back": "func ReadFile(name string) (info *BuildInfo, err error)\n\nReadFile returns build information embedded in a Go binary file at the given path."
+    }
+  ]
+}

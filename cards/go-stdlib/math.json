@@ -1,0 +1,273 @@
+{
+  "title": "math",
+  "cards": [
+    {
+      "front": "math.Abs",
+      "back": "func Abs(x float64) float64\n\nAbs returns the absolute value of x."
+    },
+    {
+      "front": "math.Acos",
+      "back": "func Acos(x float64) float64\n\nAcos returns the arccosine, in radians, of x."
+    },
+    {
+      "front": "math.Acosh",
+      "back": "func Acosh(x float64) float64\n\nAcosh returns the inverse hyperbolic cosine of x."
+    },
+    {
+      "front": "math.Asin",
+      "back": "func Asin(x float64) float64\n\nAsin returns the arcsine, in radians, of x."
+    },
+    {
+      "front": "math.Asinh",
+      "back": "func Asinh(x float64) float64\n\nAsinh returns the inverse hyperbolic sine of x."
+    },
+    {
+      "front": "math.Atan",
+      "back": "func Atan(x float64) float64\n\nAtan returns the arctangent, in radians, of x."
+    },
+    {
+      "front": "math.Atan2",
+      "back": "func Atan2(y, x float64) float64\n\nAtan2 returns the arc tangent of y/x, using the signs of the two to determine the quadrant of the return value."
+    },
+    {
+      "front": "math.Atanh",
+      "back": "func Atanh(x float64) float64\n\nAtanh returns the inverse hyperbolic tangent of x."
+    },
+    {
+      "front": "math.Cbrt",
+      "back": "func Cbrt(x float64) float64\n\nCbrt returns the cube root of x."
+    },
+    {
+      "front": "math.Ceil",
+      "back": "func Ceil(x float64) float64\n\nCeil returns the least integer value greater than or equal to x."
+    },
+    {
+      "front": "math.Copysign",
+      "back": "func Copysign(f, sign float64) float64\n\nCopysign returns a value with the magnitude of f and the sign of sign."
+    },
+    {
+      "front": "math.Cos",
+      "back": "func Cos(x float64) float64\n\nCos returns the cosine of the radian argument x."
+    },
+    {
+      "front": "math.Cosh",
+      "back": "func Cosh(x float64) float64\n\nCosh returns the hyperbolic cosine of x."
+    },
+    {
+      "front": "math.Dim",
+      "back": "func Dim(x, y float64) float64\n\nDim returns the maximum of x-y or 0."
+    },
+    {
+      "front": "math.Erf",
+      "back": "func Erf(x float64) float64\n\nErf returns the error function of x."
+    },
+    {
+      "front": "math.Erfc",
+      "back": "func Erfc(x float64) float64\n\nErfc returns the complementary error function of x."
+    },
+    {
+      "front": "math.Erfcinv",
+      "back": "func Erfcinv(x float64) float64\n\nErfcinv returns the inverse of Erfc(x)."
+    },
+    {
+      "front": "math.Erfinv",
+      "back": "func Erfinv(x float64) float64\n\nErfinv returns the inverse error function of x."
+    },
+    {
+      "front": "math.Exp",
+      "back": "func Exp(x float64) float64\n\nExp returns e**x, the base-e exponential of x."
+    },
+    {
+      "front": "math.Exp2",
+      "back": "func Exp2(x float64) float64\n\nExp2 returns 2**x, the base-2 exponential of x."
+    },
+    {
+      "front": "math.Expm1",
+      "back": "func Expm1(x float64) float64\n\nExpm1 returns e**x - 1, the base-e exponential of x minus 1."
+    },
+    {
+      "front": "math.FMA",
+      "back": "func FMA(x, y, z float64) float64\n\nFMA returns x * y + z, computed with only one rounding."
+    },
+    {
+      "front": "math.Float32bits",
+      "back": "func Float32bits(f float32) uint32\n\nFloat32bits returns the IEEE 754 binary representation of f, with the sign bit of f and the result in the same bit position."
+    },
+    {
+      "front": "math.Float32frombits",
+      "back": "func Float32frombits(b uint32) float32\n\nFloat32frombits returns the floating-point number corresponding to the IEEE 754 binary representation b, with the sign bit of b and the result in the same bit position."
+    },
+    {
+      "front": "math.Float64bits",
+      "back": "func Float64bits(f float64) uint64\n\nFloat64bits returns the IEEE 754 binary representation of f, with the sign bit of f and the result in the same bit position, and Float64bits(Float64frombits(x)) == x."
+    },
+    {
+      "front": "math.Float64frombits",
+      "back": "func Float64frombits(b uint64) float64\n\nFloat64frombits returns the floating-point number corresponding to the IEEE 754 binary representation b, with the sign bit of b and the result in the same bit position."
+    },
+    {
+      "front": "math.Floor",
+      "back": "func Floor(x float64) float64\n\nFloor returns the greatest integer value less than or equal to x."
+    },
+    {
+      "front": "math.Frexp",
+      "back": "func Frexp(f float64) (frac float64, exp int)\n\nFrexp breaks f into a normalized fraction and an integral power of two."
+    },
+    {
+      "front": "math.Gamma",
+      "back": "func Gamma(x float64) float64\n\nGamma returns the Gamma function of x."
+    },
+    {
+      "front": "math.Hypot",
+      "back": "func Hypot(p, q float64) float64\n\nHypot returns Sqrt(p*p + q*q), taking care to avoid unnecessary overflow and underflow."
+    },
+    {
+      "front": "math.Ilogb",
+      "back": "func Ilogb(x float64) int\n\nIlogb returns the binary exponent of x as an integer."
+    },
+    {
+      "front": "math.Inf",
+      "back": "func Inf(sign int) float64\n\nInf returns positive infinity if sign >= 0, negative infinity if sign < 0."
+    },
+    {
+      "front": "math.IsInf",
+      "back": "func IsInf(f float64, sign int) bool\n\nIsInf reports whether f is an infinity, according to sign."
+    },
+    {
+      "front": "math.IsNaN",
+      "back": "func IsNaN(f float64) (is bool)\n\nIsNaN reports whether f is an IEEE 754 “not-a-number” value."
+    },
+    {
+      "front": "math.J0",
+      "back": "func J0(x float64) float64\n\nJ0 returns the order-zero Bessel function of the first kind."
+    },
+    {
+      "front": "math.J1",
+      "back": "func J1(x float64) float64\n\nJ1 returns the order-one Bessel function of the first kind."
+    },
+    {
+      "front": "math.Jn",
+      "back": "func Jn(n int, x float64) float64\n\nJn returns the order-n Bessel function of the first kind."
+    },
+    {
+      "front": "math.Ldexp",
+      "back": "func Ldexp(frac float64, exp int) float64\n\nLdexp is the inverse of Frexp."
+    },
+    {
+      "front": "math.Lgamma",
+      "back": "func Lgamma(x float64) (lgamma float64, sign int)\n\nLgamma returns the natural logarithm and sign (-1 or +1) of Gamma(x)."
+    },
+    {
+      "front": "math.Log",
+      "back": "func Log(x float64) float64\n\nLog returns the natural logarithm of x."
+    },
+    {
+      "front": "math.Log10",
+      "back": "func Log10(x float64) float64\n\nLog10 returns the decimal logarithm of x."
+    },
+    {
+      "front": "math.Log1p",
+      "back": "func Log1p(x float64) float64\n\nLog1p returns the natural logarithm of 1 plus its argument x."
+    },
+    {
+      "front": "math.Log2",
+      "back": "func Log2(x float64) float64\n\nLog2 returns the binary logarithm of x."
+    },
+    {
+      "front": "math.Logb",
+      "back": "func Logb(x float64) float64\n\nLogb returns the binary exponent of x."
+    },
+    {
+      "front": "math.Max",
+      "back": "func Max(x, y float64) float64\n\nMax returns the larger of x or y."
+    },
+    {
+      "front": "math.Min",
+      "back": "func Min(x, y float64) float64\n\nMin returns the smaller of x or y."
+    },
+    {
+      "front": "math.Mod",
+      "back": "func Mod(x, y float64) float64\n\nMod returns the floating-point remainder of x/y."
+    },
+    {
+      "front": "math.Modf",
+      "back": "func Modf(f float64) (integer float64, fractional float64)\n\nModf returns integer and fractional floating-point numbers that sum to f."
+    },
+    {
+      "front": "math.NaN",
+      "back": "func NaN() float64\n\nNaN returns an IEEE 754 “not-a-number” value."
+    },
+    {
+      "front": "math.Nextafter",
+      "back": "func Nextafter(x, y float64) (r float64)\n\nNextafter returns the next representable float64 value after x towards y."
+    },
+    {
+      "front": "math.Nextafter32",
+      "back": "func Nextafter32(x, y float32) (r float32)\n\nNextafter32 returns the next representable float32 value after x towards y."
+    },
+    {
+      "front": "math.Pow",
+      "back": "func Pow(x, y float64) float64\n\nPow returns x**y, the base-x exponential of y."
+    },
+    {
+      "front": "math.Pow10",
+      "back": "func Pow10(n int) float64\n\nPow10 returns 10**n, the base-10 exponential of n."
+    },
+    {
+      "front": "math.Remainder",
+      "back": "func Remainder(x, y float64) float64\n\nRemainder returns the IEEE 754 floating-point remainder of x/y."
+    },
+    {
+      "front": "math.Round",
+      "back": "func Round(x float64) float64\n\nRound returns the nearest integer, rounding half away from zero."
+    },
+    {
+      "front": "math.RoundToEven",
+      "back": "func RoundToEven(x float64) float64\n\nRoundToEven returns the nearest integer, rounding ties to even."
+    },
+    {
+      "front": "math.Signbit",
+      "back": "func Signbit(x float64) bool\n\nSignbit reports whether x is negative or negative zero."
+    },
+    {
+      "front": "math.Sin",
+      "back": "func Sin(x float64) float64\n\nSin returns the sine of the radian argument x."
+    },
+    {
+      "front": "math.Sincos",
+      "back": "func Sincos(x float64) (sin, cos float64)\n\nSincos returns Sin(x), Cos(x)."
+    },
+    {
+      "front": "math.Sinh",
+      "back": "func Sinh(x float64) float64\n\nSinh returns the hyperbolic sine of x."
+    },
+    {
+      "front": "math.Sqrt",
+      "back": "func Sqrt(x float64) float64\n\nSqrt returns the square root of x."
+    },
+    {
+      "front": "math.Tan",
+      "back": "func Tan(x float64) float64\n\nTan returns the tangent of the radian argument x."
+    },
+    {
+      "front": "math.Tanh",
+      "back": "func Tanh(x float64) float64\n\nTanh returns the hyperbolic tangent of x."
+    },
+    {
+      "front": "math.Trunc",
+      "back": "func Trunc(x float64) float64\n\nTrunc returns the integer value of x."
+    },
+    {
+      "front": "math.Y0",
+      "back": "func Y0(x float64) float64\n\nY0 returns the order-zero Bessel function of the second kind."
+    },
+    {
+      "front": "math.Y1",
+      "back": "func Y1(x float64) float64\n\nY1 returns the order-one Bessel function of the second kind."
+    },
+    {
+      "front": "math.Yn",
+      "back": "func Yn(n int, x float64) float64\n\nYn returns the order-n Bessel function of the second kind."
+    }
+  ]
+}

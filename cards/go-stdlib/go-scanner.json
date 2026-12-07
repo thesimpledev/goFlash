@@ -1,0 +1,9 @@
+{
+  "title": "go/scanner",
+  "cards": [
+    {
+      "front": "go/scanner.PrintError",
+      "back": "func PrintError(w io.Writer, err error)\n\nPrintError is a utility function that prints a list of errors to w, one error per line, if the err parameter is an ErrorList."
+    }
+  ]
+}

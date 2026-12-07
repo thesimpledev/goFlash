@@ -1,0 +1,185 @@
+{
+  "title": "net",
+  "cards": [
+    {
+      "front": "net.CIDRMask",
+      "back": "func CIDRMask(ones, bits int) IPMask\n\nCIDRMask returns an IPMask consisting of 'ones' 1 bits followed by 0s up to a total length of 'bits' bits."
+    },
+    {
+      "front": "net.Dial",
+      "back": "func Dial(network, address string) (Conn, error)\n\nDial connects to the address on the named network."
+    },
+    {
+      "front": "net.DialIP",
+      "back": "func DialIP(network string, laddr, raddr *IPAddr) (*IPConn, error)\n\nDialIP acts like Dial for IP networks."
+    },
+    {
+      "front": "net.DialTCP",
+      "back": "func DialTCP(network string, laddr, raddr *TCPAddr) (*TCPConn, error)\n\nDialTCP acts like Dial for TCP networks."
+    },
+    {
+      "front": "net.DialTimeout",
+      "back": "func DialTimeout(network, address string, timeout time.Duration) (Conn, error)\n\nDialTimeout acts like Dial but takes a timeout."
+    },
+    {
+      "front": "net.DialUDP",
+      "back": "func DialUDP(network string, laddr, raddr *UDPAddr) (*UDPConn, error)\n\nDialUDP acts like Dial for UDP networks."
+    },
+    {
+      "front": "net.DialUnix",
+      "back": "func DialUnix(network string, laddr, raddr *UnixAddr) (*UnixConn, error)\n\nDialUnix acts like Dial for Unix networks."
+    },
+    {
+      "front": "net.FileConn",
+      "back": "func FileConn(f *os.File) (c Conn, err error)\n\nFileConn returns a copy of the network connection corresponding to the open file f."
+    },
+    {
+      "front": "net.FileListener",
+      "back": "func FileListener(f *os.File) (ln Listener, err error)\n\nFileListener returns a copy of the network listener corresponding to the open file f."
+    },
+    {
+      "front": "net.FilePacketConn",
+      "back": "func FilePacketConn(f *os.File) (c PacketConn, err error)\n\nFilePacketConn returns a copy of the packet network connection corresponding to the open file f."
+    },
+    {
+      "front": "net.IPv4",
+      "back": "func IPv4(a, b, c, d byte) IP\n\nIPv4 returns the IP address (in 16-byte form) of the IPv4 address a.b.c.d."
+    },
+    {
+      "front": "net.IPv4Mask",
+      "back": "func IPv4Mask(a, b, c, d byte) IPMask\n\nIPv4Mask returns the IP mask (in 4-byte form) of the IPv4 mask a.b.c.d."
+    },
+    {
+      "front": "net.InterfaceAddrs",
+      "back": "func InterfaceAddrs() ([]Addr, error)\n\nInterfaceAddrs returns a list of the system's unicast interface addresses."
+    },
+    {
+      "front": "net.InterfaceByIndex",
+      "back": "func InterfaceByIndex(index int) (*Interface, error)\n\nInterfaceByIndex returns the interface specified by index."
+    },
+    {
+      "front": "net.InterfaceByName",
+      "back": "func InterfaceByName(name string) (*Interface, error)\n\nInterfaceByName returns the interface specified by name."
+    },
+    {
+      "front": "net.Interfaces",
+      "back": "func Interfaces() ([]Interface, error)\n\nInterfaces returns a list of the system's network interfaces."
+    },
+    {
+      "front": "net.JoinHostPort",
+      "back": "func JoinHostPort(host, port string) string\n\nJoinHostPort combines host and port into a network address of the form \"host:port\"."
+    },
+    {
+      "front": "net.Listen",
+      "back": "func Listen(network, address string) (Listener, error)\n\nListen announces on the local network address."
+    },
+    {
+      "front": "net.ListenIP",
+      "back": "func ListenIP(network string, laddr *IPAddr) (*IPConn, error)\n\nListenIP acts like ListenPacket for IP networks."
+    },
+    {
+      "front": "net.ListenMulticastUDP",
+      "back": "func ListenMulticastUDP(network string, ifi *Interface, gaddr *UDPAddr) (*UDPConn, error)\n\nListenMulticastUDP acts like ListenPacket for UDP networks but takes a group address on a specific network interface."
+    },
+    {
+      "front": "net.ListenPacket",
+      "back": "func ListenPacket(network, address string) (PacketConn, error)\n\nListenPacket announces on the local network address."
+    },
+    {
+      "front": "net.ListenTCP",
+      "back": "func ListenTCP(network string, laddr *TCPAddr) (*TCPListener, error)\n\nListenTCP acts like Listen for TCP networks."
+    },
+    {
+      "front": "net.ListenUDP",
+      "back": "func ListenUDP(network string, laddr *UDPAddr) (*UDPConn, error)\n\nListenUDP acts like ListenPacket for UDP networks."
+    },
+    {
+      "front": "net.ListenUnix",
+      "back": "func ListenUnix(network string, laddr *UnixAddr) (*UnixListener, error)\n\nListenUnix acts like Listen for Unix networks."
+    },
+    {
+      "front": "net.ListenUnixgram",
+      "back": "func ListenUnixgram(network string, laddr *UnixAddr) (*UnixConn, error)\n\nListenUnixgram acts like ListenPacket for Unix networks."
+    },
+    {
+      "front": "net.LookupAddr",
+      "back": "func LookupAddr(addr string) (names []string, err error)\n\nLookupAddr performs a reverse lookup for the given address, returning a list of names mapping to that address."
+    },
+    {
+      "front": "net.LookupCNAME",
+      "back": "func LookupCNAME(host string) (cname string, err error)\n\nLookupCNAME returns the canonical name for the given host."
+    },
+    {
+      "front": "net.LookupHost",
+      "back": "func LookupHost(host string) (addrs []string, err error)\n\nLookupHost looks up the given host using the local resolver."
+    },
+    {
+      "front": "net.LookupIP",
+      "back": "func LookupIP(host string) ([]IP, error)\n\nLookupIP looks up host using the local resolver."
+    },
+    {
+      "front": "net.LookupMX",
+      "back": "func LookupMX(name string) ([]*MX, error)\n\nLookupMX returns the DNS MX records for the given domain name sorted by preference."
+    },
+    {
+      "front": "net.LookupNS",
+      "back": "func LookupNS(name string) ([]*NS, error)\n\nLookupNS returns the DNS NS records for the given domain name."
+    },
+    {
+      "front": "net.LookupPort",
+      "back": "func LookupPort(network, service string) (port int, err error)\n\nLookupPort looks up the port for the given network and service."
+    },
+    {
+      "front": "net.LookupSRV",
+      "back": "func LookupSRV(service, proto, name string) (cname string, addrs []*SRV, err error)\n\nLookupSRV tries to resolve an SRV query of the given service, protocol, and domain name."
+    },
+    {
+      "front": "net.LookupTXT",
+      "back": "func LookupTXT(name string) ([]string, error)\n\nLookupTXT returns the DNS TXT records for the given domain name."
+    },
+    {
+      "front": "net.ParseCIDR",
+      "back": "func ParseCIDR(s string) (IP, *IPNet, error)\n\nParseCIDR parses s as a CIDR notation IP address and prefix length, like \"192.0.2.0/24\" or \"2001:db8::/32\", as defined in RFC 4632 and RFC 4291."
+    },
+    {
+      "front": "net.ParseIP",
+      "back": "func ParseIP(s string) IP\n\nParseIP parses s as an IP address, returning the result."
+    },
+    {
+      "front": "net.ParseMAC",
+      "back": "func ParseMAC(s string) (hw HardwareAddr, err error)\n\nParseMAC parses s as an IEEE 802 MAC-48, EUI-48, EUI-64, or a 20-octet IP over InfiniBand link-layer address using one of the following formats:"
+    },
+    {
+      "front": "net.Pipe",
+      "back": "func Pipe() (Conn, Conn)\n\nPipe creates a synchronous, in-memory, full duplex network connection; both ends implement the Conn interface."
+    },
+    {
+      "front": "net.ResolveIPAddr",
+      "back": "func ResolveIPAddr(network, address string) (*IPAddr, error)\n\nResolveIPAddr returns an address of IP end point."
+    },
+    {
+      "front": "net.ResolveTCPAddr",
+      "back": "func ResolveTCPAddr(network, address string) (*TCPAddr, error)\n\nResolveTCPAddr returns an address of TCP end point."
+    },
+    {
+      "front": "net.ResolveUDPAddr",
+      "back": "func ResolveUDPAddr(network, address string) (*UDPAddr, error)\n\nResolveUDPAddr returns an address of UDP end point."
+    },
+    {
+      "front": "net.ResolveUnixAddr",
+      "back": "func ResolveUnixAddr(network, address string) (*UnixAddr, error)\n\nResolveUnixAddr returns an address of Unix domain socket end point."
+    },
+    {
+      "front": "net.SplitHostPort",
+      "back": "func SplitHostPort(hostport string) (host, port string, err error)\n\nSplitHostPort splits a network address of the form \"host:port\", \"host%zone:port\", \"[host]:port\" or \"[host%zone]:port\" into host or host%zone and port."
+    },
+    {
+      "front": "net.TCPAddrFromAddrPort",
+      "back": "func TCPAddrFromAddrPort(addr netip.AddrPort) *TCPAddr\n\nTCPAddrFromAddrPort returns addr as a TCPAddr."
+    },
+    {
+      "front": "net.UDPAddrFromAddrPort",
+      "back": "func UDPAddrFromAddrPort(addr netip.AddrPort) *UDPAddr\n\nUDPAddrFromAddrPort returns addr as a UDPAddr."
+    }
+  ]
+}

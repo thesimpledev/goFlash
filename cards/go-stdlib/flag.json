@@ -1,0 +1,137 @@
+{
+  "title": "flag",
+  "cards": [
+    {
+      "front": "flag.Arg",
+      "back": "func Arg(i int) string\n\nArg returns the i'th command-line argument."
+    },
+    {
+      "front": "flag.Args",
+      "back": "func Args() []string\n\nArgs returns the non-flag command-line arguments."
+    },
+    {
+      "front": "flag.Bool",
+      "back": "func Bool(name string, value bool, usage string) *bool\n\nBool defines a bool flag with specified name, default value, and usage string."
+    },
+    {
+      "front": "flag.BoolFunc",
+      "back": "func BoolFunc(name, usage string, fn func(string) error)\n\nBoolFunc defines a flag with the specified name and usage string without requiring values."
+    },
+    {
+      "front": "flag.BoolVar",
+      "back": "func BoolVar(p *bool, name string, value bool, usage string)\n\nBoolVar defines a bool flag with specified name, default value, and usage string."
+    },
+    {
+      "front": "flag.Duration",
+      "back": "func Duration(name string, value time.Duration, usage string) *time.Duration\n\nDuration defines a time.Duration flag with specified name, default value, and usage string."
+    },
+    {
+      "front": "flag.DurationVar",
+      "back": "func DurationVar(p *time.Duration, name string, value time.Duration, usage string)\n\nDurationVar defines a time.Duration flag with specified name, default value, and usage string."
+    },
+    {
+      "front": "flag.Float64",
+      "back": "func Float64(name string, value float64, usage string) *float64\n\nFloat64 defines a float64 flag with specified name, default value, and usage string."
+    },
+    {
+      "front": "flag.Float64Var",
+      "back": "func Float64Var(p *float64, name string, value float64, usage string)\n\nFloat64Var defines a float64 flag with specified name, default value, and usage string."
+    },
+    {
+      "front": "flag.Func",
+      "back": "func Func(name, usage string, fn func(string) error)\n\nFunc defines a flag with the specified name and usage string."
+    },
+    {
+      "front": "flag.Int",
+      "back": "func Int(name string, value int, usage string) *int\n\nInt defines an int flag with specified name, default value, and usage string."
+    },
+    {
+      "front": "flag.Int64",
+      "back": "func Int64(name string, value int64, usage string) *int64\n\nInt64 defines an int64 flag with specified name, default value, and usage string."
+    },
+    {
+      "front": "flag.Int64Var",
+      "back": "func Int64Var(p *int64, name string, value int64, usage string)\n\nInt64Var defines an int64 flag with specified name, default value, and usage string."
+    },
+    {
+      "front": "flag.IntVar",
+      "back": "func IntVar(p *int, name string, value int, usage string)\n\nIntVar defines an int flag with specified name, default value, and usage string."
+    },
+    {
+      "front": "flag.Lookup",
+      "back": "func Lookup(name string) *Flag\n\nLookup returns the Flag structure of the named command-line flag, returning nil if none exists."
+    },
+    {
+      "front": "flag.NArg",
+      "back": "func NArg() int\n\nNArg is the number of arguments remaining after flags have been processed."
+    },
+    {
+      "front": "flag.NFlag",
+      "back": "func NFlag() int\n\nNFlag returns the number of command-line flags that have been set."
+    },
+    {
+      "front": "flag.NewFlagSet",
+      "back": "func NewFlagSet(name string, errorHandling ErrorHandling) *FlagSet\n\nNewFlagSet returns a new, empty flag set with the specified name and error handling property."
+    },
+    {
+      "front": "flag.Parse",
+      "back": "func Parse()\n\nParse parses the command-line flags from os.Args[1:]."
+    },
+    {
+      "front": "flag.Parsed",
+      "back": "func Parsed() bool\n\nParsed reports whether the command-line flags have been parsed."
+    },
+    {
+      "front": "flag.PrintDefaults",
+      "back": "func PrintDefaults()\n\nPrintDefaults prints, to standard error unless configured otherwise, a usage message showing the default settings of all defined command-line flags."
+    },
+    {
+      "front": "flag.Set",
+      "back": "func Set(name, value string) error\n\nSet sets the value of the named command-line flag."
+    },
+    {
+      "front": "flag.String",
+      "back": "func String(name string, value string, usage string) *string\n\nString defines a string flag with specified name, default value, and usage string."
+    },
+    {
+      "front": "flag.StringVar",
+      "back": "func StringVar(p *string, name string, value string, usage string)\n\nStringVar defines a string flag with specified name, default value, and usage string."
+    },
+    {
+      "front": "flag.TextVar",
+      "back": "func TextVar(p encoding.TextUnmarshaler, name string, value encoding.TextMarshaler, usage string)\n\nTextVar defines a flag with a specified name, default value, and usage string."
+    },
+    {
+      "front": "flag.Uint",
+      "back": "func Uint(name string, value uint, usage string) *uint\n\nUint defines a uint flag with specified name, default value, and usage string."
+    },
+    {
+      "front": "flag.Uint64",
+      "back": "func Uint64(name string, value uint64, usage string) *uint64\n\nUint64 defines a uint64 flag with specified name, default value, and usage string."
+    },
+    {
+      "front": "flag.Uint64Var",
+      "back": "func Uint64Var(p *uint64, name string, value uint64, usage string)\n\nUint64Var defines a uint64 flag with specified name, default value, and usage string."
+    },
+    {
+      "front": "flag.UintVar",
+      "back": "func UintVar(p *uint, name string, value uint, usage string)\n\nUintVar defines a uint flag with specified name, default value, and usage string."
+    },
+    {
+      "front": "flag.UnquoteUsage",
+      "back": "func UnquoteUsage(flag *Flag) (name string, usage string)\n\nUnquoteUsage extracts a back-quoted name from the usage string for a flag and returns it and the un-quoted usage."
+    },
+    {
+      "front": "flag.Var",
+      "back": "func Var(value Value, name string, usage string)\n\nVar defines a flag with the specified name and usage string."
+    },
+    {
+      "front": "flag.Visit",
+      "back": "func Visit(fn func(*Flag))\n\nVisit visits the command-line flags in lexicographical order, calling fn for each."
+    },
+    {
+      "front": "flag.VisitAll",
+      "back": "func VisitAll(fn func(*Flag))\n\nVisitAll visits the command-line flags in lexicographical order, calling fn for each."
+    }
+  ]
+}

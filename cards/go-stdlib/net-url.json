@@ -1,0 +1,45 @@
+{
+  "title": "net/url",
+  "cards": [
+    {
+      "front": "net/url.JoinPath",
+      "back": "func JoinPath(base string, elem ...string) (result string, err error)\n\nJoinPath returns a URL string with the provided path elements joined to the existing path of base and the resulting path cleaned of any ./ or ../ elements."
+    },
+    {
+      "front": "net/url.Parse",
+      "back": "func Parse(rawURL string) (*URL, error)\n\nParse parses a raw url into a URL structure."
+    },
+    {
+      "front": "net/url.ParseQuery",
+      "back": "func ParseQuery(query string) (Values, error)\n\nParseQuery parses the URL-encoded query string and returns a map listing the values specified for each key."
+    },
+    {
+      "front": "net/url.ParseRequestURI",
+      "back": "func ParseRequestURI(rawURL string) (*URL, error)\n\nParseRequestURI parses a raw url into a URL structure."
+    },
+    {
+      "front": "net/url.PathEscape",
+      "back": "func PathEscape(s string) string\n\nPathEscape escapes the string so it can be safely placed inside a URL path segment, replacing special characters (including /) with %XX sequences as needed."
+    },
+    {
+      "front": "net/url.PathUnescape",
+      "back": "func PathUnescape(s string) (string, error)\n\nPathUnescape does the inverse transformation of PathEscape, converting each 3-byte encoded substring of the form \"%AB\" into the hex-decoded byte 0xAB."
+    },
+    {
+      "front": "net/url.QueryEscape",
+      "back": "func QueryEscape(s string) string\n\nQueryEscape escapes the string so it can be safely placed inside a URL query."
+    },
+    {
+      "front": "net/url.QueryUnescape",
+      "back": "func QueryUnescape(s string) (string, error)\n\nQueryUnescape does the inverse transformation of QueryEscape, converting each 3-byte encoded substring of the form \"%AB\" into the hex-decoded byte 0xAB."
+    },
+    {
+      "front": "net/url.User",
+      "back": "func User(username string) *Userinfo\n\nUser returns a Userinfo containing the provided username and no password set."
+    },
+    {
+      "front": "net/url.UserPassword",
+      "back": "func UserPassword(username, password string) *Userinfo\n\nUserPassword returns a Userinfo containing the provided username and password."
+    }
+  ]
+}

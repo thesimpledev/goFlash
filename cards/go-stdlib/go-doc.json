@@ -1,0 +1,33 @@
+{
+  "title": "go/doc",
+  "cards": [
+    {
+      "front": "go/doc.Examples",
+      "back": "func Examples(testFiles ...*ast.File) []*Example\n\nExamples returns the examples found in testFiles, sorted by Name field."
+    },
+    {
+      "front": "go/doc.IsPredeclared",
+      "back": "func IsPredeclared(s string) bool\n\nIsPredeclared reports whether s is a predeclared identifier."
+    },
+    {
+      "front": "go/doc.New",
+      "back": "func New(pkg *ast.Package, importPath string, mode Mode) *Package\n\nNew computes the package documentation for the given package AST."
+    },
+    {
+      "front": "go/doc.NewFromFiles",
+      "back": "func NewFromFiles(fset *token.FileSet, files []*ast.File, importPath string, opts ...any) (*Package, error)\n\nNewFromFiles computes documentation for a package."
+    },
+    {
+      "front": "go/doc.Synopsis",
+      "back": "func Synopsis(text string) string\n\nSynopsis returns a cleaned version of the first sentence in text."
+    },
+    {
+      "front": "go/doc.ToHTML",
+      "back": "func ToHTML(w io.Writer, text string, words map[string]string)\n\nToHTML converts comment text to formatted HTML."
+    },
+    {
+      "front": "go/doc.ToText",
+      "back": "func ToText(w io.Writer, text string, prefix, codePrefix string, width int)\n\nToText converts comment text to formatted text."
+    }
+  ]
+}

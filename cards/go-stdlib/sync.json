@@ -1,0 +1,21 @@
+{
+  "title": "sync",
+  "cards": [
+    {
+      "front": "sync.NewCond",
+      "back": "func NewCond(l Locker) *Cond\n\nNewCond returns a new Cond with Locker l."
+    },
+    {
+      "front": "sync.OnceFunc",
+      "back": "func OnceFunc(f func()) func()\n\nOnceFunc returns a function that invokes f only once."
+    },
+    {
+      "front": "sync.OnceValue",
+      "back": "func OnceValue[T any](f func() T) func() T\n\nOnceValue returns a function that invokes f only once and returns the value returned by f."
+    },
+    {
+      "front": "sync.OnceValues",
+      "back": "func OnceValues[T1, T2 any](f func() (T1, T2)) func() (T1, T2)\n\nOnceValues returns a function that invokes f only once and returns the values returned by f."
+    }
+  ]
+}

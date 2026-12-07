@@ -1,0 +1,21 @@
+{
+  "title": "crypto/fips140",
+  "cards": [
+    {
+      "front": "crypto/fips140.Enabled",
+      "back": "func Enabled() bool\n\nEnabled reports whether the cryptography libraries are operating in FIPS 140-3 mode."
+    },
+    {
+      "front": "crypto/fips140.Enforced",
+      "back": "func Enforced() bool\n\nEnforced indicates if strict FIPS 140-3 enforcement is enabled."
+    },
+    {
+      "front": "crypto/fips140.Version",
+      "back": "func Version() string\n\nVersion returns the FIPS 140-3 Go Cryptographic Module version (such as \"v1.0.0\"), as referenced in the Security Policy for the module, if building against a frozen module with GOFIPS140."
+    },
+    {
+      "front": "crypto/fips140.WithoutEnforcement",
+      "back": "func WithoutEnforcement(f func())\n\nWithoutEnforcement disables strict FIPS 140-3 enforcement while executing f."
+    }
+  ]
+}

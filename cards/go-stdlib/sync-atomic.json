@@ -1,0 +1,161 @@
+{
+  "title": "sync/atomic",
+  "cards": [
+    {
+      "front": "sync/atomic.AddInt32",
+      "back": "func AddInt32(addr *int32, delta int32) (new int32)\n\nAddInt32 atomically adds delta to *addr and returns the new value."
+    },
+    {
+      "front": "sync/atomic.AddInt64",
+      "back": "func AddInt64(addr *int64, delta int64) (new int64)\n\nAddInt64 atomically adds delta to *addr and returns the new value."
+    },
+    {
+      "front": "sync/atomic.AddUint32",
+      "back": "func AddUint32(addr *uint32, delta uint32) (new uint32)\n\nAddUint32 atomically adds delta to *addr and returns the new value."
+    },
+    {
+      "front": "sync/atomic.AddUint64",
+      "back": "func AddUint64(addr *uint64, delta uint64) (new uint64)\n\nAddUint64 atomically adds delta to *addr and returns the new value."
+    },
+    {
+      "front": "sync/atomic.AddUintptr",
+      "back": "func AddUintptr(addr *uintptr, delta uintptr) (new uintptr)\n\nAddUintptr atomically adds delta to *addr and returns the new value."
+    },
+    {
+      "front": "sync/atomic.AndInt32",
+      "back": "func AndInt32(addr *int32, mask int32) (old int32)\n\nAndInt32 atomically performs a bitwise AND operation on *addr using the bitmask provided as mask and returns the old value."
+    },
+    {
+      "front": "sync/atomic.AndInt64",
+      "back": "func AndInt64(addr *int64, mask int64) (old int64)\n\nAndInt64 atomically performs a bitwise AND operation on *addr using the bitmask provided as mask and returns the old value."
+    },
+    {
+      "front": "sync/atomic.AndUint32",
+      "back": "func AndUint32(addr *uint32, mask uint32) (old uint32)\n\nAndUint32 atomically performs a bitwise AND operation on *addr using the bitmask provided as mask and returns the old value."
+    },
+    {
+      "front": "sync/atomic.AndUint64",
+      "back": "func AndUint64(addr *uint64, mask uint64) (old uint64)\n\nAndUint64 atomically performs a bitwise AND operation on *addr using the bitmask provided as mask and returns the old."
+    },
+    {
+      "front": "sync/atomic.AndUintptr",
+      "back": "func AndUintptr(addr *uintptr, mask uintptr) (old uintptr)\n\nAndUintptr atomically performs a bitwise AND operation on *addr using the bitmask provided as mask and returns the old value."
+    },
+    {
+      "front": "sync/atomic.CompareAndSwapInt32",
+      "back": "func CompareAndSwapInt32(addr *int32, old, new int32) (swapped bool)\n\nCompareAndSwapInt32 executes the compare-and-swap operation for an int32 value."
+    },
+    {
+      "front": "sync/atomic.CompareAndSwapInt64",
+      "back": "func CompareAndSwapInt64(addr *int64, old, new int64) (swapped bool)\n\nCompareAndSwapInt64 executes the compare-and-swap operation for an int64 value."
+    },
+    {
+      "front": "sync/atomic.CompareAndSwapPointer",
+      "back": "func CompareAndSwapPointer(addr *unsafe.Pointer, old, new unsafe.Pointer) (swapped bool)\n\nCompareAndSwapPointer executes the compare-and-swap operation for a unsafe.Pointer value."
+    },
+    {
+      "front": "sync/atomic.CompareAndSwapUint32",
+      "back": "func CompareAndSwapUint32(addr *uint32, old, new uint32) (swapped bool)\n\nCompareAndSwapUint32 executes the compare-and-swap operation for a uint32 value."
+    },
+    {
+      "front": "sync/atomic.CompareAndSwapUint64",
+      "back": "func CompareAndSwapUint64(addr *uint64, old, new uint64) (swapped bool)\n\nCompareAndSwapUint64 executes the compare-and-swap operation for a uint64 value."
+    },
+    {
+      "front": "sync/atomic.CompareAndSwapUintptr",
+      "back": "func CompareAndSwapUintptr(addr *uintptr, old, new uintptr) (swapped bool)\n\nCompareAndSwapUintptr executes the compare-and-swap operation for a uintptr value."
+    },
+    {
+      "front": "sync/atomic.LoadInt32",
+      "back": "func LoadInt32(addr *int32) (val int32)\n\nLoadInt32 atomically loads *addr."
+    },
+    {
+      "front": "sync/atomic.LoadInt64",
+      "back": "func LoadInt64(addr *int64) (val int64)\n\nLoadInt64 atomically loads *addr."
+    },
+    {
+      "front": "sync/atomic.LoadPointer",
+      "back": "func LoadPointer(addr *unsafe.Pointer) (val unsafe.Pointer)\n\nLoadPointer atomically loads *addr."
+    },
+    {
+      "front": "sync/atomic.LoadUint32",
+      "back": "func LoadUint32(addr *uint32) (val uint32)\n\nLoadUint32 atomically loads *addr."
+    },
+    {
+      "front": "sync/atomic.LoadUint64",
+      "back": "func LoadUint64(addr *uint64) (val uint64)\n\nLoadUint64 atomically loads *addr."
+    },
+    {
+      "front": "sync/atomic.LoadUintptr",
+      "back": "func LoadUintptr(addr *uintptr) (val uintptr)\n\nLoadUintptr atomically loads *addr."
+    },
+    {
+      "front": "sync/atomic.OrInt32",
+      "back": "func OrInt32(addr *int32, mask int32) (old int32)\n\nOrInt32 atomically performs a bitwise OR operation on *addr using the bitmask provided as mask and returns the old value."
+    },
+    {
+      "front": "sync/atomic.OrInt64",
+      "back": "func OrInt64(addr *int64, mask int64) (old int64)\n\nOrInt64 atomically performs a bitwise OR operation on *addr using the bitmask provided as mask and returns the old value."
+    },
+    {
+      "front": "sync/atomic.OrUint32",
+      "back": "func OrUint32(addr *uint32, mask uint32) (old uint32)\n\nOrUint32 atomically performs a bitwise OR operation on *addr using the bitmask provided as mask and returns the old value."
+    },
+    {
+      "front": "sync/atomic.OrUint64",
+      "back": "func OrUint64(addr *uint64, mask uint64) (old uint64)\n\nOrUint64 atomically performs a bitwise OR operation on *addr using the bitmask provided as mask and returns the old value."
+    },
+    {
+      "front": "sync/atomic.OrUintptr",
+      "back": "func OrUintptr(addr *uintptr, mask uintptr) (old uintptr)\n\nOrUintptr atomically performs a bitwise OR operation on *addr using the bitmask provided as mask and returns the old value."
+    },
+    {
+      "front": "sync/atomic.StoreInt32",
+      "back": "func StoreInt32(addr *int32, val int32)\n\nStoreInt32 atomically stores val into *addr."
+    },
+    {
+      "front": "sync/atomic.StoreInt64",
+      "back": "func StoreInt64(addr *int64, val int64)\n\nStoreInt64 atomically stores val into *addr."
+    },
+    {
+      "front": "sync/atomic.StorePointer",
+      "back": "func StorePointer(addr *unsafe.Pointer, val unsafe.Pointer)\n\nStorePointer atomically stores val into *addr."
+    },
+    {
+      "front": "sync/atomic.StoreUint32",
+      "back": "func StoreUint32(addr *uint32, val uint32)\n\nStoreUint32 atomically stores val into *addr."
+    },
+    {
+      "front": "sync/atomic.StoreUint64",
+      "back": "func StoreUint64(addr *uint64, val uint64)\n\nStoreUint64 atomically stores val into *addr."
+    },
+    {
+      "front": "sync/atomic.StoreUintptr",
+      "back": "func StoreUintptr(addr *uintptr, val uintptr)\n\nStoreUintptr atomically stores val into *addr."
+    },
+    {
+      "front": "sync/atomic.SwapInt32",
+      "back": "func SwapInt32(addr *int32, new int32) (old int32)\n\nSwapInt32 atomically stores new into *addr and returns the previous *addr value."
+    },
+    {
+      "front": "sync/atomic.SwapInt64",
+      "back": "func SwapInt64(addr *int64, new int64) (old int64)\n\nSwapInt64 atomically stores new into *addr and returns the previous *addr value."
+    },
+    {
+      "front": "sync/atomic.SwapPointer",
+      "back": "func SwapPointer(addr *unsafe.Pointer, new unsafe.Pointer) (old unsafe.Pointer)\n\nSwapPointer atomically stores new into *addr and returns the previous *addr value."
+    },
+    {
+      "front": "sync/atomic.SwapUint32",
+      "back": "func SwapUint32(addr *uint32, new uint32) (old uint32)\n\nSwapUint32 atomically stores new into *addr and returns the previous *addr value."
+    },
+    {
+      "front": "sync/atomic.SwapUint64",
+      "back": "func SwapUint64(addr *uint64, new uint64) (old uint64)\n\nSwapUint64 atomically stores new into *addr and returns the previous *addr value."
+    },
+    {
+      "front": "sync/atomic.SwapUintptr",
+      "back": "func SwapUintptr(addr *uintptr, new uintptr) (old uintptr)\n\nSwapUintptr atomically stores new into *addr and returns the previous *addr value."
+    }
+  ]
+}

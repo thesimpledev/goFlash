@@ -1,0 +1,25 @@
+{
+  "title": "net/rpc/jsonrpc",
+  "cards": [
+    {
+      "front": "net/rpc/jsonrpc.Dial",
+      "back": "func Dial(network, address string) (*rpc.Client, error)\n\nDial connects to a JSON-RPC server at the specified network address."
+    },
+    {
+      "front": "net/rpc/jsonrpc.NewClient",
+      "back": "func NewClient(conn io.ReadWriteCloser) *rpc.Client\n\nNewClient returns a new rpc.Client to handle requests to the set of services at the other end of the connection."
+    },
+    {
+      "front": "net/rpc/jsonrpc.NewClientCodec",
+      "back": "func NewClientCodec(conn io.ReadWriteCloser) rpc.ClientCodec\n\nNewClientCodec returns a new rpc.ClientCodec using JSON-RPC on conn."
+    },
+    {
+      "front": "net/rpc/jsonrpc.NewServerCodec",
+      "back": "func NewServerCodec(conn io.ReadWriteCloser) rpc.ServerCodec\n\nNewServerCodec returns a new rpc.ServerCodec using JSON-RPC on conn."
+    },
+    {
+      "front": "net/rpc/jsonrpc.ServeConn",
+      "back": "func ServeConn(conn io.ReadWriteCloser)\n\nServeConn runs the JSON-RPC server on a single connection."
+    }
+  ]
+}

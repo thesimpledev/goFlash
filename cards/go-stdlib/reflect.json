@@ -1,0 +1,121 @@
+{
+  "title": "reflect",
+  "cards": [
+    {
+      "front": "reflect.Append",
+      "back": "func Append(s Value, x ...Value) Value\n\nAppend appends the values x to a slice s and returns the resulting slice."
+    },
+    {
+      "front": "reflect.AppendSlice",
+      "back": "func AppendSlice(s, t Value) Value\n\nAppendSlice appends a slice t to a slice s and returns the resulting slice."
+    },
+    {
+      "front": "reflect.ArrayOf",
+      "back": "func ArrayOf(length int, elem Type) Type\n\nArrayOf returns the array type with the given length and element type."
+    },
+    {
+      "front": "reflect.ChanOf",
+      "back": "func ChanOf(dir ChanDir, t Type) Type\n\nChanOf returns the channel type with the given direction and element type."
+    },
+    {
+      "front": "reflect.Copy",
+      "back": "func Copy(dst, src Value) int\n\nCopy copies the contents of src into dst until either dst has been filled or src has been exhausted."
+    },
+    {
+      "front": "reflect.DeepEqual",
+      "back": "func DeepEqual(x, y any) bool\n\nDeepEqual reports whether x and y are “deeply equal,” defined as follows."
+    },
+    {
+      "front": "reflect.FuncOf",
+      "back": "func FuncOf(in, out []Type, variadic bool) Type\n\nFuncOf returns the function type with the given argument and result types."
+    },
+    {
+      "front": "reflect.Indirect",
+      "back": "func Indirect(v Value) Value\n\nIndirect returns the value that v points to."
+    },
+    {
+      "front": "reflect.MakeChan",
+      "back": "func MakeChan(typ Type, buffer int) Value\n\nMakeChan creates a new channel with the specified type and buffer size."
+    },
+    {
+      "front": "reflect.MakeFunc",
+      "back": "func MakeFunc(typ Type, fn func(args []Value) (results []Value)) Value\n\nMakeFunc returns a new function of the given Type that wraps the function fn."
+    },
+    {
+      "front": "reflect.MakeMap",
+      "back": "func MakeMap(typ Type) Value\n\nMakeMap creates a new map with the specified type."
+    },
+    {
+      "front": "reflect.MakeMapWithSize",
+      "back": "func MakeMapWithSize(typ Type, n int) Value\n\nMakeMapWithSize creates a new map with the specified type and initial space for approximately n elements."
+    },
+    {
+      "front": "reflect.MakeSlice",
+      "back": "func MakeSlice(typ Type, len, cap int) Value\n\nMakeSlice creates a new zero-initialized slice value for the specified slice type, length, and capacity."
+    },
+    {
+      "front": "reflect.MapOf",
+      "back": "func MapOf(key, elem Type) Type\n\nMapOf returns the map type with the given key and element types."
+    },
+    {
+      "front": "reflect.New",
+      "back": "func New(typ Type) Value\n\nNew returns a Value representing a pointer to a new zero value for the specified type."
+    },
+    {
+      "front": "reflect.NewAt",
+      "back": "func NewAt(typ Type, p unsafe.Pointer) Value\n\nNewAt returns a Value representing a pointer to a value of the specified type, using p as that pointer."
+    },
+    {
+      "front": "reflect.PointerTo",
+      "back": "func PointerTo(t Type) Type\n\nPointerTo returns the pointer type with element t."
+    },
+    {
+      "front": "reflect.PtrTo",
+      "back": "func PtrTo(t Type) Type\n\nPtrTo returns the pointer type with element t."
+    },
+    {
+      "front": "reflect.Select",
+      "back": "func Select(cases []SelectCase) (chosen int, recv Value, recvOK bool)\n\nSelect executes a select operation described by the list of cases."
+    },
+    {
+      "front": "reflect.SliceAt",
+      "back": "func SliceAt(typ Type, p unsafe.Pointer, n int) Value\n\nSliceAt returns a Value representing a slice whose underlying data starts at p, with length and capacity equal to n."
+    },
+    {
+      "front": "reflect.SliceOf",
+      "back": "func SliceOf(t Type) Type\n\nSliceOf returns the slice type with element type t."
+    },
+    {
+      "front": "reflect.StructOf",
+      "back": "func StructOf(fields []StructField) Type\n\nStructOf returns the struct type containing fields."
+    },
+    {
+      "front": "reflect.Swapper",
+      "back": "func Swapper(slice any) func(i, j int)\n\nSwapper returns a function that swaps the elements in the provided slice."
+    },
+    {
+      "front": "reflect.TypeAssert",
+      "back": "func TypeAssert[T any](v Value) (T, bool)\n\nTypeAssert is semantically equivalent to:"
+    },
+    {
+      "front": "reflect.TypeFor",
+      "back": "func TypeFor[T any]() Type\n\nTypeFor returns the Type that represents the type argument T."
+    },
+    {
+      "front": "reflect.TypeOf",
+      "back": "func TypeOf(i any) Type\n\nTypeOf returns the reflection Type that represents the dynamic type of i."
+    },
+    {
+      "front": "reflect.ValueOf",
+      "back": "func ValueOf(i any) Value\n\nValueOf returns a new Value initialized to the concrete value stored in the interface i."
+    },
+    {
+      "front": "reflect.VisibleFields",
+      "back": "func VisibleFields(t Type) []StructField\n\nVisibleFields returns all the visible fields in t, which must be a struct type."
+    },
+    {
+      "front": "reflect.Zero",
+      "back": "func Zero(typ Type) Value\n\nZero returns a Value representing the zero value for the specified type."
+    }
+  ]
+}

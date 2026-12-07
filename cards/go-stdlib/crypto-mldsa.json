@@ -1,0 +1,33 @@
+{
+  "title": "crypto/mldsa",
+  "cards": [
+    {
+      "front": "crypto/mldsa.GenerateKey",
+      "back": "func GenerateKey(params Parameters) (*PrivateKey, error)\n\nGenerateKey generates a new random ML-DSA private key."
+    },
+    {
+      "front": "crypto/mldsa.MLDSA44",
+      "back": "func MLDSA44() Parameters\n\nMLDSA44 returns the ML-DSA-44 parameter set defined in FIPS 204."
+    },
+    {
+      "front": "crypto/mldsa.MLDSA65",
+      "back": "func MLDSA65() Parameters\n\nMLDSA65 returns the ML-DSA-65 parameter set defined in FIPS 204."
+    },
+    {
+      "front": "crypto/mldsa.MLDSA87",
+      "back": "func MLDSA87() Parameters\n\nMLDSA87 returns the ML-DSA-87 parameter set defined in FIPS 204."
+    },
+    {
+      "front": "crypto/mldsa.NewPrivateKey",
+      "back": "func NewPrivateKey(params Parameters, seed []byte) (*PrivateKey, error)\n\nNewPrivateKey decodes an ML-DSA private key from the given seed."
+    },
+    {
+      "front": "crypto/mldsa.NewPublicKey",
+      "back": "func NewPublicKey(params Parameters, encoding []byte) (*PublicKey, error)\n\nNewPublicKey creates a new ML-DSA public key from the given encoding."
+    },
+    {
+      "front": "crypto/mldsa.Verify",
+      "back": "func Verify(pk *PublicKey, message []byte, signature []byte, opts *Options) error\n\nVerify reports whether signature is a valid signature of message by pk."
+    }
+  ]
+}

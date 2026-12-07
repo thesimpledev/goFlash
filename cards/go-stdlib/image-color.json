@@ -1,0 +1,25 @@
+{
+  "title": "image/color",
+  "cards": [
+    {
+      "front": "image/color.CMYKToRGB",
+      "back": "func CMYKToRGB(c, m, y, k uint8) (uint8, uint8, uint8)\n\nCMYKToRGB converts a CMYK quadruple to an RGB triple."
+    },
+    {
+      "front": "image/color.ModelFunc",
+      "back": "func ModelFunc(f func(Color) Color) Model\n\nModelFunc returns a Model that invokes f to implement the conversion."
+    },
+    {
+      "front": "image/color.RGBToCMYK",
+      "back": "func RGBToCMYK(r, g, b uint8) (uint8, uint8, uint8, uint8)\n\nRGBToCMYK converts an RGB triple to a CMYK quadruple."
+    },
+    {
+      "front": "image/color.RGBToYCbCr",
+      "back": "func RGBToYCbCr(r, g, b uint8) (uint8, uint8, uint8)\n\nRGBToYCbCr converts an RGB triple to a Y'CbCr triple."
+    },
+    {
+      "front": "image/color.YCbCrToRGB",
+      "back": "func YCbCrToRGB(y, cb, cr uint8) (uint8, uint8, uint8)\n\nYCbCrToRGB converts a Y'CbCr triple to an RGB triple."
+    }
+  ]
+}

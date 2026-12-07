@@ -1,0 +1,77 @@
+{
+  "title": "log",
+  "cards": [
+    {
+      "front": "log.Default",
+      "back": "func Default() *Logger\n\nDefault returns the standard logger used by the package-level output functions."
+    },
+    {
+      "front": "log.Fatal",
+      "back": "func Fatal(v ...any)\n\nFatal is equivalent to Print followed by a call to os.Exit(1)."
+    },
+    {
+      "front": "log.Fatalf",
+      "back": "func Fatalf(format string, v ...any)\n\nFatalf is equivalent to Printf followed by a call to os.Exit(1)."
+    },
+    {
+      "front": "log.Fatalln",
+      "back": "func Fatalln(v ...any)\n\nFatalln is equivalent to Println followed by a call to os.Exit(1)."
+    },
+    {
+      "front": "log.Flags",
+      "back": "func Flags() int\n\nFlags returns the output flags for the standard logger."
+    },
+    {
+      "front": "log.New",
+      "back": "func New(out io.Writer, prefix string, flag int) *Logger\n\nNew creates a new Logger."
+    },
+    {
+      "front": "log.Output",
+      "back": "func Output(calldepth int, s string) error\n\nOutput writes the output for a logging event."
+    },
+    {
+      "front": "log.Panic",
+      "back": "func Panic(v ...any)\n\nPanic is equivalent to Print followed by a call to panic()."
+    },
+    {
+      "front": "log.Panicf",
+      "back": "func Panicf(format string, v ...any)\n\nPanicf is equivalent to Printf followed by a call to panic()."
+    },
+    {
+      "front": "log.Panicln",
+      "back": "func Panicln(v ...any)\n\nPanicln is equivalent to Println followed by a call to panic()."
+    },
+    {
+      "front": "log.Prefix",
+      "back": "func Prefix() string\n\nPrefix returns the output prefix for the standard logger."
+    },
+    {
+      "front": "log.Print",
+      "back": "func Print(v ...any)\n\nPrint calls Output to print to the standard logger."
+    },
+    {
+      "front": "log.Printf",
+      "back": "func Printf(format string, v ...any)\n\nPrintf calls Output to print to the standard logger."
+    },
+    {
+      "front": "log.Println",
+      "back": "func Println(v ...any)\n\nPrintln calls Output to print to the standard logger."
+    },
+    {
+      "front": "log.SetFlags",
+      "back": "func SetFlags(flag int)\n\nSetFlags sets the output flags for the standard logger."
+    },
+    {
+      "front": "log.SetOutput",
+      "back": "func SetOutput(w io.Writer)\n\nSetOutput sets the output destination for the standard logger."
+    },
+    {
+      "front": "log.SetPrefix",
+      "back": "func SetPrefix(prefix string)\n\nSetPrefix sets the output prefix for the standard logger."
+    },
+    {
+      "front": "log.Writer",
+      "back": "func Writer() io.Writer\n\nWriter returns the output destination for the standard logger."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "io/fs",
+  "cards": [
+    {
+      "front": "io/fs.FileInfoToDirEntry",
+      "back": "func FileInfoToDirEntry(info FileInfo) DirEntry\n\nFileInfoToDirEntry returns a DirEntry that returns information from info."
+    },
+    {
+      "front": "io/fs.FormatDirEntry",
+      "back": "func FormatDirEntry(dir DirEntry) string\n\nFormatDirEntry returns a formatted version of dir for human readability."
+    },
+    {
+      "front": "io/fs.FormatFileInfo",
+      "back": "func FormatFileInfo(info FileInfo) string\n\nFormatFileInfo returns a formatted version of info for human readability."
+    },
+    {
+      "front": "io/fs.Glob",
+      "back": "func Glob(fsys FS, pattern string) (matches []string, err error)\n\nGlob returns the names of all files matching pattern or nil if there is no matching file."
+    },
+    {
+      "front": "io/fs.Lstat",
+      "back": "func Lstat(fsys FS, name string) (FileInfo, error)\n\nLstat returns a FileInfo describing the named file."
+    },
+    {
+      "front": "io/fs.ReadDir",
+      "back": "func ReadDir(fsys FS, name string) ([]DirEntry, error)\n\nReadDir reads the named directory and returns a list of directory entries sorted by filename."
+    },
+    {
+      "front": "io/fs.ReadFile",
+      "back": "func ReadFile(fsys FS, name string) ([]byte, error)\n\nReadFile reads the named file from the file system fsys and returns its contents."
+    },
+    {
+      "front": "io/fs.ReadLink",
+      "back": "func ReadLink(fsys FS, name string) (string, error)\n\nReadLink returns the destination of the named symbolic link."
+    },
+    {
+      "front": "io/fs.Stat",
+      "back": "func Stat(fsys FS, name string) (FileInfo, error)\n\nStat returns a FileInfo describing the named file from the file system."
+    },
+    {
+      "front": "io/fs.Sub",
+      "back": "func Sub(fsys FS, dir string) (FS, error)\n\nSub returns an FS corresponding to the subtree rooted at fsys's dir."
+    },
+    {
+      "front": "io/fs.ValidPath",
+      "back": "func ValidPath(name string) bool\n\nValidPath reports whether the given path name is valid for use in a call to Open."
+    },
+    {
+      "front": "io/fs.WalkDir",
+      "back": "func WalkDir(fsys FS, root string, fn WalkDirFunc) error\n\nWalkDir walks the file tree rooted at root, calling fn for each file or directory in the tree, including root."
+    }
+  ]
+}

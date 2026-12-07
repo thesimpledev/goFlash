@@ -1,0 +1,17 @@
+{
+  "title": "encoding/pem",
+  "cards": [
+    {
+      "front": "encoding/pem.Decode",
+      "back": "func Decode(data []byte) (p *Block, rest []byte)\n\nDecode will find the next PEM formatted block (certificate, private key etc) in the input."
+    },
+    {
+      "front": "encoding/pem.Encode",
+      "back": "func Encode(out io.Writer, b *Block) error\n\nEncode writes the PEM encoding of b to out."
+    },
+    {
+      "front": "encoding/pem.EncodeToMemory",
+      "back": "func EncodeToMemory(b *Block) []byte\n\nEncodeToMemory returns the PEM encoding of b."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "html",
+  "cards": [
+    {
+      "front": "html.EscapeString",
+      "back": "func EscapeString(s string) string\n\nEscapeString escapes special characters like \"<\" to become \"&lt;\"."
+    },
+    {
+      "front": "html.UnescapeString",
+      "back": "func UnescapeString(s string) string\n\nUnescapeString unescapes entities like \"&lt;\" to become \"<\"."
+    }
+  ]
+}

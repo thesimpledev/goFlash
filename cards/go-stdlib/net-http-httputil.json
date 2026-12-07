@@ -1,0 +1,41 @@
+{
+  "title": "net/http/httputil",
+  "cards": [
+    {
+      "front": "net/http/httputil.DumpRequest",
+      "back": "func DumpRequest(req *http.Request, body bool) ([]byte, error)\n\nDumpRequest returns the given request in its HTTP/1.x wire representation."
+    },
+    {
+      "front": "net/http/httputil.DumpRequestOut",
+      "back": "func DumpRequestOut(req *http.Request, body bool) ([]byte, error)\n\nDumpRequestOut is like DumpRequest but for outgoing client requests."
+    },
+    {
+      "front": "net/http/httputil.DumpResponse",
+      "back": "func DumpResponse(resp *http.Response, body bool) ([]byte, error)\n\nDumpResponse is like DumpRequest but dumps a response."
+    },
+    {
+      "front": "net/http/httputil.NewChunkedReader",
+      "back": "func NewChunkedReader(r io.Reader) io.Reader\n\nNewChunkedReader returns a new chunkedReader that translates the data read from r out of HTTP \"chunked\" format before returning it."
+    },
+    {
+      "front": "net/http/httputil.NewChunkedWriter",
+      "back": "func NewChunkedWriter(w io.Writer) io.WriteCloser\n\nNewChunkedWriter returns a new chunkedWriter that translates writes into HTTP \"chunked\" format before writing them to w."
+    },
+    {
+      "front": "net/http/httputil.NewClientConn",
+      "back": "func NewClientConn(c net.Conn, r *bufio.Reader) *ClientConn\n\nNewClientConn is an artifact of Go's early HTTP implementation."
+    },
+    {
+      "front": "net/http/httputil.NewProxyClientConn",
+      "back": "func NewProxyClientConn(c net.Conn, r *bufio.Reader) *ClientConn\n\nNewProxyClientConn is an artifact of Go's early HTTP implementation."
+    },
+    {
+      "front": "net/http/httputil.NewServerConn",
+      "back": "func NewServerConn(c net.Conn, r *bufio.Reader) *ServerConn\n\nNewServerConn is an artifact of Go's early HTTP implementation."
+    },
+    {
+      "front": "net/http/httputil.NewSingleHostReverseProxy",
+      "back": "func NewSingleHostReverseProxy(target *url.URL) *ReverseProxy\n\nNewSingleHostReverseProxy returns a new ReverseProxy that routes URLs to the scheme, host, and base path provided in target."
+    }
+  ]
+}

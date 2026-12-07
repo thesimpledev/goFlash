@@ -1,0 +1,17 @@
+{
+  "title": "testing/synctest",
+  "cards": [
+    {
+      "front": "testing/synctest.Sleep",
+      "back": "func Sleep(d time.Duration)\n\nSleep blocks until the current bubble's clock has advanced by the duration of d and every goroutine within the current bubble, other than the current goroutine, is durably blocked."
+    },
+    {
+      "front": "testing/synctest.Test",
+      "back": "func Test(t *testing.T, f func(*testing.T))\n\nTest executes f in a new bubble."
+    },
+    {
+      "front": "testing/synctest.Wait",
+      "back": "func Wait()\n\nWait blocks until every goroutine within the current bubble, other than the current goroutine, is durably blocked."
+    }
+  ]
+}

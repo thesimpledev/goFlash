@@ -1,0 +1,29 @@
+{
+  "title": "hash/fnv",
+  "cards": [
+    {
+      "front": "hash/fnv.New128",
+      "back": "func New128() hash.Hash\n\nNew128 returns a new 128-bit FNV-1 hash.Hash."
+    },
+    {
+      "front": "hash/fnv.New128a",
+      "back": "func New128a() hash.Hash\n\nNew128a returns a new 128-bit FNV-1a hash.Hash."
+    },
+    {
+      "front": "hash/fnv.New32",
+      "back": "func New32() hash.Hash32\n\nNew32 returns a new 32-bit FNV-1 hash.Hash."
+    },
+    {
+      "front": "hash/fnv.New32a",
+      "back": "func New32a() hash.Hash32\n\nNew32a returns a new 32-bit FNV-1a hash.Hash."
+    },
+    {
+      "front": "hash/fnv.New64",
+      "back": "func New64() hash.Hash64\n\nNew64 returns a new 64-bit FNV-1 hash.Hash."
+    },
+    {
+      "front": "hash/fnv.New64a",
+      "back": "func New64a() hash.Hash64\n\nNew64a returns a new 64-bit FNV-1a hash.Hash."
+    }
+  ]
+}

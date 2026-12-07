@@ -1,0 +1,57 @@
+{
+  "title": "net/rpc",
+  "cards": [
+    {
+      "front": "net/rpc.Accept",
+      "back": "func Accept(lis net.Listener)\n\nAccept accepts connections on the listener and serves requests to DefaultServer for each incoming connection."
+    },
+    {
+      "front": "net/rpc.Dial",
+      "back": "func Dial(network, address string) (*Client, error)\n\nDial connects to an RPC server at the specified network address."
+    },
+    {
+      "front": "net/rpc.DialHTTP",
+      "back": "func DialHTTP(network, address string) (*Client, error)\n\nDialHTTP connects to an HTTP RPC server at the specified network address listening on the default HTTP RPC path."
+    },
+    {
+      "front": "net/rpc.DialHTTPPath",
+      "back": "func DialHTTPPath(network, address, path string) (*Client, error)\n\nDialHTTPPath connects to an HTTP RPC server at the specified network address and path."
+    },
+    {
+      "front": "net/rpc.HandleHTTP",
+      "back": "func HandleHTTP()\n\nHandleHTTP registers an HTTP handler for RPC messages to DefaultServer on DefaultRPCPath and a debugging handler on DefaultDebugPath."
+    },
+    {
+      "front": "net/rpc.NewClient",
+      "back": "func NewClient(conn io.ReadWriteCloser) *Client\n\nNewClient returns a new Client to handle requests to the set of services at the other end of the connection."
+    },
+    {
+      "front": "net/rpc.NewClientWithCodec",
+      "back": "func NewClientWithCodec(codec ClientCodec) *Client\n\nNewClientWithCodec is like NewClient but uses the specified codec to encode requests and decode responses."
+    },
+    {
+      "front": "net/rpc.NewServer",
+      "back": "func NewServer() *Server\n\nNewServer returns a new Server."
+    },
+    {
+      "front": "net/rpc.Register",
+      "back": "func Register(rcvr any) error\n\nRegister publishes the receiver's methods in the DefaultServer."
+    },
+    {
+      "front": "net/rpc.RegisterName",
+      "back": "func RegisterName(name string, rcvr any) error\n\nRegisterName is like Register but uses the provided name for the type instead of the receiver's concrete type."
+    },
+    {
+      "front": "net/rpc.ServeCodec",
+      "back": "func ServeCodec(codec ServerCodec)\n\nServeCodec is like ServeConn but uses the specified codec to decode requests and encode responses."
+    },
+    {
+      "front": "net/rpc.ServeConn",
+      "back": "func ServeConn(conn io.ReadWriteCloser)\n\nServeConn runs the DefaultServer on a single connection."
+    },
+    {
+      "front": "net/rpc.ServeRequest",
+      "back": "func ServeRequest(codec ServerCodec) error\n\nServeRequest is like ServeCodec but synchronously serves a single request."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "title": "fmt",
+  "cards": [
+    {
+      "front": "fmt.Append",
+      "back": "func Append(b []byte, a ...any) []byte\n\nAppend formats using the default formats for its operands, appends the result to the byte slice, and returns the updated slice."
+    },
+    {
+      "front": "fmt.Appendf",
+      "back": "func Appendf(b []byte, format string, a ...any) []byte\n\nAppendf formats according to a format specifier, appends the result to the byte slice, and returns the updated slice."
+    },
+    {
+      "front": "fmt.Appendln",
+      "back": "func Appendln(b []byte, a ...any) []byte\n\nAppendln formats using the default formats for its operands, appends the result to the byte slice, and returns the updated slice."
+    },
+    {
+      "front": "fmt.Errorf",
+      "back": "func Errorf(format string, a ...any) (err error)\n\nErrorf formats according to a format specifier and returns the string as a value that satisfies error."
+    },
+    {
+      "front": "fmt.FormatString",
+      "back": "func FormatString(state State, verb rune) string\n\nFormatString returns a string representing the fully qualified formatting directive captured by the State, followed by the argument verb."
+    },
+    {
+      "front": "fmt.Fprint",
+      "back": "func Fprint(w io.Writer, a ...any) (n int, err error)\n\nFprint formats using the default formats for its operands and writes to w."
+    },
+    {
+      "front": "fmt.Fprintf",
+      "back": "func Fprintf(w io.Writer, format string, a ...any) (n int, err error)\n\nFprintf formats according to a format specifier and writes to w."
+    },
+    {
+      "front": "fmt.Fprintln",
+      "back": "func Fprintln(w io.Writer, a ...any) (n int, err error)\n\nFprintln formats using the default formats for its operands and writes to w."
+    },
+    {
+      "front": "fmt.Fscan",
+      "back": "func Fscan(r io.Reader, a ...any) (n int, err error)\n\nFscan scans text read from r, storing successive space-separated values into successive arguments."
+    },
+    {
+      "front": "fmt.Fscanf",
+      "back": "func Fscanf(r io.Reader, format string, a ...any) (n int, err error)\n\nFscanf scans text read from r, storing successive space-separated values into successive arguments as determined by the format."
+    },
+    {
+      "front": "fmt.Fscanln",
+      "back": "func Fscanln(r io.Reader, a ...any) (n int, err error)\n\nFscanln is similar to Fscan, but stops scanning at a newline and after the final item there must be a newline or EOF."
+    },
+    {
+      "front": "fmt.Print",
+      "back": "func Print(a ...any) (n int, err error)\n\nPrint formats using the default formats for its operands and writes to standard output."
+    },
+    {
+      "front": "fmt.Printf",
+      "back": "func Printf(format string, a ...any) (n int, err error)\n\nPrintf formats according to a format specifier and writes to standard output."
+    },
+    {
+      "front": "fmt.Println",
+      "back": "func Println(a ...any) (n int, err error)\n\nPrintln formats using the default formats for its operands and writes to standard output."
+    },
+    {
+      "front": "fmt.Scan",
+      "back": "func Scan(a ...any) (n int, err error)\n\nScan scans text read from standard input, storing successive space-separated values into successive arguments."
+    },
+    {
+      "front": "fmt.Scanf",
+      "back": "func Scanf(format string, a ...any) (n int, err error)\n\nScanf scans text read from standard input, storing successive space-separated values into successive arguments as determined by the format."
+    },
+    {
+      "front": "fmt.Scanln",
+      "back": "func Scanln(a ...any) (n int, err error)\n\nScanln is similar to Scan, but stops scanning at a newline and after the final item there must be a newline or EOF."
+    },
+    {
+      "front": "fmt.Sprint",
+      "back": "func Sprint(a ...any) string\n\nSprint formats using the default formats for its operands and returns the resulting string."
+    },
+    {
+      "front": "fmt.Sprintf",
+      "back": "func Sprintf(format string, a ...any) string\n\nSprintf formats according to a format specifier and returns the resulting string."
+    },
+    {
+      "front": "fmt.Sprintln",
+      "back": "func Sprintln(a ...any) string\n\nSprintln formats using the default formats for its operands and returns the resulting string."
+    },
+    {
+      "front": "fmt.Sscan",
+      "back": "func Sscan(str string, a ...any) (n int, err error)\n\nSscan scans the argument string, storing successive space-separated values into successive arguments."
+    },
+    {
+      "front": "fmt.Sscanf",
+      "back": "func Sscanf(str string, format string, a ...any) (n int, err error)\n\nSscanf scans the argument string, storing successive space-separated values into successive arguments as determined by the format."
+    },
+    {
+      "front": "fmt.Sscanln",
+      "back": "func Sscanln(str string, a ...any) (n int, err error)\n\nSscanln is similar to Sscan, but stops scanning at a newline and after the final item there must be a newline or EOF."
+    }
+  ]
+}

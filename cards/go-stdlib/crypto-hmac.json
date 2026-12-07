@@ -1,0 +1,13 @@
+{
+  "title": "crypto/hmac",
+  "cards": [
+    {
+      "front": "crypto/hmac.Equal",
+      "back": "func Equal(mac1, mac2 []byte) bool\n\nEqual compares two MACs for equality without leaking timing information."
+    },
+    {
+      "front": "crypto/hmac.New",
+      "back": "func New(h func() hash.Hash, key []byte) hash.Hash\n\nNew returns a new HMAC hash using the given hash.Hash type and key."
+    }
+  ]
+}

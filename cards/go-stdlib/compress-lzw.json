@@ -1,0 +1,13 @@
+{
+  "title": "compress/lzw",
+  "cards": [
+    {
+      "front": "compress/lzw.NewReader",
+      "back": "func NewReader(r io.Reader, order Order, litWidth int) io.ReadCloser\n\nNewReader creates a new io.ReadCloser."
+    },
+    {
+      "front": "compress/lzw.NewWriter",
+      "back": "func NewWriter(w io.Writer, order Order, litWidth int) io.WriteCloser\n\nNewWriter creates a new io.WriteCloser."
+    }
+  ]
+}

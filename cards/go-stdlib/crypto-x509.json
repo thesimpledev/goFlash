@@ -1,0 +1,117 @@
+{
+  "title": "crypto/x509",
+  "cards": [
+    {
+      "front": "crypto/x509.CreateCertificate",
+      "back": "func CreateCertificate(rand io.Reader, template, parent *Certificate, pub, priv any) ([]byte, error)\n\nCreateCertificate creates a new X.509 v3 certificate based on a template."
+    },
+    {
+      "front": "crypto/x509.CreateCertificateRequest",
+      "back": "func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, priv any) (csr []byte, err error)\n\nCreateCertificateRequest creates a new certificate request based on a template."
+    },
+    {
+      "front": "crypto/x509.CreateRevocationList",
+      "back": "func CreateRevocationList(rand io.Reader, template *RevocationList, issuer *Certificate, priv crypto.Signer) ([]byte, error)\n\nCreateRevocationList creates a new X.509 v2 Certificate Revocation List, according to RFC 5280, based on template."
+    },
+    {
+      "front": "crypto/x509.DecryptPEMBlock",
+      "back": "func DecryptPEMBlock(b *pem.Block, password []byte) ([]byte, error)\n\nDecryptPEMBlock takes a PEM block encrypted according to RFC 1423 and the password used to encrypt it and returns a slice of decrypted DER encoded bytes."
+    },
+    {
+      "front": "crypto/x509.EncryptPEMBlock",
+      "back": "func EncryptPEMBlock(rand io.Reader, blockType string, data, password []byte, alg PEMCipher) (*pem.Block, error)\n\nEncryptPEMBlock returns a PEM block of the specified type holding the given DER encoded data encrypted with the specified algorithm and password according to RFC 1423."
+    },
+    {
+      "front": "crypto/x509.IsEncryptedPEMBlock",
+      "back": "func IsEncryptedPEMBlock(b *pem.Block) bool\n\nIsEncryptedPEMBlock returns whether the PEM block is password encrypted according to RFC 1423."
+    },
+    {
+      "front": "crypto/x509.MarshalECPrivateKey",
+      "back": "func MarshalECPrivateKey(key *ecdsa.PrivateKey) ([]byte, error)\n\nMarshalECPrivateKey converts an EC private key to SEC 1, ASN.1 DER form."
+    },
+    {
+      "front": "crypto/x509.MarshalPKCS1PrivateKey",
+      "back": "func MarshalPKCS1PrivateKey(key *rsa.PrivateKey) []byte\n\nMarshalPKCS1PrivateKey converts an RSA private key to PKCS #1, ASN.1 DER form."
+    },
+    {
+      "front": "crypto/x509.MarshalPKCS1PublicKey",
+      "back": "func MarshalPKCS1PublicKey(key *rsa.PublicKey) []byte\n\nMarshalPKCS1PublicKey converts an RSA public key to PKCS #1, ASN.1 DER form."
+    },
+    {
+      "front": "crypto/x509.MarshalPKCS8PrivateKey",
+      "back": "func MarshalPKCS8PrivateKey(key any) ([]byte, error)\n\nMarshalPKCS8PrivateKey converts a private key to PKCS #8, ASN.1 DER form."
+    },
+    {
+      "front": "crypto/x509.MarshalPKIXPublicKey",
+      "back": "func MarshalPKIXPublicKey(pub any) ([]byte, error)\n\nMarshalPKIXPublicKey converts a public key to PKIX, ASN.1 DER form."
+    },
+    {
+      "front": "crypto/x509.NewCertPool",
+      "back": "func NewCertPool() *CertPool\n\nNewCertPool returns a new, empty CertPool."
+    },
+    {
+      "front": "crypto/x509.OIDFromASN1OID",
+      "back": "func OIDFromASN1OID(asn1OID asn1.ObjectIdentifier) (OID, error)\n\nOIDFromASN1OID creates a new OID using asn1OID."
+    },
+    {
+      "front": "crypto/x509.OIDFromInts",
+      "back": "func OIDFromInts(oid []uint64) (OID, error)\n\nOIDFromInts creates a new OID using ints, each integer is a separate component."
+    },
+    {
+      "front": "crypto/x509.ParseCRL",
+      "back": "func ParseCRL(crlBytes []byte) (*pkix.CertificateList, error)\n\nParseCRL parses a CRL from the given bytes."
+    },
+    {
+      "front": "crypto/x509.ParseCertificate",
+      "back": "func ParseCertificate(der []byte) (*Certificate, error)\n\nParseCertificate parses a single certificate from the given ASN.1 DER data."
+    },
+    {
+      "front": "crypto/x509.ParseCertificateRequest",
+      "back": "func ParseCertificateRequest(asn1Data []byte) (*CertificateRequest, error)\n\nParseCertificateRequest parses a single certificate request from the given ASN.1 DER data."
+    },
+    {
+      "front": "crypto/x509.ParseCertificates",
+      "back": "func ParseCertificates(der []byte) ([]*Certificate, error)\n\nParseCertificates parses one or more certificates from the given ASN.1 DER data."
+    },
+    {
+      "front": "crypto/x509.ParseDERCRL",
+      "back": "func ParseDERCRL(derBytes []byte) (*pkix.CertificateList, error)\n\nParseDERCRL parses a DER encoded CRL from the given bytes."
+    },
+    {
+      "front": "crypto/x509.ParseECPrivateKey",
+      "back": "func ParseECPrivateKey(der []byte) (*ecdsa.PrivateKey, error)\n\nParseECPrivateKey parses an EC private key in SEC 1, ASN.1 DER form."
+    },
+    {
+      "front": "crypto/x509.ParseOID",
+      "back": "func ParseOID(oid string) (OID, error)\n\nParseOID parses a Object Identifier string, represented by ASCII numbers separated by dots."
+    },
+    {
+      "front": "crypto/x509.ParsePKCS1PrivateKey",
+      "back": "func ParsePKCS1PrivateKey(der []byte) (*rsa.PrivateKey, error)\n\nParsePKCS1PrivateKey parses an RSA private key in PKCS #1, ASN.1 DER form."
+    },
+    {
+      "front": "crypto/x509.ParsePKCS1PublicKey",
+      "back": "func ParsePKCS1PublicKey(der []byte) (*rsa.PublicKey, error)\n\nParsePKCS1PublicKey parses an RSA public key in PKCS #1, ASN.1 DER form."
+    },
+    {
+      "front": "crypto/x509.ParsePKCS8PrivateKey",
+      "back": "func ParsePKCS8PrivateKey(der []byte) (key any, err error)\n\nParsePKCS8PrivateKey parses an unencrypted private key in PKCS #8, ASN.1 DER form."
+    },
+    {
+      "front": "crypto/x509.ParsePKIXPublicKey",
+      "back": "func ParsePKIXPublicKey(derBytes []byte) (pub any, err error)\n\nParsePKIXPublicKey parses a public key in PKIX, ASN.1 DER form."
+    },
+    {
+      "front": "crypto/x509.ParseRevocationList",
+      "back": "func ParseRevocationList(der []byte) (*RevocationList, error)\n\nParseRevocationList parses a X509 v2 Certificate Revocation List from the given ASN.1 DER data."
+    },
+    {
+      "front": "crypto/x509.SetFallbackRoots",
+      "back": "func SetFallbackRoots(roots *CertPool)\n\nSetFallbackRoots sets the roots to use during certificate verification, if no custom roots are specified and a platform verifier or a system certificate pool is not available (for instance in a container which does not have a root certificate bundle)."
+    },
+    {
+      "front": "crypto/x509.SystemCertPool",
+      "back": "func SystemCertPool() (*CertPool, error)\n\nSystemCertPool returns a copy of the system cert pool."
+    }
+  ]
+}

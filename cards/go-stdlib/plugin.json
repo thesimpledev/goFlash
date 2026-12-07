@@ -1,0 +1,9 @@
+{
+  "title": "plugin",
+  "cards": [
+    {
+      "front": "plugin.Open",
+      "back": "func Open(path string) (*Plugin, error)\n\nOpen opens a Go plugin."
+    }
+  ]
+}

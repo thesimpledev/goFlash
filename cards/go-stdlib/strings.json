@@ -1,0 +1,237 @@
+{
+  "title": "strings",
+  "cards": [
+    {
+      "front": "strings.Clone",
+      "back": "func Clone(s string) string\n\nClone returns a fresh copy of s."
+    },
+    {
+      "front": "strings.Compare",
+      "back": "func Compare(a, b string) int\n\nCompare returns an integer comparing two strings lexicographically."
+    },
+    {
+      "front": "strings.Contains",
+      "back": "func Contains(s, substr string) bool\n\nContains reports whether substr is within s."
+    },
+    {
+      "front": "strings.ContainsAny",
+      "back": "func ContainsAny(s, chars string) bool\n\nContainsAny reports whether any Unicode code points in chars are within s."
+    },
+    {
+      "front": "strings.ContainsFunc",
+      "back": "func ContainsFunc(s string, f func(rune) bool) bool\n\nContainsFunc reports whether any Unicode code points r within s satisfy f(r)."
+    },
+    {
+      "front": "strings.ContainsRune",
+      "back": "func ContainsRune(s string, r rune) bool\n\nContainsRune reports whether the Unicode code point r is within s."
+    },
+    {
+      "front": "strings.Count",
+      "back": "func Count(s, substr string) int\n\nCount counts the number of non-overlapping instances of substr in s."
+    },
+    {
+      "front": "strings.Cut",
+      "back": "func Cut(s, sep string) (before, after string, found bool)\n\nCut slices s around the first instance of sep, returning the text before and after sep."
+    },
+    {
+      "front": "strings.CutLast",
+      "back": "func CutLast(s, sep string) (before, after string, found bool)\n\nCutLast slices s around the last instance of sep, returning the text before and after sep."
+    },
+    {
+      "front": "strings.CutPrefix",
+      "back": "func CutPrefix(s, prefix string) (after string, found bool)\n\nCutPrefix returns s without the provided leading prefix string and reports whether it found the prefix."
+    },
+    {
+      "front": "strings.CutSuffix",
+      "back": "func CutSuffix(s, suffix string) (before string, found bool)\n\nCutSuffix returns s without the provided ending suffix string and reports whether it found the suffix."
+    },
+    {
+      "front": "strings.EqualFold",
+      "back": "func EqualFold(s, t string) bool\n\nEqualFold reports whether s and t, interpreted as UTF-8 strings, are equal under simple Unicode case-folding, which is a more general form of case-insensitivity."
+    },
+    {
+      "front": "strings.Fields",
+      "back": "func Fields(s string) []string\n\nFields splits the string s around each instance of one or more consecutive white space characters, as defined by unicode.IsSpace, returning a slice of substrings of s or an empty slice if s contains only white space."
+    },
+    {
+      "front": "strings.FieldsFunc",
+      "back": "func FieldsFunc(s string, f func(rune) bool) []string\n\nFieldsFunc splits the string s at each run of Unicode code points c satisfying f(c) and returns an array of slices of s."
+    },
+    {
+      "front": "strings.FieldsFuncSeq",
+      "back": "func FieldsFuncSeq(s string, f func(rune) bool) iter.Seq[string]\n\nFieldsFuncSeq returns an iterator over substrings of s split around runs of Unicode code points satisfying f(c)."
+    },
+    {
+      "front": "strings.FieldsSeq",
+      "back": "func FieldsSeq(s string) iter.Seq[string]\n\nFieldsSeq returns an iterator over substrings of s split around runs of whitespace characters, as defined by unicode.IsSpace."
+    },
+    {
+      "front": "strings.HasPrefix",
+      "back": "func HasPrefix(s, prefix string) bool\n\nHasPrefix reports whether the string s begins with prefix."
+    },
+    {
+      "front": "strings.HasSuffix",
+      "back": "func HasSuffix(s, suffix string) bool\n\nHasSuffix reports whether the string s ends with suffix."
+    },
+    {
+      "front": "strings.Index",
+      "back": "func Index(s, substr string) int\n\nIndex returns the index of the first instance of substr in s, or -1 if substr is not present in s."
+    },
+    {
+      "front": "strings.IndexAny",
+      "back": "func IndexAny(s, chars string) int\n\nIndexAny returns the index of the first instance of any Unicode code point from chars in s, or -1 if no Unicode code point from chars is present in s."
+    },
+    {
+      "front": "strings.IndexByte",
+      "back": "func IndexByte(s string, c byte) int\n\nIndexByte returns the index of the first instance of c in s, or -1 if c is not present in s."
+    },
+    {
+      "front": "strings.IndexFunc",
+      "back": "func IndexFunc(s string, f func(rune) bool) int\n\nIndexFunc returns the index into s of the first Unicode code point satisfying f(c), or -1 if none do."
+    },
+    {
+      "front": "strings.IndexRune",
+      "back": "func IndexRune(s string, r rune) int\n\nIndexRune returns the index of the first instance of the Unicode code point r, or -1 if rune is not present in s."
+    },
+    {
+      "front": "strings.Join",
+      "back": "func Join(elems []string, sep string) string\n\nJoin concatenates the elements of its first argument to create a single string."
+    },
+    {
+      "front": "strings.LastIndex",
+      "back": "func LastIndex(s, substr string) int\n\nLastIndex returns the index of the last instance of substr in s, or -1 if substr is not present in s."
+    },
+    {
+      "front": "strings.LastIndexAny",
+      "back": "func LastIndexAny(s, chars string) int\n\nLastIndexAny returns the index of the last instance of any Unicode code point from chars in s, or -1 if no Unicode code point from chars is present in s."
+    },
+    {
+      "front": "strings.LastIndexByte",
+      "back": "func LastIndexByte(s string, c byte) int\n\nLastIndexByte returns the index of the last instance of c in s, or -1 if c is not present in s."
+    },
+    {
+      "front": "strings.LastIndexFunc",
+      "back": "func LastIndexFunc(s string, f func(rune) bool) int\n\nLastIndexFunc returns the index into s of the last Unicode code point satisfying f(c), or -1 if none do."
+    },
+    {
+      "front": "strings.Lines",
+      "back": "func Lines(s string) iter.Seq[string]\n\nLines returns an iterator over the newline-terminated lines in the string s."
+    },
+    {
+      "front": "strings.Map",
+      "back": "func Map(mapping func(rune) rune, s string) string\n\nMap returns a copy of the string s with all its characters modified according to the mapping function."
+    },
+    {
+      "front": "strings.NewReader",
+      "back": "func NewReader(s string) *Reader\n\nNewReader returns a new Reader reading from s."
+    },
+    {
+      "front": "strings.NewReplacer",
+      "back": "func NewReplacer(oldnew ...string) *Replacer\n\nNewReplacer returns a new Replacer from a list of old, new string pairs."
+    },
+    {
+      "front": "strings.Repeat",
+      "back": "func Repeat(s string, count int) string\n\nRepeat returns a new string consisting of count copies of the string s."
+    },
+    {
+      "front": "strings.Replace",
+      "back": "func Replace(s, old, new string, n int) string\n\nReplace returns a copy of the string s with the first n non-overlapping instances of old replaced by new."
+    },
+    {
+      "front": "strings.ReplaceAll",
+      "back": "func ReplaceAll(s, old, new string) string\n\nReplaceAll returns a copy of the string s with all non-overlapping instances of old replaced by new."
+    },
+    {
+      "front": "strings.Split",
+      "back": "func Split(s, sep string) []string\n\nSplit slices s into all substrings separated by sep and returns a slice of the substrings between those separators."
+    },
+    {
+      "front": "strings.SplitAfter",
+      "back": "func SplitAfter(s, sep string) []string\n\nSplitAfter slices s into all substrings after each instance of sep and returns a slice of those substrings."
+    },
+    {
+      "front": "strings.SplitAfterN",
+      "back": "func SplitAfterN(s, sep string, n int) []string\n\nSplitAfterN slices s into substrings after each instance of sep and returns a slice of those substrings."
+    },
+    {
+      "front": "strings.SplitAfterSeq",
+      "back": "func SplitAfterSeq(s, sep string) iter.Seq[string]\n\nSplitAfterSeq returns an iterator over substrings of s split after each instance of sep."
+    },
+    {
+      "front": "strings.SplitN",
+      "back": "func SplitN(s, sep string, n int) []string\n\nSplitN slices s into substrings separated by sep and returns a slice of the substrings between those separators."
+    },
+    {
+      "front": "strings.SplitSeq",
+      "back": "func SplitSeq(s, sep string) iter.Seq[string]\n\nSplitSeq returns an iterator over all substrings of s separated by sep."
+    },
+    {
+      "front": "strings.Title",
+      "back": "func Title(s string) string\n\nTitle returns a copy of the string s with all Unicode letters that begin words mapped to their Unicode title case."
+    },
+    {
+      "front": "strings.ToLower",
+      "back": "func ToLower(s string) string\n\nToLower returns s with all Unicode letters mapped to their lower case."
+    },
+    {
+      "front": "strings.ToLowerSpecial",
+      "back": "func ToLowerSpecial(c unicode.SpecialCase, s string) string\n\nToLowerSpecial returns a copy of the string s with all Unicode letters mapped to their lower case using the case mapping specified by c."
+    },
+    {
+      "front": "strings.ToTitle",
+      "back": "func ToTitle(s string) string\n\nToTitle returns a copy of the string s with all Unicode letters mapped to their Unicode title case."
+    },
+    {
+      "front": "strings.ToTitleSpecial",
+      "back": "func ToTitleSpecial(c unicode.SpecialCase, s string) string\n\nToTitleSpecial returns a copy of the string s with all Unicode letters mapped to their Unicode title case, giving priority to the special casing rules."
+    },
+    {
+      "front": "strings.ToUpper",
+      "back": "func ToUpper(s string) string\n\nToUpper returns s with all Unicode letters mapped to their upper case."
+    },
+    {
+      "front": "strings.ToUpperSpecial",
+      "back": "func ToUpperSpecial(c unicode.SpecialCase, s string) string\n\nToUpperSpecial returns a copy of the string s with all Unicode letters mapped to their upper case using the case mapping specified by c."
+    },
+    {
+      "front": "strings.ToValidUTF8",
+      "back": "func ToValidUTF8(s, replacement string) string\n\nToValidUTF8 returns a copy of the string s with each run of invalid UTF-8 byte sequences replaced by the replacement string, which may be empty."
+    },
+    {
+      "front": "strings.Trim",
+      "back": "func Trim(s, cutset string) string\n\nTrim returns a slice of the string s with all leading and trailing Unicode code points contained in cutset removed."
+    },
+    {
+      "front": "strings.TrimFunc",
+      "back": "func TrimFunc(s string, f func(rune) bool) string\n\nTrimFunc returns a slice of the string s with all leading and trailing Unicode code points c satisfying f(c) removed."
+    },
+    {
+      "front": "strings.TrimLeft",
+      "back": "func TrimLeft(s, cutset string) string\n\nTrimLeft returns a slice of the string s with all leading Unicode code points contained in cutset removed."
+    },
+    {
+      "front": "strings.TrimLeftFunc",
+      "back": "func TrimLeftFunc(s string, f func(rune) bool) string\n\nTrimLeftFunc returns a slice of the string s with all leading Unicode code points c satisfying f(c) removed."
+    },
+    {
+      "front": "strings.TrimPrefix",
+      "back": "func TrimPrefix(s, prefix string) string\n\nTrimPrefix returns s without the provided leading prefix string."
+    },
+    {
+      "front": "strings.TrimRight",
+      "back": "func TrimRight(s, cutset string) string\n\nTrimRight returns a slice of the string s, with all trailing Unicode code points contained in cutset removed."
+    },
+    {
+      "front": "strings.TrimRightFunc",
+      "back": "func TrimRightFunc(s string, f func(rune) bool) string\n\nTrimRightFunc returns a slice of the string s with all trailing Unicode code points c satisfying f(c) removed."
+    },
+    {
+      "front": "strings.TrimSpace",
+      "back": "func TrimSpace(s string) string\n\nTrimSpace returns a slice (substring) of the string s, with all leading and trailing white space removed, as defined by Unicode."
+    },
+    {
+      "front": "strings.TrimSuffix",
+      "back": "func TrimSuffix(s, suffix string) string\n\nTrimSuffix returns s without the provided trailing suffix string."
+    }
+  ]
+}

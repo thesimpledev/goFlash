@@ -1,0 +1,89 @@
+{
+  "title": "unicode",
+  "cards": [
+    {
+      "front": "unicode.In",
+      "back": "func In(r rune, ranges ...*RangeTable) bool\n\nIn reports whether the rune is a member of one of the ranges."
+    },
+    {
+      "front": "unicode.Is",
+      "back": "func Is(rangeTab *RangeTable, r rune) bool\n\nIs reports whether the rune is in the specified table of ranges."
+    },
+    {
+      "front": "unicode.IsControl",
+      "back": "func IsControl(r rune) bool\n\nIsControl reports whether the rune is a control character."
+    },
+    {
+      "front": "unicode.IsDigit",
+      "back": "func IsDigit(r rune) bool\n\nIsDigit reports whether the rune is a decimal digit."
+    },
+    {
+      "front": "unicode.IsGraphic",
+      "back": "func IsGraphic(r rune) bool\n\nIsGraphic reports whether the rune is defined as a Graphic by Unicode."
+    },
+    {
+      "front": "unicode.IsLetter",
+      "back": "func IsLetter(r rune) bool\n\nIsLetter reports whether the rune is a letter (category L)."
+    },
+    {
+      "front": "unicode.IsLower",
+      "back": "func IsLower(r rune) bool\n\nIsLower reports whether the rune is a lower case letter."
+    },
+    {
+      "front": "unicode.IsMark",
+      "back": "func IsMark(r rune) bool\n\nIsMark reports whether the rune is a mark character (category M)."
+    },
+    {
+      "front": "unicode.IsNumber",
+      "back": "func IsNumber(r rune) bool\n\nIsNumber reports whether the rune is a number (category N)."
+    },
+    {
+      "front": "unicode.IsOneOf",
+      "back": "func IsOneOf(ranges []*RangeTable, r rune) bool\n\nIsOneOf reports whether the rune is a member of one of the ranges."
+    },
+    {
+      "front": "unicode.IsPrint",
+      "back": "func IsPrint(r rune) bool\n\nIsPrint reports whether the rune is defined as printable by Go."
+    },
+    {
+      "front": "unicode.IsPunct",
+      "back": "func IsPunct(r rune) bool\n\nIsPunct reports whether the rune is a Unicode punctuation character (category P)."
+    },
+    {
+      "front": "unicode.IsSpace",
+      "back": "func IsSpace(r rune) bool\n\nIsSpace reports whether the rune is a space character as defined by Unicode's White Space property; in the Latin-1 space this is"
+    },
+    {
+      "front": "unicode.IsSymbol",
+      "back": "func IsSymbol(r rune) bool\n\nIsSymbol reports whether the rune is a symbolic character."
+    },
+    {
+      "front": "unicode.IsTitle",
+      "back": "func IsTitle(r rune) bool\n\nIsTitle reports whether the rune is a title case letter."
+    },
+    {
+      "front": "unicode.IsUpper",
+      "back": "func IsUpper(r rune) bool\n\nIsUpper reports whether the rune is an upper case letter."
+    },
+    {
+      "front": "unicode.SimpleFold",
+      "back": "func SimpleFold(r rune) rune\n\nSimpleFold iterates over Unicode code points equivalent under the Unicode-defined simple case folding."
+    },
+    {
+      "front": "unicode.To",
+      "back": "func To(_case int, r rune) rune\n\nTo maps the rune to the specified case: UpperCase, LowerCase, or TitleCase."
+    },
+    {
+      "front": "unicode.ToLower",
+      "back": "func ToLower(r rune) rune\n\nToLower maps the rune to lower case."
+    },
+    {
+      "front": "unicode.ToTitle",
+      "back": "func ToTitle(r rune) rune\n\nToTitle maps the rune to title case."
+    },
+    {
+      "front": "unicode.ToUpper",
+      "back": "func ToUpper(r rune) rune\n\nToUpper maps the rune to upper case."
+    }
+  ]
+}

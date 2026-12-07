@@ -1,0 +1,13 @@
+{
+  "title": "image/draw",
+  "cards": [
+    {
+      "front": "image/draw.Draw",
+      "back": "func Draw(dst Image, r image.Rectangle, src image.Image, sp image.Point, op Op)\n\nDraw calls DrawMask with a nil mask."
+    },
+    {
+      "front": "image/draw.DrawMask",
+      "back": "func DrawMask(dst Image, r image.Rectangle, src image.Image, sp image.Point, mask image.Image, mp image.Point, op Op)\n\nDrawMask aligns r.Min in dst with sp in src and mp in mask and then replaces the rectangle r in dst with the result of a Porter-Duff composition."
+    }
+  ]
+}

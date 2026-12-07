@@ -1,0 +1,17 @@
+{
+  "title": "go/importer",
+  "cards": [
+    {
+      "front": "go/importer.Default",
+      "back": "func Default() types.Importer\n\nDefault returns an Importer for the compiler that built the running binary."
+    },
+    {
+      "front": "go/importer.For",
+      "back": "func For(compiler string, lookup Lookup) types.Importer\n\nFor calls ForCompiler with a new FileSet."
+    },
+    {
+      "front": "go/importer.ForCompiler",
+      "back": "func ForCompiler(fset *token.FileSet, compiler string, lookup Lookup) types.Importer\n\nForCompiler returns an Importer for importing from installed packages for the compilers \"gc\" and \"gccgo\", or for importing directly from the source if the compiler argument is \"source\"."
+    }
+  ]
+}

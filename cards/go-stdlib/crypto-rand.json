@@ -1,0 +1,21 @@
+{
+  "title": "crypto/rand",
+  "cards": [
+    {
+      "front": "crypto/rand.Int",
+      "back": "func Int(rand io.Reader, max *big.Int) (n *big.Int, err error)\n\nInt returns a uniform random value in [0, max)."
+    },
+    {
+      "front": "crypto/rand.Prime",
+      "back": "func Prime(r io.Reader, bits int) (*big.Int, error)\n\nPrime returns a number of the given bit length that is prime with high probability."
+    },
+    {
+      "front": "crypto/rand.Read",
+      "back": "func Read(b []byte) (n int, err error)\n\nRead fills b with cryptographically secure random bytes."
+    },
+    {
+      "front": "crypto/rand.Text",
+      "back": "func Text() string\n\nText returns a cryptographically random string using the standard RFC 4648 base32 alphabet for use when a secret string, token, password, or other text is needed."
+    }
+  ]
+}

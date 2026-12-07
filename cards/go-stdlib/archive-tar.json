@@ -1,0 +1,17 @@
+{
+  "title": "archive/tar",
+  "cards": [
+    {
+      "front": "archive/tar.FileInfoHeader",
+      "back": "func FileInfoHeader(fi fs.FileInfo, link string) (*Header, error)\n\nFileInfoHeader creates a partially-populated Header from fi."
+    },
+    {
+      "front": "archive/tar.NewReader",
+      "back": "func NewReader(r io.Reader) *Reader\n\nNewReader creates a new Reader reading from r."
+    },
+    {
+      "front": "archive/tar.NewWriter",
+      "back": "func NewWriter(w io.Writer) *Writer\n\nNewWriter creates a new Writer writing to w."
+    }
+  ]
+}

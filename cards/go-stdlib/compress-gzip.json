@@ -1,0 +1,17 @@
+{
+  "title": "compress/gzip",
+  "cards": [
+    {
+      "front": "compress/gzip.NewReader",
+      "back": "func NewReader(r io.Reader) (*Reader, error)\n\nNewReader creates a new Reader reading the given reader."
+    },
+    {
+      "front": "compress/gzip.NewWriter",
+      "back": "func NewWriter(w io.Writer) *Writer\n\nNewWriter returns a new Writer."
+    },
+    {
+      "front": "compress/gzip.NewWriterLevel",
+      "back": "func NewWriterLevel(w io.Writer, level int) (*Writer, error)\n\nNewWriterLevel is like NewWriter but specifies the compression level instead of assuming DefaultCompression."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "go/parser",
+  "cards": [
+    {
+      "front": "go/parser.ParseDir",
+      "back": "func ParseDir(fset *token.FileSet, path string, filter func(fs.FileInfo) bool, mode Mode) (pkgs map[string]*ast.Package, first error)\n\nParseDir calls ParseFile for all files with names ending in \".go\" in the directory specified by path and returns a map of package name -> package AST with all the packages found."
+    },
+    {
+      "front": "go/parser.ParseExpr",
+      "back": "func ParseExpr(x string) (ast.Expr, error)\n\nParseExpr is a convenience function for obtaining the AST of an expression x."
+    },
+    {
+      "front": "go/parser.ParseExprFrom",
+      "back": "func ParseExprFrom(fset *token.FileSet, filename string, src any, mode Mode) (expr ast.Expr, err error)\n\nParseExprFrom is a convenience function for parsing an expression."
+    },
+    {
+      "front": "go/parser.ParseFile",
+      "back": "func ParseFile(fset *token.FileSet, filename string, src any, mode Mode) (f *ast.File, err error)\n\nParseFile parses the source code of a single Go source file and returns the corresponding ast.File node."
+    }
+  ]
+}
