@@ -13,7 +13,10 @@ var (
 	timerSecs   = []int{0, 5, 10, 20, 30}
 )
 
-const modeRows = 3
+const (
+	modeRows    = 4
+	modeBackRow = 3
+)
 
 func (a *App) showMode(paths []string, title string) {
 	a.chosen = paths
@@ -33,13 +36,22 @@ func (a *App) pressMode(k Key) {
 	case KeyRight:
 		a.changeMode(1)
 	case KeyEnter:
-		a.startChosen()
-	case KeyEscape:
-		if a.inGroup {
-			a.screen = ScreenGroup
+		if a.modeRow == modeBackRow {
+			a.leaveMode()
 		} else {
-			a.showPicker()
+			a.startChosen()
 		}
+	case KeyEscape:
+		a.leaveMode()
+	}
+}
+
+// leaveMode returns to the group the sets came from, or to the picker.
+func (a *App) leaveMode() {
+	if a.inGroup {
+		a.screen = ScreenGroup
+	} else {
+		a.showPicker()
 	}
 }
 
@@ -86,8 +98,9 @@ func (a *App) modeView() View {
 			{Label: "Order: " + orderLabels[a.order]},
 			{Label: "Reverse: " + reverse},
 			{Label: "Timer: " + timer},
+			{Label: "< Back", Command: true},
 		},
 		Cursor: a.modeRow,
-		Hint:   "Up/Down choose   Left/Right change   Enter start   Esc back",
+		Hint:   "Up/Down choose   Left/Right change   Enter start or go back   Esc back",
 	}
 }

@@ -7,7 +7,7 @@ import (
 func (a *App) showPicker() {
 	a.entries = deck.List(a.fsys)
 	a.filter = ""
-	a.pick = wrap(a.pick, len(a.entries))
+	a.pick = wrap(a.pick, len(a.entries)+1)
 	a.inGroup = false
 	a.screen = ScreenPicker
 }
@@ -23,11 +23,21 @@ func (a *App) pickerMatches() []int {
 	return out
 }
 
+// pickerRows counts the matching entries plus the Quit row, which is hidden
+// while searching so a stray Enter cannot close the game.
+func (a *App) pickerRows() int {
+	n := len(a.pickerMatches())
+	if a.filter == "" {
+		n++
+	}
+	return n
+}
+
 func (a *App) pressPicker(k Key) {
 	if a.editFilter(k) {
 		return
 	}
-	n := len(a.pickerMatches())
+	n := a.pickerRows()
 	switch k {
 	case KeyUp:
 		a.pick = wrap(a.pick-1, n)
@@ -42,12 +52,12 @@ func (a *App) pressPicker(k Key) {
 
 func (a *App) choosePickerEntry() {
 	matches := a.pickerMatches()
-	switch {
-	case len(a.entries) == 0:
-		a.status = "No card files found in the cards folder."
-		return
-	case len(matches) == 0:
-		a.status = "No card sets match the search."
+	if a.pick >= len(matches) {
+		if a.filter == "" {
+			a.quit = true
+		} else {
+			a.status = "No card sets match the search."
+		}
 		return
 	}
 	e := a.entries[matches[a.pick]]
@@ -77,6 +87,9 @@ func (a *App) pickerView() View {
 			it.Error = e.Err.Error()
 		}
 		items = append(items, it)
+	}
+	if a.filter == "" {
+		items = append(items, Item{Label: "Quit", Command: true})
 	}
 	return View{
 		Title:  "Choose a card set",

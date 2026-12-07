@@ -178,6 +178,18 @@ func (l *Learner) Ticks(labels ...string) *Learner {
 	return l
 }
 
+// ChoosesBack moves to the < Back row with the arrow keys and presses Enter.
+func (l *Learner) ChoosesBack() *Learner {
+	l.t.Helper()
+	return l.Picks("< Back")
+}
+
+// ChoosesQuit moves to the Quit row with the arrow keys and presses Enter.
+func (l *Learner) ChoosesQuit() *Learner {
+	l.t.Helper()
+	return l.Picks("Quit")
+}
+
 // SearchesFor types text into the list search.
 func (l *Learner) SearchesFor(text string) *Learner {
 	l.d.Type(text)
@@ -258,6 +270,18 @@ func (l *Learner) KnewIt() *Learner {
 // MissedIt flips the card and marks it wrong.
 func (l *Learner) MissedIt() *Learner {
 	l.d.Press("space")
+	l.d.Press("down")
+	return l
+}
+
+// MarksRight presses up.
+func (l *Learner) MarksRight() *Learner {
+	l.d.Press("up")
+	return l
+}
+
+// MarksWrong presses down.
+func (l *Learner) MarksWrong() *Learner {
 	l.d.Press("down")
 	return l
 }

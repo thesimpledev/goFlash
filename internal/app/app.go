@@ -49,6 +49,8 @@ type Item struct {
 	Checked bool
 	Group   bool
 	Error   string
+	// Command marks a navigation row such as Quit or < Back.
+	Command bool
 }
 
 // View describes the current screen.
@@ -95,7 +97,8 @@ type App struct {
 	reverse bool
 	timer   int
 
-	sess *session.Session
+	sess        *session.Session
+	scoreCursor int
 }
 
 // New creates the game over the card folder fsys. rng shuffles cards.
@@ -165,6 +168,8 @@ func Repeats(screen Screen, key Key) bool {
 	switch screen {
 	case ScreenPicker, ScreenGroup:
 		return key == KeyUp || key == KeyDown || key == KeyBackspace
+	case ScreenScore:
+		return key == KeyUp || key == KeyDown
 	case ScreenMode:
 		return key == KeyUp || key == KeyDown || key == KeyLeft || key == KeyRight
 	default:

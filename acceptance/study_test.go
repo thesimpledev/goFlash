@@ -33,7 +33,7 @@ func mathLibrary(t *testing.T) *dsl.Library {
 func TestPickerShowsOnlyTopLevelFiles(t *testing.T) {
 	scenario(t, func(t *testing.T, learner *dsl.Learner) {
 		learner.OpensGameWith(mathLibrary(t)).
-			SeesChoices("Capitals", "Math")
+			SeesChoices("Capitals", "Math", "Quit")
 	})
 }
 
@@ -46,7 +46,7 @@ func TestSetMovedToTopLevelAppearsInPicker(t *testing.T) {
 			Moves("math/subtraction.json", "subtraction.json")
 
 		learner.OpensGameWith(lib).
-			SeesChoices("Math", "Subtraction").
+			SeesChoices("Math", "Subtraction", "Quit").
 			Picks("Subtraction").
 			IsOn("mode", "Subtraction").
 			StudiesInOrder().
@@ -59,7 +59,7 @@ func TestStudyingOneSetFromAGroup(t *testing.T) {
 		learner.OpensGameWith(mathLibrary(t)).
 			Picks("Math").
 			IsOn("group", "Math").
-			SeesChoices("All", "Addition", "Subtraction").
+			SeesChoices("All", "Addition", "Subtraction", "< Back").
 			Ticks("Subtraction").
 			StartsTicked().
 			IsOn("mode", "Subtraction").
@@ -234,7 +234,7 @@ func TestSearchingThePickerNarrowsTheChoices(t *testing.T) {
 			SearchesFor("cap").
 			SeesChoices("Capitals").
 			ErasesLetters(3).
-			SeesChoices("Capitals", "Math").
+			SeesChoices("Capitals", "Math", "Quit").
 			SearchesFor("MATH").
 			Picks("Math").
 			IsOn("group", "Math")
@@ -246,16 +246,43 @@ func TestSearchingAGroupAndTickingAcrossSearches(t *testing.T) {
 		learner.OpensGameWith(mathLibrary(t)).
 			Picks("Math").
 			SearchesFor("add").
-			SeesChoices("All matching", "Addition").
+			SeesChoices("All matching", "Addition", "< Back").
 			Ticks("Addition").
 			GoesBack().
-			SeesChoices("All", "Addition", "Subtraction").
+			SeesChoices("All", "Addition", "Subtraction", "< Back").
 			SearchesFor("sub").
 			Ticks("Subtraction").
 			StartsTicked().
 			IsOn("mode", "Math").
 			StudiesInOrder().
 			IsStudyingCards(4)
+	})
+}
+
+func TestEverythingCanBeDoneWithArrowsAndEnter(t *testing.T) {
+	scenario(t, func(t *testing.T, learner *dsl.Learner) {
+		learner.OpensGameWith(mathLibrary(t)).
+			Picks("Math").
+			Picks("Addition").
+			IsOn("mode", "Addition").
+			ChoosesBack().
+			IsOn("group", "Math").
+			ChoosesBack().
+			IsOn("picker", "Choose a card set").
+			Picks("Math").
+			Picks("Addition").
+			StudiesInOrder().
+			FlipsWith("right").MarksWrong().
+			FlipsWith("left").MarksRight().
+			SeesScore(1, 1).
+			Picks("Study missed cards").
+			IsStudyingCards(1).
+			FlipsWith("right").MarksRight().
+			SeesScore(1, 0).
+			Picks("Back to sets").
+			IsOn("picker", "Choose a card set").
+			ChoosesQuit().
+			HasLeftTheGame()
 	})
 }
 

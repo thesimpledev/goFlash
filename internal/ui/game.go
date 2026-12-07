@@ -131,39 +131,51 @@ func (g *Game) drawCentered(dst *ebiten.Image, s string, size, cx, y float64, cl
 	text.Draw(dst, s, g.face(size), op)
 }
 
-func (g *Game) listRows() int {
-	return max(int((float64(g.height)-listTop-footerSize)/rowHeight), 1)
-}
-
 func (g *Game) drawList(dst *ebiten.Image, v app.View) {
-	if len(v.Items) == 0 && v.Screen == app.ScreenPicker {
+	top := listTop
+	if v.Screen == app.ScreenPicker && !hasEntries(v.Items) {
 		msg := "No card files found in the cards folder."
 		if v.Filter != "" {
 			msg = "No card sets match the search."
 		}
-		g.drawText(dst, msg, rowSize, margin, listTop, colorDim)
-		return
+		g.drawText(dst, msg, rowSize, margin, top, colorDim)
+		top += rowHeight
 	}
-	rows := g.listRows()
+	g.drawRows(dst, v, top, max(int((float64(g.height)-top-footerSize)/rowHeight), 1))
+}
+
+func hasEntries(items []app.Item) bool {
+	for _, it := range items {
+		if !it.Command {
+			return true
+		}
+	}
+	return false
+}
+
+func (g *Game) drawRows(dst *ebiten.Image, v app.View, top float64, rows int) {
 	start := app.Window(v.Cursor, len(v.Items), rows)
 	for i := start; i < min(start+rows, len(v.Items)); i++ {
-		y := listTop + float64(i-start)*rowHeight
+		y := top + float64(i-start)*rowHeight
 		if i == v.Cursor {
 			vector.FillRect(dst, float32(margin-10), float32(y-4), float32(float64(g.width)-2*margin+20), float32(rowHeight-4), colorHighlight, false)
 		}
 		g.drawItem(dst, v.Screen, v.Items[i], y)
 	}
 	if start > 0 {
-		g.drawText(dst, "^", smallSize, float64(g.width)-margin, listTop-24, colorDim)
+		g.drawText(dst, "^", smallSize, float64(g.width)-margin, top-24, colorDim)
 	}
 	if start+rows < len(v.Items) {
-		g.drawText(dst, "v", smallSize, float64(g.width)-margin, listTop+float64(rows)*rowHeight-16, colorDim)
+		g.drawText(dst, "v", smallSize, float64(g.width)-margin, top+float64(rows)*rowHeight-16, colorDim)
 	}
 }
 
 func (g *Game) drawItem(dst *ebiten.Image, screen app.Screen, it app.Item, y float64) {
 	label := it.Label
 	switch {
+	case it.Command:
+		g.drawText(dst, label, rowSize, margin, y, colorDim)
+		return
 	case screen == app.ScreenGroup && it.Checked:
 		label = "[x]  " + label
 	case screen == app.ScreenGroup:
@@ -219,10 +231,11 @@ func (g *Game) fitText(s string, w, h float64) (float64, []string) {
 
 func (g *Game) drawScore(dst *ebiten.Image, v app.View) {
 	cx := float64(g.width) / 2
-	g.drawCentered(dst, "Session complete", titleSize, cx, listTop+20, colorText)
-	g.drawCentered(dst, fmt.Sprintf("Right %d", v.Right), 48, cx, listTop+90, colorRight)
-	g.drawCentered(dst, fmt.Sprintf("Wrong %d", v.Wrong), 48, cx, listTop+160, colorError)
-	g.drawCentered(dst, fmt.Sprintf("%d of %d cards answered", v.Right+v.Wrong, v.Total), rowSize, cx, listTop+240, colorDim)
+	g.drawCentered(dst, "Session complete", titleSize, cx, listTop, colorText)
+	g.drawCentered(dst, fmt.Sprintf("Right %d", v.Right), 48, cx, listTop+60, colorRight)
+	g.drawCentered(dst, fmt.Sprintf("Wrong %d", v.Wrong), 48, cx, listTop+120, colorError)
+	g.drawCentered(dst, fmt.Sprintf("%d of %d cards answered", v.Right+v.Wrong, v.Total), rowSize, cx, listTop+190, colorDim)
+	g.drawRows(dst, v, listTop+250, len(v.Items))
 }
 
 func (g *Game) drawFooter(dst *ebiten.Image, v app.View) {

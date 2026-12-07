@@ -60,7 +60,7 @@ func TestPickerListsTopLevelFilesSortedByFileName(t *testing.T) {
 		t.Fatalf("screen = %v, want picker", v.Screen)
 	}
 	got := strings.Join(labels(v), ",")
-	if got != "Addition,broken.json,Math" {
+	if got != "Addition,broken.json,Math,Quit" {
 		t.Errorf("items = %s", got)
 	}
 	if v.Items[1].Error == "" {
@@ -75,8 +75,8 @@ func TestPickerCursorWrapsBothWays(t *testing.T) {
 	a := newApp(t, testFS())
 
 	press(a, app.KeyUp)
-	if a.View().Cursor != 2 {
-		t.Errorf("cursor after up from top = %d, want 2", a.View().Cursor)
+	if v := a.View(); v.Cursor != 3 || !v.Items[3].Command {
+		t.Errorf("cursor after up from top = %d, want 3 on the Quit row", v.Cursor)
 	}
 	press(a, app.KeyDown)
 	if a.View().Cursor != 0 {
@@ -114,12 +114,14 @@ func TestPickerEscapeQuits(t *testing.T) {
 	}
 }
 
-func TestEmptyFolderShowsStatus(t *testing.T) {
+func TestEmptyFolderShowsOnlyQuit(t *testing.T) {
 	a := newApp(t, fstest.MapFS{})
+	if got := strings.Join(labels(a.View()), ","); got != "Quit" {
+		t.Errorf("items = %s, want only Quit", got)
+	}
 	press(a, app.KeyEnter)
-	v := a.View()
-	if len(v.Items) != 0 || v.Status == "" || v.Screen != app.ScreenPicker {
-		t.Errorf("view = %+v, want empty picker with status", v)
+	if !a.Quit() {
+		t.Error("Enter on Quit should quit")
 	}
 }
 
@@ -131,7 +133,7 @@ func TestSelectingSetGoesToModeScreen(t *testing.T) {
 	if v.Screen != app.ScreenMode || v.Title != "Addition" {
 		t.Fatalf("screen %v title %q, want mode for Addition", v.Screen, v.Title)
 	}
-	if got := strings.Join(labels(v), "|"); got != "Order: In order|Reverse: Off|Timer: Off" {
+	if got := strings.Join(labels(v), "|"); got != "Order: In order|Reverse: Off|Timer: Off|< Back" {
 		t.Errorf("rows = %s", got)
 	}
 }
@@ -170,7 +172,7 @@ func TestModeRowsCycleWithLeftAndRight(t *testing.T) {
 			t.Errorf("timer = %q, want %q", a.View().Items[2].Label, w)
 		}
 	}
-	press(a, app.KeyDown)
+	press(a, app.KeyDown, app.KeyDown)
 	if a.View().Cursor != 0 {
 		t.Errorf("row cursor should wrap to 0, got %d", a.View().Cursor)
 	}
@@ -244,14 +246,39 @@ func TestScoreEnterRerunsOnlyMissedCards(t *testing.T) {
 	}
 }
 
-func TestScoreEnterWithNoMissesDoesNothing(t *testing.T) {
+func TestScoreWithNoMissesOffersOnlyBack(t *testing.T) {
 	a := newApp(t, testFS())
 	selectInPicker(t, a, "Addition")
 	press(a, app.KeyEnter)
 	press(a, app.KeySpace, app.KeyUp, app.KeySpace, app.KeyUp)
+	if got := strings.Join(labels(a.View()), ","); got != "Back to sets" {
+		t.Fatalf("score items = %s, want only Back to sets", got)
+	}
 	press(a, app.KeyEnter)
-	if a.View().Screen != app.ScreenScore {
-		t.Errorf("screen = %v, want score", a.View().Screen)
+	if a.View().Screen != app.ScreenPicker {
+		t.Errorf("screen = %v, want picker", a.View().Screen)
+	}
+}
+
+func TestScoreWithMissesOffersRerunThenBack(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Addition")
+	press(a, app.KeyEnter, app.KeySpace, app.KeyDown, app.KeySpace, app.KeyUp)
+	v := a.View()
+	if got := strings.Join(labels(v), ","); got != "Study missed cards,Back to sets" || v.Cursor != 0 {
+		t.Fatalf("score items = %s cursor %d", got, v.Cursor)
+	}
+	press(a, app.KeyDown)
+	if a.View().Cursor != 1 {
+		t.Fatalf("cursor = %d, want 1", a.View().Cursor)
+	}
+	press(a, app.KeyDown)
+	if a.View().Cursor != 0 {
+		t.Errorf("cursor should wrap to 0, got %d", a.View().Cursor)
+	}
+	press(a, app.KeyUp, app.KeyEnter)
+	if a.View().Screen != app.ScreenPicker {
+		t.Errorf("Back to sets should open the picker, got %v", a.View().Screen)
 	}
 }
 
@@ -265,7 +292,7 @@ func TestScoreEscapeReturnsToRefreshedPicker(t *testing.T) {
 	press(a, app.KeyEscape)
 
 	v := a.View()
-	if v.Screen != app.ScreenPicker || v.Items[len(v.Items)-1].Label != "Zeta" {
+	if v.Screen != app.ScreenPicker || v.Items[len(v.Items)-2].Label != "Zeta" {
 		t.Errorf("view = %+v, want refreshed picker ending in Zeta", v)
 	}
 }
@@ -327,7 +354,7 @@ func TestGroupScreenListsAllThenMembers(t *testing.T) {
 	if v.Screen != app.ScreenGroup || v.Title != "Math" {
 		t.Fatalf("screen %v title %q, want group Math", v.Screen, v.Title)
 	}
-	if got := strings.Join(labels(v), ","); got != "All,Subtraction,Multiplication" {
+	if got := strings.Join(labels(v), ","); got != "All,Subtraction,Multiplication,< Back" {
 		t.Errorf("items = %s", got)
 	}
 }
@@ -392,7 +419,7 @@ func TestGroupToggleAllChecksAndClearsEverySet(t *testing.T) {
 	selectInPicker(t, a, "Math")
 	press(a, app.KeySpace)
 	for i, it := range a.View().Items {
-		if !it.Checked {
+		if !it.Checked && !it.Command {
 			t.Errorf("item %d not checked after All", i)
 		}
 	}
@@ -417,8 +444,8 @@ func TestGroupCursorWraps(t *testing.T) {
 	a := newApp(t, testFS())
 	selectInPicker(t, a, "Math")
 	press(a, app.KeyUp)
-	if a.View().Cursor != 2 {
-		t.Errorf("cursor = %d, want 2", a.View().Cursor)
+	if v := a.View(); v.Cursor != 3 || v.Items[3].Label != "< Back" {
+		t.Errorf("cursor = %d, want 3 on < Back", v.Cursor)
 	}
 }
 
@@ -505,7 +532,7 @@ func TestPickerEscapeClearsFilterBeforeQuitting(t *testing.T) {
 	a := newApp(t, testFS())
 	typeText(a, "math")
 	press(a, app.KeyEscape)
-	if a.Quit() || a.View().Filter != "" || len(a.View().Items) != 3 {
+	if a.Quit() || a.View().Filter != "" || len(a.View().Items) != 4 {
 		t.Fatalf("first escape should clear the filter, view %+v quit %v", a.View(), a.Quit())
 	}
 	press(a, app.KeyEscape)
@@ -547,7 +574,7 @@ func TestPickerFilterResetsWhenReturning(t *testing.T) {
 	a := newApp(t, testFS())
 	typeText(a, "add")
 	press(a, app.KeyEnter, app.KeyEscape)
-	if v := a.View(); v.Filter != "" || len(v.Items) != 3 {
+	if v := a.View(); v.Filter != "" || len(v.Items) != 4 {
 		t.Errorf("view = %+v, want unfiltered picker", v)
 	}
 }
@@ -559,7 +586,7 @@ func TestGroupTypingFiltersMembersAndAllMeansMatching(t *testing.T) {
 	typeText(a, "mul")
 
 	v := a.View()
-	if got := strings.Join(labels(v), ","); got != "All matching,Multiplication" {
+	if got := strings.Join(labels(v), ","); got != "All matching,Multiplication,< Back" {
 		t.Fatalf("items = %s", got)
 	}
 	press(a, app.KeyEnter)
@@ -610,6 +637,92 @@ func TestGroupNoMatchesShowsStatusOnEnter(t *testing.T) {
 	}
 }
 
+func TestPickerEnterOnQuitRowQuits(t *testing.T) {
+	a := newApp(t, testFS())
+	press(a, app.KeyUp)
+	if a.Quit() {
+		t.Fatal("moving onto Quit should not quit")
+	}
+	press(a, app.KeyEnter)
+	if !a.Quit() {
+		t.Error("Enter on Quit should quit")
+	}
+}
+
+func TestPickerQuitRowIsHiddenWhileSearching(t *testing.T) {
+	a := newApp(t, testFS())
+	typeText(a, "a")
+	for _, it := range a.View().Items {
+		if it.Command {
+			t.Errorf("command row %q shown during search", it.Label)
+		}
+	}
+	press(a, app.KeyUp, app.KeyEnter)
+	if a.Quit() {
+		t.Error("game quit during a search")
+	}
+}
+
+func TestGroupEnterOnBackRowReturnsToPicker(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Math")
+	press(a, app.KeyUp, app.KeyEnter)
+	if a.View().Screen != app.ScreenPicker {
+		t.Errorf("screen = %v, want picker", a.View().Screen)
+	}
+}
+
+func TestGroupSpaceOnBackRowDoesNothing(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Math")
+	press(a, app.KeyUp, app.KeySpace)
+	v := a.View()
+	if v.Screen != app.ScreenGroup {
+		t.Fatalf("screen = %v, want group", v.Screen)
+	}
+	for _, it := range v.Items {
+		if it.Checked {
+			t.Errorf("%q ticked by Space on < Back", it.Label)
+		}
+	}
+}
+
+func TestGroupBackRowStaysDuringSearchWithNoMatches(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Math")
+	typeText(a, "zzz")
+	press(a, app.KeyUp, app.KeyEnter)
+	if a.View().Screen != app.ScreenPicker {
+		t.Errorf("screen = %v, want picker via < Back", a.View().Screen)
+	}
+}
+
+func TestModeEnterOnBackRowGoesBack(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Addition")
+	press(a, app.KeyUp, app.KeyEnter)
+	if a.View().Screen != app.ScreenPicker {
+		t.Errorf("screen = %v, want picker", a.View().Screen)
+	}
+
+	selectInPicker(t, a, "Math")
+	press(a, app.KeyEnter, app.KeyUp, app.KeyEnter)
+	if a.View().Screen != app.ScreenGroup {
+		t.Errorf("screen = %v, want group", a.View().Screen)
+	}
+}
+
+func TestModeLeftRightOnBackRowChangeNothing(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Addition")
+	before := labels(a.View())
+	press(a, app.KeyUp, app.KeyLeft, app.KeyRight, app.KeyRight)
+	after := labels(a.View())
+	if strings.Join(before, "|") != strings.Join(after, "|") || a.View().Screen != app.ScreenMode {
+		t.Errorf("rows changed from %q to %q", before, after)
+	}
+}
+
 func TestScreenMatchesView(t *testing.T) {
 	a := newApp(t, testFS())
 	selectInPicker(t, a, "Addition")
@@ -639,6 +752,8 @@ func TestRepeatsWhenHeld(t *testing.T) {
 		{app.ScreenStudy, app.KeySpace, false},
 		{app.ScreenStudy, app.KeyRight, false},
 		{app.ScreenScore, app.KeyEnter, false},
+		{app.ScreenScore, app.KeyUp, true},
+		{app.ScreenScore, app.KeyDown, true},
 	}
 	for _, tt := range tests {
 		if got := app.Repeats(tt.screen, tt.key); got != tt.want {

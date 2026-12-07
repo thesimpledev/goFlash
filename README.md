@@ -23,6 +23,10 @@ The game reads card sets from the `cards` folder beside the program, or from
 | Study | Space, Left or Right flip the card, Up mark right, Down mark wrong, Esc finish |
 | Score | Enter study the missed cards again, Esc back to the set list |
 
+Every menu also has a `< Back` row (or `Quit` on the set list) so the game can
+be used with only the arrow keys and Enter. `Quit` is hidden while a search is
+active. The score screen offers "Study missed cards" and "Back to sets".
+
 On the group screen, Enter with nothing ticked studies the highlighted row.
 Ticks stay when the search changes.
 

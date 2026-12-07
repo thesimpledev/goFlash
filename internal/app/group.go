@@ -30,18 +30,18 @@ func (a *App) pressGroup(k Key) {
 	if a.editFilter(k) {
 		return
 	}
-	rows := len(a.groupMatches()) + 1
-	switch k {
-	case KeyUp:
-		a.groupCursor = wrap(a.groupCursor-1, rows)
-	case KeyDown:
-		a.groupCursor = wrap(a.groupCursor+1, rows)
-	case KeySpace:
-		a.toggleGroupRow()
-	case KeyEnter:
-		a.startGroupSelection()
-	case KeyEscape:
+	backRow := len(a.groupMatches()) + 1
+	switch {
+	case k == KeyUp:
+		a.groupCursor = wrap(a.groupCursor-1, backRow+1)
+	case k == KeyDown:
+		a.groupCursor = wrap(a.groupCursor+1, backRow+1)
+	case k == KeyEscape, k == KeyEnter && a.groupCursor == backRow:
 		a.showPicker()
+	case k == KeySpace && a.groupCursor != backRow:
+		a.toggleGroupRow()
+	case k == KeyEnter:
+		a.startGroupSelection()
 	}
 }
 
@@ -120,15 +120,16 @@ func (a *App) groupView() View {
 	if a.filter != "" {
 		all = "All matching"
 	}
-	items := make([]Item, 0, len(matches)+1)
+	items := make([]Item, 0, len(matches)+2)
 	items = append(items, Item{Label: all, Checked: a.allChecked(matches)})
 	for _, i := range matches {
 		items = append(items, Item{Label: a.group.Members[i].Title, Checked: a.checked[i]})
 	}
+	items = append(items, Item{Label: "< Back", Command: true})
 	return View{
 		Title:  a.group.Title,
 		Items:  items,
 		Cursor: a.groupCursor,
-		Hint:   "Type to search   Up/Down move   Space tick   Enter start   Esc back",
+		Hint:   "Type to search   Up/Down move   Space tick   Enter start or go back   Esc back",
 	}
 }

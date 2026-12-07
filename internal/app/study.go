@@ -24,7 +24,7 @@ func (a *App) pressStudy(k Key) {
 	case KeyDown:
 		a.sess.MarkWrong()
 	case KeyEscape:
-		a.screen = ScreenScore
+		a.showScore()
 		return
 	}
 	a.checkDone()
@@ -32,15 +32,37 @@ func (a *App) pressStudy(k Key) {
 
 func (a *App) checkDone() {
 	if a.sess.Done() {
-		a.screen = ScreenScore
+		a.showScore()
 	}
 }
 
+func (a *App) showScore() {
+	a.scoreCursor = 0
+	a.screen = ScreenScore
+}
+
+// scoreRows lists the score menu: a rerun of missed cards when there are
+// any, then a way back to the sets.
+func (a *App) scoreRows() []Item {
+	back := Item{Label: "Back to sets", Command: true}
+	if len(a.sess.Missed()) == 0 {
+		return []Item{back}
+	}
+	return []Item{{Label: "Study missed cards"}, back}
+}
+
 func (a *App) pressScore(k Key) {
+	rows := a.scoreRows()
 	switch k {
+	case KeyUp:
+		a.scoreCursor = wrap(a.scoreCursor-1, len(rows))
+	case KeyDown:
+		a.scoreCursor = wrap(a.scoreCursor+1, len(rows))
 	case KeyEnter:
-		if missed := a.sess.Missed(); len(missed) > 0 {
-			a.startSession(missed)
+		if rows[a.scoreCursor].Command {
+			a.showPicker()
+		} else {
+			a.startSession(a.sess.Missed())
 		}
 	case KeyEscape:
 		a.showPicker()
@@ -71,9 +93,8 @@ func (a *App) studyView() View {
 
 func (a *App) scoreView() View {
 	v := a.sessionView()
-	v.Hint = "Esc back to sets"
-	if v.Missed > 0 {
-		v.Hint = "Enter study missed cards   Esc back to sets"
-	}
+	v.Items = a.scoreRows()
+	v.Cursor = a.scoreCursor
+	v.Hint = "Up/Down choose   Enter select   Esc back to sets"
 	return v
 }
