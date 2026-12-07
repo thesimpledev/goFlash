@@ -238,7 +238,11 @@ func (g *Game) fitText(s string, w, h float64) (float64, []string) {
 
 func (g *Game) drawScore(dst *ebiten.Image, v app.View) {
 	cx := float64(g.width) / 2
-	g.drawCentered(dst, "Session complete", titleSize, cx, listTop, colorText)
+	heading := "Session complete"
+	if v.Paused {
+		heading = "Session paused"
+	}
+	g.drawCentered(dst, heading, titleSize, cx, listTop, colorText)
 	g.drawCentered(dst, fmt.Sprintf("Right %d", v.Right), 48, cx, listTop+60, colorRight)
 	g.drawCentered(dst, fmt.Sprintf("Wrong %d", v.Wrong), 48, cx, listTop+120, colorError)
 	g.drawCentered(dst, fmt.Sprintf("%d of %d cards answered", v.Right+v.Wrong, v.Total), rowSize, cx, listTop+190, colorDim)

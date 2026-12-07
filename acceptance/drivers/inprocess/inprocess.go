@@ -104,5 +104,8 @@ func (d *Driver) Total() int { return d.a.View().Total }
 // Status is the current problem message.
 func (d *Driver) Status() string { return d.a.View().Status }
 
+// Paused reports whether the score screen is for a session with cards left.
+func (d *Driver) Paused() bool { return d.a.View().Paused }
+
 // Quit reports whether the game asked to close.
 func (d *Driver) Quit() bool { return d.a.Quit() }

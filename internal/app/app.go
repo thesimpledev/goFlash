@@ -75,6 +75,8 @@ type View struct {
 	Hint        string
 	Status      string
 	Filter      string
+	// Paused marks a score screen reached with cards still left.
+	Paused bool
 }
 
 // App is the game state.

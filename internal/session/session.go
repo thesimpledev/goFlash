@@ -131,6 +131,16 @@ func (s *Session) Tick() {
 	}
 }
 
+// Resume picks a paused session back up: the current card is turned face
+// down and its timer restarts in full.
+func (s *Session) Resume() {
+	if s.Done() {
+		return
+	}
+	s.flipped = false
+	s.ticksLeft = s.opts.TimerTicks
+}
+
 // TicksLeft returns the ticks left for the current card, zero with no timer.
 func (s *Session) TicksLeft() int { return s.ticksLeft }
 

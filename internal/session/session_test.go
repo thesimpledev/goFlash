@@ -310,6 +310,38 @@ func TestOnAnswerIsNotCalledForIgnoredMarks(t *testing.T) {
 	}
 }
 
+func TestResumeTurnsTheCardBackOver(t *testing.T) {
+	s := mustNew(t, cards("a", "b"), session.Options{})
+	s.Flip()
+	s.Resume()
+	if s.Flipped() || s.Card().Front != "a" {
+		t.Errorf("flipped %v card %q, want unflipped a", s.Flipped(), s.Card().Front)
+	}
+}
+
+func TestResumeRestartsTheTimer(t *testing.T) {
+	s := mustNew(t, cards("a", "b"), session.Options{TimerTicks: 10})
+	for range 7 {
+		s.Tick()
+	}
+	s.Resume()
+	if s.TicksLeft() != 10 {
+		t.Errorf("ticks left = %d, want 10", s.TicksLeft())
+	}
+}
+
+func TestResumeOnDoneSessionChangesNothing(t *testing.T) {
+	s := mustNew(t, cards("a"), session.Options{})
+	answer(s, true)
+	s.Resume()
+	if !s.Done() || s.Flipped() {
+		t.Errorf("done %v flipped %v, want done and unflipped", s.Done(), s.Flipped())
+	}
+	if right, wrong := s.Score(); right != 1 || wrong != 0 {
+		t.Errorf("score = %d/%d, want 1/0", right, wrong)
+	}
+}
+
 func TestNewDoesNotChangeCallerCards(t *testing.T) {
 	in := cards("a", "b", "c", "d", "e")
 	before := slices.Clone(in)

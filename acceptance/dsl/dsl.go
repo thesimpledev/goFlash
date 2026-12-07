@@ -33,6 +33,7 @@ type Driver interface {
 	Score() (right, wrong int)
 	Total() int
 	Status() string
+	Paused() bool
 	Quit() bool
 }
 
@@ -366,6 +367,24 @@ func (l *Learner) AnswersAll(known func(card string) bool) []string {
 // FinishesEarly leaves the study screen for the score.
 func (l *Learner) FinishesEarly() *Learner {
 	l.d.Press("escape")
+	return l
+}
+
+// SeesPaused asserts the score screen is for a session with cards left.
+func (l *Learner) SeesPaused() *Learner {
+	l.t.Helper()
+	l.assertScreen("score")
+	if !l.d.Paused() {
+		l.t.Error("session should be paused")
+	}
+	return l
+}
+
+// Continues picks a paused session back up.
+func (l *Learner) Continues() *Learner {
+	l.t.Helper()
+	l.Picks("Continue")
+	l.assertScreen("study")
 	return l
 }
 

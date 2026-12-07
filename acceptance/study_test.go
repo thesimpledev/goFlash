@@ -286,6 +286,26 @@ func TestEverythingCanBeDoneWithArrowsAndEnter(t *testing.T) {
 	})
 }
 
+func TestPausedSessionCanBeContinued(t *testing.T) {
+	scenario(t, func(t *testing.T, learner *dsl.Learner) {
+		learner.OpensGameWith(mathLibrary(t)).Picks("Math").Picks("All").StudiesInOrder().
+			MissedIt().
+			FinishesEarly().
+			SeesPaused().
+			SeesChoices("Continue", "Study missed cards", "Back to sets").
+			Continues().
+			SeesCard("2 + 2")
+
+		seen := learner.AnswersAll(func(string) bool { return true })
+
+		if want := []string{"2 + 2", "3 - 1", "5 - 2"}; !slices.Equal(seen, want) {
+			t.Errorf("after continuing saw %q, want %q", seen, want)
+		}
+		learner.SeesScore(3, 1).
+			SeesChoices("Study missed cards", "Back to sets")
+	})
+}
+
 func TestEscapeWalksBackThroughTheScreens(t *testing.T) {
 	scenario(t, func(t *testing.T, learner *dsl.Learner) {
 		learner.OpensGameWith(mathLibrary(t)).

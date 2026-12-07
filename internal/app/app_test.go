@@ -668,6 +668,80 @@ func TestBadgesShowCardCountsAndProgress(t *testing.T) {
 	}
 }
 
+func pausedAfterOneMiss(t *testing.T, timerSteps int) *app.App {
+	t.Helper()
+	fsys := testFS()
+	fsys["three.json"] = file(`{"title": "Three", "cards": [{"front": "a", "back": "1"}, {"front": "b", "back": "2"}, {"front": "c", "back": "3"}]}`)
+	a := newApp(t, fsys)
+	selectInPicker(t, a, "Three")
+	press(a, app.KeyDown, app.KeyDown)
+	for range timerSteps {
+		press(a, app.KeyRight)
+	}
+	press(a, app.KeyEnter)
+	press(a, app.KeySpace, app.KeyDown) // a wrong
+	press(a, app.KeySpace)              // b flipped
+	press(a, app.KeyEscape)
+	return a
+}
+
+func TestPausedScoreOffersContinueFirst(t *testing.T) {
+	a := pausedAfterOneMiss(t, 0)
+	v := a.View()
+	if got := strings.Join(labels(v), ","); got != "Continue,Study missed cards,Back to sets" {
+		t.Errorf("rows = %s", got)
+	}
+	if v.Cursor != 0 || !v.Paused {
+		t.Errorf("cursor %d paused %v, want 0 and paused", v.Cursor, v.Paused)
+	}
+}
+
+func TestContinueResumesTheSameSession(t *testing.T) {
+	a := pausedAfterOneMiss(t, 0)
+	press(a, app.KeyEnter)
+	v := a.View()
+	if v.Screen != app.ScreenStudy || v.Card != "b" || v.Flipped {
+		t.Fatalf("view = %+v, want study on unflipped b", v)
+	}
+	if v.Wrong != 1 || v.Remaining != 2 || v.Total != 3 {
+		t.Errorf("wrong %d remaining %d total %d, want 1, 2, 3", v.Wrong, v.Remaining, v.Total)
+	}
+	press(a, app.KeySpace, app.KeyUp, app.KeySpace, app.KeyUp)
+	if v = a.View(); v.Screen != app.ScreenScore || v.Paused || v.Right != 2 || v.Wrong != 1 {
+		t.Errorf("final view = %+v, want complete with 2 right 1 wrong", v)
+	}
+}
+
+func TestContinueRestartsTheTimer(t *testing.T) {
+	a := pausedAfterOneMiss(t, 1) // 5s timer
+	press(a, app.KeyEnter)
+	for range 3 * app.TicksPerSecond {
+		a.Tick()
+	}
+	press(a, app.KeyEscape, app.KeyEnter)
+	if s := a.View().SecondsLeft; s != 5 {
+		t.Errorf("seconds left = %d, want 5", s)
+	}
+}
+
+func TestFinishedScoreIsNotPaused(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Addition")
+	press(a, app.KeyEnter, app.KeySpace, app.KeyUp, app.KeySpace, app.KeyDown)
+	v := a.View()
+	if v.Paused || strings.Contains(strings.Join(labels(v), ","), "Continue") {
+		t.Errorf("view = %+v, want finished without Continue", v)
+	}
+}
+
+func TestStudyMissedFromPausedSessionUsesOnlyMisses(t *testing.T) {
+	a := pausedAfterOneMiss(t, 0)
+	press(a, app.KeyDown, app.KeyEnter)
+	if v := a.View(); v.Screen != app.ScreenStudy || v.Total != 1 || v.Card != "a" {
+		t.Errorf("view = %+v, want study of only a", v)
+	}
+}
+
 func TestSetStatusShowsUntilNextKey(t *testing.T) {
 	a := newApp(t, testFS())
 	a.SetStatus("Progress could not be loaded")

@@ -21,7 +21,7 @@ The game reads card sets from the `cards` folder beside the program, or from
 | Group | Type to search, Up/Down move, Space tick a set (on "All", tick every shown set), Enter start, Esc clear search or go back |
 | Study options | Up/Down choose a row, Left/Right change it, Enter start, Esc back |
 | Study | Space, Left or Right flip the card, Up mark right, Down mark wrong, Esc finish |
-| Score | Enter study the missed cards again, Esc back to the set list |
+| Score | Up/Down choose, Enter select: Continue (when the session was paused with Esc), Study missed cards, Back to sets. Esc back to the set list |
 
 Every menu also has a `< Back` row (or `Quit` on the set list) so the game can
 be used with only the arrow keys and Enter. `Quit` is hidden while a search is
