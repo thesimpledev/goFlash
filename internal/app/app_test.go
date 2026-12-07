@@ -1,0 +1,471 @@
+package app_test
+
+import (
+	"math/rand/v2"
+	"strings"
+	"testing"
+	"testing/fstest"
+
+	"github.com/thesimpledev/goFlash/internal/app"
+)
+
+func file(s string) *fstest.MapFile { return &fstest.MapFile{Data: []byte(s)} }
+
+func testFS() fstest.MapFS {
+	return fstest.MapFS{
+		"addition.json":    file(`{"title": "Addition", "cards": [{"front": "1 + 1", "back": "2"}, {"front": "2 + 2", "back": "4"}]}`),
+		"math.json":        file(`{"title": "Math", "sets": ["math/sub.json", "math/mul.json"]}`),
+		"math/sub.json":    file(`{"title": "Subtraction", "cards": [{"front": "3 - 1", "back": "2"}]}`),
+		"math/mul.json":    file(`{"title": "Multiplication", "cards": [{"front": "2 x 3", "back": "6"}, {"front": "2 x 4", "back": "8"}]}`),
+		"broken.json":      file(`{"title": "Broken"}`),
+	}
+}
+
+func newApp(t *testing.T, fsys fstest.MapFS) *app.App {
+	t.Helper()
+	return app.New(fsys, rand.New(rand.NewPCG(1, 2)))
+}
+
+func press(a *app.App, keys ...app.Key) {
+	for _, k := range keys {
+		a.Press(k)
+	}
+}
+
+func labels(v app.View) []string {
+	out := make([]string, 0, len(v.Items))
+	for _, it := range v.Items {
+		out = append(out, it.Label)
+	}
+	return out
+}
+
+// pickerIndex moves the picker cursor to the entry labelled title.
+func selectInPicker(t *testing.T, a *app.App, title string) {
+	t.Helper()
+	for range len(a.View().Items) {
+		if a.View().Items[a.View().Cursor].Label == title {
+			press(a, app.KeyEnter)
+			return
+		}
+		press(a, app.KeyDown)
+	}
+	t.Fatalf("no picker entry %q in %v", title, labels(a.View()))
+}
+
+func TestPickerListsTopLevelFilesSortedByFileName(t *testing.T) {
+	v := newApp(t, testFS()).View()
+
+	if v.Screen != app.ScreenPicker {
+		t.Fatalf("screen = %v, want picker", v.Screen)
+	}
+	got := strings.Join(labels(v), ",")
+	if got != "Addition,broken.json,Math" {
+		t.Errorf("items = %s", got)
+	}
+	if v.Items[1].Error == "" {
+		t.Error("broken.json should carry its error")
+	}
+	if !v.Items[2].Group {
+		t.Error("Math should be marked as a group")
+	}
+}
+
+func TestPickerCursorWrapsBothWays(t *testing.T) {
+	a := newApp(t, testFS())
+
+	press(a, app.KeyUp)
+	if a.View().Cursor != 2 {
+		t.Errorf("cursor after up from top = %d, want 2", a.View().Cursor)
+	}
+	press(a, app.KeyDown)
+	if a.View().Cursor != 0 {
+		t.Errorf("cursor after down from bottom = %d, want 0", a.View().Cursor)
+	}
+}
+
+func TestPickerSelectingBrokenFileShowsErrorAndStays(t *testing.T) {
+	a := newApp(t, testFS())
+	press(a, app.KeyDown, app.KeyEnter)
+
+	v := a.View()
+	if v.Screen != app.ScreenPicker || v.Status == "" {
+		t.Errorf("screen %v status %q, want picker with an error", v.Screen, v.Status)
+	}
+	press(a, app.KeyDown)
+	if a.View().Status != "" {
+		t.Error("status should clear on the next key")
+	}
+}
+
+func TestPickerSpaceAlsoSelects(t *testing.T) {
+	a := newApp(t, testFS())
+	press(a, app.KeySpace)
+	if a.View().Screen != app.ScreenMode {
+		t.Errorf("screen = %v, want mode", a.View().Screen)
+	}
+}
+
+func TestPickerEscapeQuits(t *testing.T) {
+	a := newApp(t, testFS())
+	press(a, app.KeyEscape)
+	if !a.Quit() {
+		t.Error("expected quit")
+	}
+}
+
+func TestEmptyFolderShowsStatus(t *testing.T) {
+	a := newApp(t, fstest.MapFS{})
+	press(a, app.KeyEnter)
+	v := a.View()
+	if len(v.Items) != 0 || v.Status == "" || v.Screen != app.ScreenPicker {
+		t.Errorf("view = %+v, want empty picker with status", v)
+	}
+}
+
+func TestSelectingSetGoesToModeScreen(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Addition")
+
+	v := a.View()
+	if v.Screen != app.ScreenMode || v.Title != "Addition" {
+		t.Fatalf("screen %v title %q, want mode for Addition", v.Screen, v.Title)
+	}
+	if got := strings.Join(labels(v), "|"); got != "Order: In order|Reverse: Off|Timer: Off" {
+		t.Errorf("rows = %s", got)
+	}
+}
+
+func TestModeRowsCycleWithLeftAndRight(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Addition")
+
+	press(a, app.KeyRight)
+	if a.View().Items[0].Label != "Order: Shuffle, retry misses" {
+		t.Errorf("order = %q", a.View().Items[0].Label)
+	}
+	press(a, app.KeyRight)
+	if a.View().Items[0].Label != "Order: Shuffle, single pass" {
+		t.Errorf("order = %q", a.View().Items[0].Label)
+	}
+	press(a, app.KeyRight)
+	if a.View().Items[0].Label != "Order: In order" {
+		t.Errorf("order should wrap, got %q", a.View().Items[0].Label)
+	}
+	press(a, app.KeyLeft)
+	if a.View().Items[0].Label != "Order: Shuffle, single pass" {
+		t.Errorf("left should wrap back, got %q", a.View().Items[0].Label)
+	}
+
+	press(a, app.KeyDown, app.KeyRight)
+	if a.View().Items[1].Label != "Reverse: On" {
+		t.Errorf("reverse = %q", a.View().Items[1].Label)
+	}
+
+	press(a, app.KeyDown)
+	want := []string{"Timer: 5s", "Timer: 10s", "Timer: 20s", "Timer: 30s", "Timer: Off"}
+	for _, w := range want {
+		press(a, app.KeyRight)
+		if a.View().Items[2].Label != w {
+			t.Errorf("timer = %q, want %q", a.View().Items[2].Label, w)
+		}
+	}
+	press(a, app.KeyDown)
+	if a.View().Cursor != 0 {
+		t.Errorf("row cursor should wrap to 0, got %d", a.View().Cursor)
+	}
+}
+
+func TestModeEscapeReturnsToPicker(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Addition")
+	press(a, app.KeyEscape)
+	if a.View().Screen != app.ScreenPicker {
+		t.Errorf("screen = %v, want picker", a.View().Screen)
+	}
+}
+
+func TestStudyFlipMarkAndScore(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Addition")
+	press(a, app.KeyEnter)
+
+	v := a.View()
+	if v.Screen != app.ScreenStudy || v.Card != "1 + 1" || v.Flipped {
+		t.Fatalf("view = %+v, want study showing 1 + 1", v)
+	}
+	press(a, app.KeyUp)
+	if a.View().Card != "1 + 1" {
+		t.Error("marking before flip should be ignored")
+	}
+	for _, flip := range []app.Key{app.KeySpace, app.KeyLeft, app.KeyRight} {
+		press(a, flip)
+		if !a.View().Flipped {
+			t.Errorf("key %v should flip", flip)
+		}
+		press(a, flip)
+	}
+	press(a, app.KeySpace)
+	if a.View().Card != "2" {
+		t.Errorf("back = %q, want 2", a.View().Card)
+	}
+	press(a, app.KeyUp)
+	if v := a.View(); v.Card != "2 + 2" || v.Right != 1 || v.Answered != 1 || v.Total != 2 {
+		t.Errorf("view after right = %+v", v)
+	}
+	press(a, app.KeyRight, app.KeyDown)
+
+	v = a.View()
+	if v.Screen != app.ScreenScore || v.Right != 1 || v.Wrong != 1 || v.Missed != 1 {
+		t.Errorf("score view = %+v, want 1 right 1 wrong 1 missed", v)
+	}
+}
+
+func TestStudyEscapeEndsSessionEarly(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Addition")
+	press(a, app.KeyEnter, app.KeyEscape)
+	if v := a.View(); v.Screen != app.ScreenScore || v.Right+v.Wrong != 0 {
+		t.Errorf("view = %+v, want empty score", v)
+	}
+}
+
+func TestScoreEnterRerunsOnlyMissedCards(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Addition")
+	press(a, app.KeyEnter)
+	press(a, app.KeySpace, app.KeyDown) // 1 + 1 wrong
+	press(a, app.KeySpace, app.KeyUp)   // 2 + 2 right
+	press(a, app.KeyEnter)
+
+	v := a.View()
+	if v.Screen != app.ScreenStudy || v.Total != 1 || v.Card != "1 + 1" {
+		t.Errorf("rerun view = %+v, want study of only 1 + 1", v)
+	}
+}
+
+func TestScoreEnterWithNoMissesDoesNothing(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Addition")
+	press(a, app.KeyEnter)
+	press(a, app.KeySpace, app.KeyUp, app.KeySpace, app.KeyUp)
+	press(a, app.KeyEnter)
+	if a.View().Screen != app.ScreenScore {
+		t.Errorf("screen = %v, want score", a.View().Screen)
+	}
+}
+
+func TestScoreEscapeReturnsToRefreshedPicker(t *testing.T) {
+	fsys := testFS()
+	a := newApp(t, fsys)
+	selectInPicker(t, a, "Addition")
+	press(a, app.KeyEnter, app.KeyEscape)
+	fsys["zeta.json"] = file(`{"title": "Zeta", "cards": [{"front": "z", "back": "z"}]}`)
+
+	press(a, app.KeyEscape)
+
+	v := a.View()
+	if v.Screen != app.ScreenPicker || v.Items[len(v.Items)-1].Label != "Zeta" {
+		t.Errorf("view = %+v, want refreshed picker ending in Zeta", v)
+	}
+}
+
+func TestTimerCountsDownAndExpires(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Addition")
+	press(a, app.KeyDown, app.KeyDown, app.KeyRight, app.KeyEnter) // 5s
+
+	if a.View().SecondsLeft != 5 {
+		t.Fatalf("seconds left = %d, want 5", a.View().SecondsLeft)
+	}
+	for range 5*app.TicksPerSecond - 1 {
+		a.Tick()
+	}
+	if v := a.View(); v.Card != "1 + 1" || v.SecondsLeft != 1 {
+		t.Fatalf("view = %+v, want still first card with 1s", v)
+	}
+	a.Tick()
+	if v := a.View(); v.Card != "2 + 2" || v.Wrong != 1 {
+		t.Errorf("view = %+v, want second card and 1 wrong", v)
+	}
+}
+
+func TestTickOutsideStudyDoesNothing(t *testing.T) {
+	a := newApp(t, testFS())
+	a.Tick()
+	if a.View().Screen != app.ScreenPicker {
+		t.Error("tick changed screen")
+	}
+}
+
+func TestTimerExpiryOnLastCardShowsScore(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Addition")
+	press(a, app.KeyDown, app.KeyDown, app.KeyRight, app.KeyEnter)
+	for range 10 * app.TicksPerSecond {
+		a.Tick()
+	}
+	if v := a.View(); v.Screen != app.ScreenScore || v.Wrong != 2 {
+		t.Errorf("view = %+v, want score with 2 wrong", v)
+	}
+}
+
+func TestReverseShowsBackFirst(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Addition")
+	press(a, app.KeyDown, app.KeyRight, app.KeyEnter)
+	if a.View().Card != "2" {
+		t.Errorf("card = %q, want back 2", a.View().Card)
+	}
+}
+
+func TestGroupScreenListsAllThenMembers(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Math")
+
+	v := a.View()
+	if v.Screen != app.ScreenGroup || v.Title != "Math" {
+		t.Fatalf("screen %v title %q, want group Math", v.Screen, v.Title)
+	}
+	if got := strings.Join(labels(v), ","); got != "All,Subtraction,Multiplication" {
+		t.Errorf("items = %s", got)
+	}
+}
+
+func TestGroupEnterOnAllStudiesEverySet(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Math")
+	press(a, app.KeyEnter, app.KeyEnter)
+	if v := a.View(); v.Screen != app.ScreenStudy || v.Total != 3 {
+		t.Errorf("view = %+v, want study of 3 cards", v)
+	}
+}
+
+func TestGroupEnterOnOneSetWithNothingToggledStudiesIt(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Math")
+	press(a, app.KeyDown, app.KeyDown, app.KeyEnter)
+	if v := a.View(); v.Screen != app.ScreenMode || v.Title != "Multiplication" {
+		t.Fatalf("view = %+v, want mode for Multiplication", v)
+	}
+	press(a, app.KeyEnter)
+	if v := a.View(); v.Total != 2 || v.Card != "2 x 3" {
+		t.Errorf("view = %+v, want 2 multiplication cards", v)
+	}
+}
+
+func TestGroupToggledSetsAreStudiedTogether(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Math")
+	press(a, app.KeyDown, app.KeySpace)
+	if !a.View().Items[1].Checked {
+		t.Fatal("Subtraction should be checked")
+	}
+	press(a, app.KeySpace)
+	if a.View().Items[1].Checked {
+		t.Fatal("second space should uncheck")
+	}
+	press(a, app.KeySpace, app.KeyDown, app.KeySpace, app.KeyEnter)
+	if v := a.View(); v.Screen != app.ScreenMode || v.Title != "Math" {
+		t.Fatalf("view = %+v, want mode for all of Math", v)
+	}
+	press(a, app.KeyEnter)
+	if v := a.View(); v.Total != 3 || v.Card != "3 - 1" {
+		t.Errorf("view = %+v, want 3 cards starting with subtraction", v)
+	}
+}
+
+func TestGroupPartialSelectionTitleCountsSets(t *testing.T) {
+	fsys := testFS()
+	fsys["math.json"] = file(`{"title": "Math", "sets": ["math/sub.json", "math/mul.json", "math/div.json"]}`)
+	fsys["math/div.json"] = file(`{"title": "Division", "cards": [{"front": "6 / 2", "back": "3"}]}`)
+	a := newApp(t, fsys)
+	selectInPicker(t, a, "Math")
+	press(a, app.KeyDown, app.KeySpace, app.KeyDown, app.KeySpace, app.KeyEnter)
+	if v := a.View(); v.Title != "Math: 2 sets" {
+		t.Errorf("title = %q, want Math: 2 sets", v.Title)
+	}
+}
+
+func TestGroupToggleAllChecksAndClearsEverySet(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Math")
+	press(a, app.KeySpace)
+	for i, it := range a.View().Items {
+		if !it.Checked {
+			t.Errorf("item %d not checked after All", i)
+		}
+	}
+	press(a, app.KeySpace)
+	for i, it := range a.View().Items {
+		if it.Checked {
+			t.Errorf("item %d still checked after clearing All", i)
+		}
+	}
+}
+
+func TestGroupAllUnchecksWhenAMemberIsCleared(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Math")
+	press(a, app.KeySpace, app.KeyDown, app.KeySpace)
+	if a.View().Items[0].Checked {
+		t.Error("All should clear when a member is cleared")
+	}
+}
+
+func TestGroupCursorWraps(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Math")
+	press(a, app.KeyUp)
+	if a.View().Cursor != 2 {
+		t.Errorf("cursor = %d, want 2", a.View().Cursor)
+	}
+}
+
+func TestGroupEscapeReturnsToPickerAndModeEscapeReturnsToGroup(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Math")
+	press(a, app.KeyEnter, app.KeyEscape)
+	if a.View().Screen != app.ScreenGroup {
+		t.Errorf("screen = %v, want group", a.View().Screen)
+	}
+	press(a, app.KeyEscape)
+	if a.View().Screen != app.ScreenPicker {
+		t.Errorf("screen = %v, want picker", a.View().Screen)
+	}
+}
+
+func TestSetFileRemovedBeforeStartShowsStatus(t *testing.T) {
+	fsys := testFS()
+	a := newApp(t, fsys)
+	selectInPicker(t, a, "Addition")
+	delete(fsys, "addition.json")
+	press(a, app.KeyEnter)
+	if v := a.View(); v.Screen != app.ScreenMode || v.Status == "" {
+		t.Errorf("view = %+v, want mode with error", v)
+	}
+}
+
+func TestWindowKeepsCursorVisible(t *testing.T) {
+	tests := []struct{ cursor, total, size, want int }{
+		{0, 5, 10, 0},
+		{4, 5, 10, 0},
+		{0, 100, 10, 0},
+		{5, 100, 10, 0},
+		{50, 100, 10, 45},
+		{99, 100, 10, 90},
+		{3, 0, 10, 0},
+	}
+	for _, tt := range tests {
+		if got := app.Window(tt.cursor, tt.total, tt.size); got != tt.want {
+			t.Errorf("Window(%d, %d, %d) = %d, want %d", tt.cursor, tt.total, tt.size, got, tt.want)
+		}
+	}
+}
+
+func TestPickerHintAndStudyHintArePresent(t *testing.T) {
+	a := newApp(t, testFS())
+	if a.View().Hint == "" {
+		t.Error("picker hint is empty")
+	}
+}
