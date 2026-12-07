@@ -2,6 +2,7 @@
 package progress
 
 import (
+	"crypto/rand"
 	"encoding/json/jsontext"
 	"encoding/json/v2"
 	"errors"
@@ -25,12 +26,14 @@ type fileFormat struct {
 }
 
 // Open loads the progress file at path. A missing file gives an empty store.
+// All file access happens through an os.Root on the file's folder, so
+// nothing outside that folder is ever read or written.
 func Open(path string) (*Store, error) {
 	s := &Store{path: path, sets: map[string]map[string]bool{}}
 	if path == "" {
 		return s, nil
 	}
-	data, err := os.ReadFile(path)
+	data, err := readInRoot(filepath.Dir(path), filepath.Base(path))
 	if errors.Is(err, fs.ErrNotExist) {
 		return s, nil
 	}
@@ -88,8 +91,9 @@ func (s *Store) Counts(cards []deck.Card) (seen, missed int) {
 	return seen, missed
 }
 
-// Save writes the store to its file through a temporary file, so a failed
-// write never damages the previous file.
+// Save writes the store to its file through a temporary file in the same
+// folder, so a failed write never damages the previous file. The folder is
+// created private to the user.
 func (s *Store) Save() error {
 	if s.path == "" {
 		return nil
@@ -99,20 +103,41 @@ func (s *Store) Save() error {
 		return err
 	}
 	dir := filepath.Dir(s.path)
-	if err = os.MkdirAll(dir, 0o755); err != nil {
+	if err = os.MkdirAll(dir, 0o700); err != nil {
 		return err
 	}
-	tmp, err := os.CreateTemp(dir, ".progress-*.json")
+	root, err := os.OpenRoot(dir)
 	if err != nil {
 		return err
 	}
-	_, writeErr := tmp.Write(data)
-	closeErr := tmp.Close()
+	defer func() { _ = root.Close() }() // folder handle only; the file is closed before rename
+	return replaceInRoot(root, filepath.Base(s.path), data)
+}
+
+func readInRoot(dir, name string) ([]byte, error) {
+	root, err := os.OpenRoot(dir)
+	if err != nil {
+		return nil, err
+	}
+	defer func() { _ = root.Close() }() // read-only handle; closing cannot lose data
+	return root.ReadFile(name)
+}
+
+// replaceInRoot writes data to a new temporary file inside root, then renames
+// it over name.
+func replaceInRoot(root *os.Root, name string, data []byte) error {
+	tmp := ".progress-" + rand.Text() + ".tmp"
+	f, err := root.OpenFile(tmp, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600)
+	if err != nil {
+		return err
+	}
+	_, writeErr := f.Write(data)
+	closeErr := f.Close()
 	if err = errors.Join(writeErr, closeErr); err == nil {
-		err = os.Rename(tmp.Name(), s.path)
+		err = root.Rename(tmp, name)
 	}
 	if err != nil {
-		_ = os.Remove(tmp.Name()) // best effort cleanup; the original error is what matters
+		_ = root.Remove(tmp) // best effort cleanup; the original error is what matters
 	}
 	return err
 }

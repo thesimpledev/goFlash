@@ -102,10 +102,10 @@ func (l *Library) write(file string, v any) {
 func (l *Library) writeBytes(file string, data []byte) {
 	l.t.Helper()
 	path := filepath.Join(l.dir, filepath.FromSlash(file))
-	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(path), 0o750); err != nil {
 		l.t.Fatal(err)
 	}
-	if err := os.WriteFile(path, data, 0o644); err != nil {
+	if err := os.WriteFile(path, data, 0o600); err != nil {
 		l.t.Fatal(err)
 	}
 }

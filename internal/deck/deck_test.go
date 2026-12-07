@@ -204,9 +204,9 @@ func TestListShowsOnlyTopLevelJSONSortedByName(t *testing.T) {
 
 func TestListPromotedSetAppearsAtTopLevel(t *testing.T) {
 	fsys := fstest.MapFS{
-		"math.json":        file(`{"title": "Math", "sets": ["math/addition.json"]}`),
+		"math.json":          file(`{"title": "Math", "sets": ["math/addition.json"]}`),
 		"math/addition.json": file(additionJSON),
-		"subtraction.json": file(`{"title": "Subtraction", "cards": [{"front": "2 - 1", "back": "1"}]}`),
+		"subtraction.json":   file(`{"title": "Subtraction", "cards": [{"front": "2 - 1", "back": "1"}]}`),
 	}
 
 	entries := deck.List(fsys)

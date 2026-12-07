@@ -140,6 +140,44 @@ func TestInMemoryStoreNeverWrites(t *testing.T) {
 	}
 }
 
+func TestSaveCreatesAPrivateFolder(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "goFlash")
+	s, _ := progress.Open(filepath.Join(dir, "progress.json"))
+	s.Record("a.json", "one", true)
+	if err := s.Save(); err != nil {
+		t.Fatal(err)
+	}
+	info, err := os.Stat(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if perm := info.Mode().Perm(); perm&0o077 != 0 {
+		t.Errorf("folder permissions = %o, want no access for group or others", perm)
+	}
+	file, err := os.Stat(filepath.Join(dir, "progress.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if perm := file.Mode().Perm(); perm&0o077 != 0 {
+		t.Errorf("file permissions = %o, want no access for group or others", perm)
+	}
+}
+
+func TestProgressFileLinkingOutsideItsFolderIsRefused(t *testing.T) {
+	outside := filepath.Join(t.TempDir(), "secret.json")
+	if err := os.WriteFile(outside, []byte(`{"sets": {}}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	link := filepath.Join(dir, "progress.json")
+	if err := os.Symlink(outside, link); err != nil {
+		t.Skipf("symlinks unavailable: %v", err)
+	}
+	if _, err := progress.Open(link); err == nil {
+		t.Error("Open followed a link out of the progress folder")
+	}
+}
+
 func TestSaveReportsUnwritableFolder(t *testing.T) {
 	sub := filepath.Join(t.TempDir(), "sub")
 	s, err := progress.Open(filepath.Join(sub, "progress.json"))

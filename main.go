@@ -20,7 +20,7 @@ func main() {
 	if storeErr != nil {
 		store, _ = progress.Open("") // an empty path never reads a file, so it cannot fail
 	}
-	a := app.New(os.DirFS(cardsDir()), rand.New(rand.NewPCG(rand.Uint64(), rand.Uint64())), store)
+	a := app.New(os.DirFS(cardsDir()), rand.New(rand.NewPCG(rand.Uint64(), rand.Uint64())), store) // #nosec G404 -- shuffles flash cards; no security depends on the order
 	if storeErr != nil {
 		a.SetStatus("Progress could not be loaded and will not be saved: " + storeErr.Error())
 	}

@@ -10,15 +10,15 @@ import (
 
 func TestKeyForMapsGameKeys(t *testing.T) {
 	tests := map[ebiten.Key]app.Key{
-		ebiten.KeyArrowUp:    app.KeyUp,
-		ebiten.KeyArrowDown:  app.KeyDown,
-		ebiten.KeyArrowLeft:  app.KeyLeft,
-		ebiten.KeyArrowRight: app.KeyRight,
-		ebiten.KeySpace:      app.KeySpace,
-		ebiten.KeyEnter:      app.KeyEnter,
+		ebiten.KeyArrowUp:     app.KeyUp,
+		ebiten.KeyArrowDown:   app.KeyDown,
+		ebiten.KeyArrowLeft:   app.KeyLeft,
+		ebiten.KeyArrowRight:  app.KeyRight,
+		ebiten.KeySpace:       app.KeySpace,
+		ebiten.KeyEnter:       app.KeyEnter,
 		ebiten.KeyNumpadEnter: app.KeyEnter,
-		ebiten.KeyEscape:     app.KeyEscape,
-		ebiten.KeyBackspace:  app.KeyBackspace,
+		ebiten.KeyEscape:      app.KeyEscape,
+		ebiten.KeyBackspace:   app.KeyBackspace,
 	}
 	for in, want := range tests {
 		got, ok := keyFor(in)

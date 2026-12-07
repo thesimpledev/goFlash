@@ -55,14 +55,14 @@ func main() {
 }
 
 func writeJSON(path string, v any) error {
-	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil { // #nosec G301 -- cards are public data shipped in the release zip
 		return err
 	}
 	data, err := json.Marshal(v, jsontext.WithIndent("  "))
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(path, append(data, '\n'), 0o644)
+	return os.WriteFile(path, append(data, '\n'), 0o644) // #nosec G306 -- cards are public data shipped in the release zip
 }
 
 func writeMath(out string) error {
@@ -174,9 +174,9 @@ func packageCards(dir, importPath string) ([]card, error) {
 	fset := token.NewFileSet()
 	files := make([]*ast.File, 0, len(pkg.GoFiles)+len(pkg.CgoFiles))
 	for _, name := range slices.Concat(pkg.GoFiles, pkg.CgoFiles) {
-		f, err := parser.ParseFile(fset, filepath.Join(dir, name), nil, parser.ParseComments)
-		if err != nil {
-			return nil, err
+		f, parseErr := parser.ParseFile(fset, filepath.Join(dir, name), nil, parser.ParseComments)
+		if parseErr != nil {
+			return nil, parseErr
 		}
 		files = append(files, f)
 	}

@@ -12,21 +12,21 @@ import (
 )
 
 var keys = map[string]app.Key{
-	"up":     app.KeyUp,
-	"down":   app.KeyDown,
-	"left":   app.KeyLeft,
-	"right":  app.KeyRight,
-	"space":  app.KeySpace,
-	"enter":  app.KeyEnter,
+	"up":        app.KeyUp,
+	"down":      app.KeyDown,
+	"left":      app.KeyLeft,
+	"right":     app.KeyRight,
+	"space":     app.KeySpace,
+	"enter":     app.KeyEnter,
 	"escape":    app.KeyEscape,
 	"backspace": app.KeyBackspace,
 }
 
 var screens = map[app.Screen]string{
-	app.ScreenPicker: "picker",
-	app.ScreenGroup:  "group",
-	app.ScreenMode:   "mode",
-	app.ScreenStudy:  "study",
+	app.ScreenPicker:   "picker",
+	app.ScreenGroup:    "group",
+	app.ScreenMode:     "mode",
+	app.ScreenStudy:    "study",
 	app.ScreenScore:    "score",
 	app.ScreenProgress: "progress",
 }
@@ -44,7 +44,7 @@ func (d *Driver) Start(cardsDir, progressFile string) {
 	if err != nil {
 		panic("inprocess: " + err.Error())
 	}
-	d.a = app.New(os.DirFS(cardsDir), rand.New(rand.NewPCG(7, 11)), store)
+	d.a = app.New(os.DirFS(cardsDir), rand.New(rand.NewPCG(7, 11)), store) // #nosec G404 -- fixed seed so test runs are repeatable
 }
 
 // Press presses the named key.

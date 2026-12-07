@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "created_at": "2026-12-07T06:29:33.0384015Z",
+  "capslock_version": "v0.3.3",
+  "goos": "linux",
+  "goarch": "amd64",
+  "gosum_sha256": "eac80cd68f9eb7eec62878d2b7001fd1bc22c8ceedaa667dddf9b3e11065b33f",
+  "capabilities": {
+    "github.com/thesimpledev/goFlash": [
+      "ARBITRARY_EXECUTION",
+      "EXEC",
+      "FILES",
+      "NETWORK",
+      "OPERATING_SYSTEM",
+      "READ_SYSTEM_STATE",
+      "REFLECT",
+      "RUNTIME",
+      "SYSTEM_CALLS",
+      "UNANALYZED",
+      "UNSAFE_POINTER"
+    ],
+    "github.com/thesimpledev/goFlash/acceptance/drivers/inprocess": [
+      "FILES",
+      "OPERATING_SYSTEM",
+      "REFLECT",
+      "UNANALYZED",
+      "UNSAFE_POINTER"
+    ],
+    "github.com/thesimpledev/goFlash/acceptance/dsl": [
+      "FILES",
+      "REFLECT",
+      "UNANALYZED",
+      "UNSAFE_POINTER"
+    ],
+    "github.com/thesimpledev/goFlash/cmd/gencards": [
+      "ARBITRARY_EXECUTION",
+      "EXEC",
+      "FILES",
+      "NETWORK",
+      "OPERATING_SYSTEM",
+      "READ_SYSTEM_STATE",
+      "REFLECT",
+      "RUNTIME",
+      "SYSTEM_CALLS",
+      "UNANALYZED",
+      "UNSAFE_POINTER"
+    ],
+    "github.com/thesimpledev/goFlash/internal/app": [
+      "FILES",
+      "OPERATING_SYSTEM",
+      "REFLECT",
+      "UNANALYZED",
+      "UNSAFE_POINTER"
+    ],
+    "github.com/thesimpledev/goFlash/internal/deck": [
+      "FILES",
+      "OPERATING_SYSTEM",
+      "REFLECT",
+      "UNANALYZED",
+      "UNSAFE_POINTER"
+    ],
+    "github.com/thesimpledev/goFlash/internal/progress": [
+      "FILES",
+      "REFLECT",
+      "UNANALYZED",
+      "UNSAFE_POINTER"
+    ],
+    "github.com/thesimpledev/goFlash/internal/session": [
+      "FILES",
+      "REFLECT",
+      "UNANALYZED",
+      "UNSAFE_POINTER"
+    ],
+    "github.com/thesimpledev/goFlash/internal/ui": [
+      "ARBITRARY_EXECUTION",
+      "EXEC",
+      "FILES",
+      "NETWORK",
+      "OPERATING_SYSTEM",
+      "READ_SYSTEM_STATE",
+      "REFLECT",
+      "RUNTIME",
+      "SYSTEM_CALLS",
+      "UNANALYZED",
+      "UNSAFE_POINTER"
+    ]
+  }
+}

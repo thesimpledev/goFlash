@@ -15,11 +15,11 @@ func file(s string) *fstest.MapFile { return &fstest.MapFile{Data: []byte(s)} }
 
 func testFS() fstest.MapFS {
 	return fstest.MapFS{
-		"addition.json":    file(`{"title": "Addition", "cards": [{"front": "1 + 1", "back": "2"}, {"front": "2 + 2", "back": "4"}]}`),
-		"math.json":        file(`{"title": "Math", "sets": ["math/sub.json", "math/mul.json"]}`),
-		"math/sub.json":    file(`{"title": "Subtraction", "cards": [{"front": "3 - 1", "back": "2"}]}`),
-		"math/mul.json":    file(`{"title": "Multiplication", "cards": [{"front": "2 x 3", "back": "6"}, {"front": "2 x 4", "back": "8"}]}`),
-		"broken.json":      file(`{"title": "Broken"}`),
+		"addition.json": file(`{"title": "Addition", "cards": [{"front": "1 + 1", "back": "2"}, {"front": "2 + 2", "back": "4"}]}`),
+		"math.json":     file(`{"title": "Math", "sets": ["math/sub.json", "math/mul.json"]}`),
+		"math/sub.json": file(`{"title": "Subtraction", "cards": [{"front": "3 - 1", "back": "2"}]}`),
+		"math/mul.json": file(`{"title": "Multiplication", "cards": [{"front": "2 x 3", "back": "6"}, {"front": "2 x 4", "back": "8"}]}`),
+		"broken.json":   file(`{"title": "Broken"}`),
 	}
 }
 
@@ -223,8 +223,8 @@ func TestStudyFlipMarkAndScore(t *testing.T) {
 		t.Errorf("back = %q, want 2", a.View().Card)
 	}
 	press(a, app.KeyUp)
-	if v := a.View(); v.Card != "2 + 2" || v.Right != 1 || v.Answered != 1 || v.Total != 2 {
-		t.Errorf("view after right = %+v", v)
+	if after := a.View(); after.Card != "2 + 2" || after.Right != 1 || after.Answered != 1 || after.Total != 2 {
+		t.Errorf("view after right = %+v", after)
 	}
 	press(a, app.KeyRight, app.KeyDown)
 
