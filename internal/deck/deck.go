@@ -28,6 +28,8 @@ var (
 type Card struct {
 	Front string `json:"front"`
 	Back  string `json:"back"`
+	// Set is the path of the set file the card was loaded from.
+	Set string `json:"-"`
 }
 
 // Set is a titled list of cards.
@@ -127,6 +129,9 @@ func LoadSet(fsys fs.FS, name string) (Set, error) {
 	}
 	if err != nil {
 		return Set{}, fmt.Errorf("%s: %w", name, err)
+	}
+	for i := range f.Cards {
+		f.Cards[i].Set = name
 	}
 	return Set{Title: f.Title, Cards: f.Cards}, nil
 }

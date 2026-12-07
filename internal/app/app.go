@@ -10,6 +10,7 @@ import (
 	"unicode"
 
 	"github.com/thesimpledev/goFlash/internal/deck"
+	"github.com/thesimpledev/goFlash/internal/progress"
 	"github.com/thesimpledev/goFlash/internal/session"
 )
 
@@ -41,6 +42,7 @@ const (
 	ScreenMode
 	ScreenStudy
 	ScreenScore
+	ScreenProgress
 )
 
 // Item is one row of a list screen.
@@ -51,6 +53,8 @@ type Item struct {
 	Error   string
 	// Command marks a navigation row such as Quit or < Back.
 	Command bool
+	// Detail is extra text for the row, such as its progress.
+	Detail string
 }
 
 // View describes the current screen.
@@ -77,36 +81,45 @@ type View struct {
 type App struct {
 	fsys   fs.FS
 	rng    *rand.Rand
+	store  *progress.Store
 	screen Screen
 	status string
 	quit   bool
 	filter string
 
-	entries []deck.Entry
-	pick    int
+	entries      []deck.Entry
+	entryBadges  []string
+	pick         int
+	group        deck.Group
+	memberBadges []string
+	inGroup      bool
+	groupCursor  int
+	checked      []bool
 
-	group       deck.Group
-	inGroup     bool
-	groupCursor int
-	checked     []bool
+	chosen         []string
+	title          string
+	viaProgress    bool
+	progressRows   []progressRow
+	progressCursor int
 
-	chosen  []string
-	title   string
-	modeRow int
-	order   int
-	reverse bool
-	timer   int
+	studyCards   []deck.Card
+	clearOnStart bool
+	modeRow      int
+	order        int
+	reverse      bool
+	timer        int
 
 	sess        *session.Session
 	scoreCursor int
 }
 
-// New creates the game over the card folder fsys. rng shuffles cards.
-func New(fsys fs.FS, rng *rand.Rand) *App {
-	if fsys == nil || rng == nil {
-		panic("app.New: nil card folder or random source")
+// New creates the game over the card folder fsys. rng shuffles cards and
+// store keeps each card's last answer.
+func New(fsys fs.FS, rng *rand.Rand, store *progress.Store) *App {
+	if fsys == nil || rng == nil || store == nil {
+		panic("app.New: nil card folder, random source or progress store")
 	}
-	a := &App{fsys: fsys, rng: rng}
+	a := &App{fsys: fsys, rng: rng, store: store}
 	a.showPicker()
 	return a
 }
@@ -125,6 +138,8 @@ func (a *App) Press(k Key) {
 		a.pressStudy(k)
 	case ScreenScore:
 		a.pressScore(k)
+	case ScreenProgress:
+		a.pressProgress(k)
 	}
 }
 
@@ -168,7 +183,7 @@ func Repeats(screen Screen, key Key) bool {
 	switch screen {
 	case ScreenPicker, ScreenGroup:
 		return key == KeyUp || key == KeyDown || key == KeyBackspace
-	case ScreenScore:
+	case ScreenScore, ScreenProgress:
 		return key == KeyUp || key == KeyDown
 	case ScreenMode:
 		return key == KeyUp || key == KeyDown || key == KeyLeft || key == KeyRight
@@ -185,6 +200,9 @@ func (a *App) Tick() {
 	a.sess.Tick()
 	a.checkDone()
 }
+
+// SetStatus shows a message until the next key press.
+func (a *App) SetStatus(msg string) { a.status = msg }
 
 // Screen returns the current screen.
 func (a *App) Screen() Screen { return a.screen }
@@ -206,6 +224,8 @@ func (a *App) View() View {
 		v = a.studyView()
 	case ScreenScore:
 		v = a.scoreView()
+	case ScreenProgress:
+		v = a.progressView()
 	}
 	v.Screen = a.screen
 	v.Status = a.status

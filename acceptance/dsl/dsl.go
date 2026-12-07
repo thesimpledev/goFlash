@@ -16,11 +16,12 @@ type Item struct {
 	Label   string
 	Checked bool
 	Invalid bool
+	Detail  string
 }
 
 // Driver operates the game through one protocol.
 type Driver interface {
-	Start(cardsDir string)
+	Start(cardsDir, progressFile string)
 	Press(key string)
 	Type(text string)
 	WaitSeconds(seconds int)
@@ -37,18 +38,22 @@ type Driver interface {
 
 // Library is a cards folder being prepared for a scenario.
 type Library struct {
-	t   *testing.T
-	dir string
+	t            *testing.T
+	dir          string
+	progressFile string
 }
 
-// NewLibrary returns an empty cards folder.
+// NewLibrary returns an empty cards folder with no saved progress.
 func NewLibrary(t *testing.T) *Library {
 	t.Helper()
-	return &Library{t: t, dir: t.TempDir()}
+	return &Library{t: t, dir: t.TempDir(), progressFile: filepath.Join(t.TempDir(), "progress.json")}
 }
 
 // Dir is the folder's path.
 func (l *Library) Dir() string { return l.dir }
+
+// ProgressFile is where the learner's progress is kept.
+func (l *Library) ProgressFile() string { return l.progressFile }
 
 // HasSet adds a set file whose cards are front, back pairs.
 func (l *Library) HasSet(file, title string, frontBack ...string) *Library {
@@ -115,7 +120,51 @@ func NewLearner(t *testing.T, d Driver) *Learner { return &Learner{t: t, d: d} }
 
 // OpensGameWith starts the game on the library.
 func (l *Learner) OpensGameWith(lib *Library) *Learner {
-	l.d.Start(lib.Dir())
+	l.d.Start(lib.Dir(), lib.ProgressFile())
+	return l
+}
+
+// ComesBackLater closes the game and opens it again on the same library.
+func (l *Learner) ComesBackLater(lib *Library) *Learner {
+	return l.OpensGameWith(lib)
+}
+
+// ContinuesWith chooses the progress row whose label starts with prefix.
+func (l *Learner) ContinuesWith(prefix string) *Learner {
+	l.t.Helper()
+	l.assertScreen("progress")
+	for range len(l.d.Items()) {
+		if strings.HasPrefix(l.d.Items()[l.d.Cursor()].Label, prefix) {
+			l.d.Press("enter")
+			return l
+		}
+		l.d.Press("down")
+	}
+	l.t.Fatalf("no progress choice %q in %+v", prefix, l.d.Items())
+	return l
+}
+
+// ContinuesWithMissed studies only the cards last answered wrong.
+func (l *Learner) ContinuesWithMissed() *Learner { return l.ContinuesWith("Continue with missed") }
+
+// ContinuesWithUnseen studies only the cards never answered.
+func (l *Learner) ContinuesWithUnseen() *Learner { return l.ContinuesWith("Continue with unseen") }
+
+// ClearsProgress studies every card after forgetting the old answers.
+func (l *Learner) ClearsProgress() *Learner { return l.ContinuesWith("Clear progress") }
+
+// SeesBadge asserts the detail shown beside the labelled choice.
+func (l *Learner) SeesBadge(label, detail string) *Learner {
+	l.t.Helper()
+	for _, it := range l.d.Items() {
+		if it.Label == label {
+			if it.Detail != detail {
+				l.t.Errorf("%q badge = %q, want %q", label, it.Detail, detail)
+			}
+			return l
+		}
+	}
+	l.t.Errorf("no choice %q", label)
 	return l
 }
 

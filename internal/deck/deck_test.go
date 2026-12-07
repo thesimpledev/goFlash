@@ -23,7 +23,7 @@ func TestLoadSetReadsTitleAndCards(t *testing.T) {
 	if set.Title != "Addition" {
 		t.Errorf("title = %q, want Addition", set.Title)
 	}
-	want := []deck.Card{{Front: "1 + 1", Back: "2"}, {Front: "2 + 2", Back: "4"}}
+	want := []deck.Card{{Front: "1 + 1", Back: "2", Set: "addition.json"}, {Front: "2 + 2", Back: "4", Set: "addition.json"}}
 	if len(set.Cards) != len(want) {
 		t.Fatalf("got %d cards, want %d", len(set.Cards), len(want))
 	}
@@ -64,6 +64,7 @@ func TestLoadSetRejectsMalformedJSON(t *testing.T) {
 		"syntax":         `{"title": "X", "cards": [`,
 		"unknown member": `{"title": "X", "cards": [{"front": "a", "back": "b"}], "extra": 1}`,
 		"duplicate name": `{"title": "X", "title": "Y", "cards": [{"front": "a", "back": "b"}]}`,
+		"set in a card":  `{"title": "X", "cards": [{"front": "a", "back": "b", "Set": "y"}]}`,
 	}
 	for name, data := range tests {
 		t.Run(name, func(t *testing.T) {
@@ -259,6 +260,9 @@ func TestLoadCardsCombinesSetsInOrder(t *testing.T) {
 	}
 	if got := strings.Join(fronts, ","); got != "b1,b2,a1" {
 		t.Errorf("fronts = %s, want b1,b2,a1", got)
+	}
+	if cards[0].Set != "b.json" || cards[2].Set != "a.json" {
+		t.Errorf("sets = %q, %q, want b.json and a.json", cards[0].Set, cards[2].Set)
 	}
 }
 

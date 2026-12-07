@@ -8,6 +8,7 @@ import (
 
 	"github.com/thesimpledev/goFlash/acceptance/dsl"
 	"github.com/thesimpledev/goFlash/internal/app"
+	"github.com/thesimpledev/goFlash/internal/progress"
 )
 
 var keys = map[string]app.Key{
@@ -26,7 +27,8 @@ var screens = map[app.Screen]string{
 	app.ScreenGroup:  "group",
 	app.ScreenMode:   "mode",
 	app.ScreenStudy:  "study",
-	app.ScreenScore:  "score",
+	app.ScreenScore:    "score",
+	app.ScreenProgress: "progress",
 }
 
 // Driver is the in-process driver.
@@ -36,9 +38,13 @@ type Driver struct {
 
 var _ dsl.Driver = (*Driver)(nil)
 
-// Start opens the game on cardsDir.
-func (d *Driver) Start(cardsDir string) {
-	d.a = app.New(os.DirFS(cardsDir), rand.New(rand.NewPCG(7, 11)))
+// Start opens the game on cardsDir, keeping progress in progressFile.
+func (d *Driver) Start(cardsDir, progressFile string) {
+	store, err := progress.Open(progressFile)
+	if err != nil {
+		panic("inprocess: " + err.Error())
+	}
+	d.a = app.New(os.DirFS(cardsDir), rand.New(rand.NewPCG(7, 11)), store)
 }
 
 // Press presses the named key.
@@ -75,7 +81,7 @@ func (d *Driver) Items() []dsl.Item {
 	v := d.a.View()
 	items := make([]dsl.Item, 0, len(v.Items))
 	for _, it := range v.Items {
-		items = append(items, dsl.Item{Label: it.Label, Checked: it.Checked, Invalid: it.Error != ""})
+		items = append(items, dsl.Item{Label: it.Label, Checked: it.Checked, Invalid: it.Error != "", Detail: it.Detail})
 	}
 	return items
 }

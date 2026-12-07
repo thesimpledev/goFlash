@@ -6,6 +6,10 @@ import (
 
 func (a *App) showPicker() {
 	a.entries = deck.List(a.fsys)
+	a.entryBadges = make([]string, len(a.entries))
+	for i, e := range a.entries {
+		a.entryBadges[i] = a.entryBadge(e)
+	}
 	a.filter = ""
 	a.pick = wrap(a.pick, len(a.entries)+1)
 	a.inGroup = false
@@ -66,7 +70,7 @@ func (a *App) choosePickerEntry() {
 		return
 	}
 	if e.Kind == deck.KindSet {
-		a.showMode([]string{e.Path}, e.Title)
+		a.chooseSets([]string{e.Path}, e.Title)
 		return
 	}
 	group, err := deck.LoadGroup(a.fsys, e.Path)
@@ -82,7 +86,7 @@ func (a *App) pickerView() View {
 	items := make([]Item, 0, len(matches))
 	for _, i := range matches {
 		e := a.entries[i]
-		it := Item{Label: e.Title, Group: e.Kind == deck.KindGroup}
+		it := Item{Label: e.Title, Group: e.Kind == deck.KindGroup, Detail: a.entryBadges[i]}
 		if e.Err != nil {
 			it.Error = e.Err.Error()
 		}

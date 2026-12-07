@@ -259,6 +259,57 @@ func TestDoneSessionIgnoresInput(t *testing.T) {
 	}
 }
 
+type given struct {
+	front string
+	right bool
+}
+
+func recorder(got *[]given) func(deck.Card, bool) {
+	return func(c deck.Card, right bool) { *got = append(*got, given{c.Front, right}) }
+}
+
+func TestOnAnswerReportsEveryMark(t *testing.T) {
+	var got []given
+	s := mustNew(t, cards("a", "b"), session.Options{OnAnswer: recorder(&got)})
+
+	answer(s, true)
+	answer(s, false)
+
+	if len(got) != 2 || got[0] != (given{"a", true}) || got[1] != (given{"b", false}) {
+		t.Errorf("answers = %+v, want a right then b wrong", got)
+	}
+}
+
+func TestOnAnswerReportsTimerExpiryAsWrong(t *testing.T) {
+	var got []given
+	s := mustNew(t, cards("a"), session.Options{TimerTicks: 2, OnAnswer: recorder(&got)})
+	s.Tick()
+	s.Tick()
+	if len(got) != 1 || got[0] != (given{"a", false}) {
+		t.Errorf("answers = %+v, want a wrong", got)
+	}
+}
+
+func TestOnAnswerReportsEveryRetry(t *testing.T) {
+	var got []given
+	s := mustNew(t, cards("a"), session.Options{Order: session.ShuffleRetry, OnAnswer: recorder(&got)})
+	answer(s, false)
+	answer(s, false)
+	answer(s, true)
+	if len(got) != 3 || got[2] != (given{"a", true}) {
+		t.Errorf("answers = %+v, want three answers ending right", got)
+	}
+}
+
+func TestOnAnswerIsNotCalledForIgnoredMarks(t *testing.T) {
+	var got []given
+	s := mustNew(t, cards("a"), session.Options{OnAnswer: recorder(&got)})
+	s.MarkRight()
+	if len(got) != 0 {
+		t.Errorf("answers = %+v, want none before a flip", got)
+	}
+}
+
 func TestNewDoesNotChangeCallerCards(t *testing.T) {
 	in := cards("a", "b", "c", "d", "e")
 	before := slices.Clone(in)

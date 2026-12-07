@@ -12,6 +12,10 @@ func (a *App) showGroup(group deck.Group) {
 	a.filter = ""
 	a.groupCursor = 0
 	a.checked = make([]bool, len(group.Members))
+	a.memberBadges = make([]string, len(group.Members))
+	for i, m := range group.Members {
+		a.memberBadges[i] = a.memberBadge(m)
+	}
 	a.screen = ScreenGroup
 }
 
@@ -81,14 +85,14 @@ func (a *App) startGroupSelection() {
 	matches := a.groupMatches()
 	switch {
 	case len(paths) > 0:
-		a.showMode(paths, a.selectionTitle(paths))
+		a.chooseSets(paths, a.selectionTitle(paths))
 	case len(matches) == 0:
 		a.status = "No card sets match the search."
 	case a.groupCursor == 0:
-		a.showMode(a.memberPaths(matches), a.selectionTitle(a.memberPaths(matches)))
+		a.chooseSets(a.memberPaths(matches), a.selectionTitle(a.memberPaths(matches)))
 	default:
 		m := a.group.Members[matches[a.groupCursor-1]]
-		a.showMode([]string{m.Path}, m.Title)
+		a.chooseSets([]string{m.Path}, m.Title)
 	}
 }
 
@@ -123,7 +127,7 @@ func (a *App) groupView() View {
 	items := make([]Item, 0, len(matches)+2)
 	items = append(items, Item{Label: all, Checked: a.allChecked(matches)})
 	for _, i := range matches {
-		items = append(items, Item{Label: a.group.Members[i].Title, Checked: a.checked[i]})
+		items = append(items, Item{Label: a.group.Members[i].Title, Checked: a.checked[i], Detail: a.memberBadges[i]})
 	}
 	items = append(items, Item{Label: "< Back", Command: true})
 	return View{

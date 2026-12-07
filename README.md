@@ -40,6 +40,18 @@ Ticks stay when the search changes.
 
 Scores count each card's first answer.
 
+### Progress
+
+Every answer is saved as it is given, so quitting part way loses nothing. The
+file lives in the user config folder: `~/.config/goFlash/progress.json` on
+Linux and `%AppData%\goFlash\progress.json` on Windows. Each card keeps only its
+last answer, so a missed card answered right later is no longer missed.
+
+Lists show progress beside each set, such as `120/169 seen, 8 missed`. Choosing
+sets with history first offers: Continue with missed, Continue with unseen,
+Missed + unseen, Do all (keep progress), or Clear progress and do all. Clearing
+only happens once studying starts.
+
 ## Card files
 
 Every `.json` file directly inside `cards/` is listed in the game. Subfolders

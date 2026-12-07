@@ -2,11 +2,13 @@ package app_test
 
 import (
 	"math/rand/v2"
+	"os"
 	"strings"
 	"testing"
 	"testing/fstest"
 
 	"github.com/thesimpledev/goFlash/internal/app"
+	"github.com/thesimpledev/goFlash/internal/progress"
 )
 
 func file(s string) *fstest.MapFile { return &fstest.MapFile{Data: []byte(s)} }
@@ -23,7 +25,16 @@ func testFS() fstest.MapFS {
 
 func newApp(t *testing.T, fsys fstest.MapFS) *app.App {
 	t.Helper()
-	return app.New(fsys, rand.New(rand.NewPCG(1, 2)))
+	store, err := progress.Open("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return newAppWith(t, fsys, store)
+}
+
+func newAppWith(t *testing.T, fsys fstest.MapFS, store *progress.Store) *app.App {
+	t.Helper()
+	return app.New(fsys, rand.New(rand.NewPCG(1, 2)), store)
 }
 
 func press(a *app.App, keys ...app.Key) {
@@ -462,14 +473,221 @@ func TestGroupEscapeReturnsToPickerAndModeEscapeReturnsToGroup(t *testing.T) {
 	}
 }
 
-func TestSetFileRemovedBeforeStartShowsStatus(t *testing.T) {
+func TestSetFileRemovedBeforeChoosingShowsStatus(t *testing.T) {
 	fsys := testFS()
 	a := newApp(t, fsys)
-	selectInPicker(t, a, "Addition")
 	delete(fsys, "addition.json")
 	press(a, app.KeyEnter)
-	if v := a.View(); v.Screen != app.ScreenMode || v.Status == "" {
-		t.Errorf("view = %+v, want mode with error", v)
+	if v := a.View(); v.Screen != app.ScreenPicker || v.Status == "" {
+		t.Errorf("view = %+v, want picker with error", v)
+	}
+}
+
+func historyStore(t *testing.T, answers map[string]bool) *progress.Store {
+	t.Helper()
+	store, err := progress.Open("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for front, right := range answers {
+		set, f, _ := strings.Cut(front, "|")
+		store.Record(set, f, right)
+	}
+	return store
+}
+
+func TestSetWithHistoryShowsProgressChoicesWithCounts(t *testing.T) {
+	a := newAppWith(t, testFS(), historyStore(t, map[string]bool{"addition.json|1 + 1": false}))
+	selectInPicker(t, a, "Addition")
+
+	v := a.View()
+	if v.Screen != app.ScreenProgress || v.Title != "Addition" {
+		t.Fatalf("view = %+v, want progress for Addition", v)
+	}
+	want := "Continue with missed (1)|Continue with unseen (1)|Missed + unseen (2)|Do all, keep progress (2)|Clear progress and do all (2)|< Back"
+	if got := strings.Join(labels(v), "|"); got != want {
+		t.Errorf("rows = %s", got)
+	}
+}
+
+func TestProgressRowsWithNoCardsAreHidden(t *testing.T) {
+	a := newAppWith(t, testFS(), historyStore(t, map[string]bool{"addition.json|1 + 1": true, "addition.json|2 + 2": true}))
+	selectInPicker(t, a, "Addition")
+	want := "Do all, keep progress (2)|Clear progress and do all (2)|< Back"
+	if got := strings.Join(labels(a.View()), "|"); got != want {
+		t.Errorf("rows = %s, want %s", got, want)
+	}
+}
+
+func chooseProgressRow(t *testing.T, a *app.App, prefix string) {
+	t.Helper()
+	for range len(a.View().Items) {
+		if strings.HasPrefix(a.View().Items[a.View().Cursor].Label, prefix) {
+			press(a, app.KeyEnter)
+			return
+		}
+		press(a, app.KeyDown)
+	}
+	t.Fatalf("no progress row %q in %v", prefix, labels(a.View()))
+}
+
+func TestProgressRowsChooseTheirCards(t *testing.T) {
+	tests := []struct {
+		row   string
+		total int
+		first string
+	}{
+		{"Continue with missed", 1, "1 + 1"},
+		{"Continue with unseen", 1, "2 + 2"},
+		{"Missed + unseen", 2, "1 + 1"},
+		{"Do all, keep progress", 2, "1 + 1"},
+		{"Clear progress", 2, "1 + 1"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.row, func(t *testing.T) {
+			a := newAppWith(t, testFS(), historyStore(t, map[string]bool{"addition.json|1 + 1": false}))
+			selectInPicker(t, a, "Addition")
+			chooseProgressRow(t, a, tt.row)
+			if v := a.View(); v.Screen != app.ScreenMode || v.Title != "Addition" {
+				t.Fatalf("view = %+v, want mode", v)
+			}
+			press(a, app.KeyEnter)
+			if v := a.View(); v.Total != tt.total || v.Card != tt.first {
+				t.Errorf("studying %d cards starting %q, want %d starting %q", v.Total, v.Card, tt.total, tt.first)
+			}
+		})
+	}
+}
+
+func TestClearHappensOnlyWhenStudyStarts(t *testing.T) {
+	store := historyStore(t, map[string]bool{"addition.json|1 + 1": false, "math/sub.json|3 - 1": false})
+	a := newAppWith(t, testFS(), store)
+	selectInPicker(t, a, "Addition")
+	chooseProgressRow(t, a, "Clear progress")
+	press(a, app.KeyEscape)
+	if seen, _ := store.Status("addition.json", "1 + 1"); !seen {
+		t.Fatal("backing out of the options screen cleared progress")
+	}
+	if a.View().Screen != app.ScreenProgress {
+		t.Fatalf("Esc on options should return to progress, got %v", a.View().Screen)
+	}
+	chooseProgressRow(t, a, "Clear progress")
+	press(a, app.KeyEnter)
+	if seen, _ := store.Status("addition.json", "1 + 1"); seen {
+		t.Error("progress for Addition should be cleared once studying starts")
+	}
+	if seen, _ := store.Status("math/sub.json", "3 - 1"); !seen {
+		t.Error("other sets' progress should be kept")
+	}
+}
+
+func TestProgressBackRowReturnsToWhereSetsWereChosen(t *testing.T) {
+	a := newAppWith(t, testFS(), historyStore(t, map[string]bool{"math/sub.json|3 - 1": true}))
+	selectInPicker(t, a, "Math")
+	press(a, app.KeyDown, app.KeyEnter) // Subtraction
+	if a.View().Screen != app.ScreenProgress {
+		t.Fatalf("screen = %v, want progress", a.View().Screen)
+	}
+	press(a, app.KeyUp, app.KeyEnter)
+	if a.View().Screen != app.ScreenGroup {
+		t.Errorf("< Back should return to the group, got %v", a.View().Screen)
+	}
+	press(a, app.KeyEscape)
+	selectInPicker(t, a, "Addition")
+	if a.View().Screen != app.ScreenMode {
+		t.Fatalf("Addition has no history, want mode, got %v", a.View().Screen)
+	}
+	press(a, app.KeyEscape)
+	if a.View().Screen != app.ScreenPicker {
+		t.Errorf("Esc on options without history should return to picker, got %v", a.View().Screen)
+	}
+}
+
+func TestAnswersAreRecordedAndSaved(t *testing.T) {
+	path := t.TempDir() + "/progress.json"
+	store, err := progress.Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	a := newAppWith(t, testFS(), store)
+	selectInPicker(t, a, "Addition")
+	press(a, app.KeyEnter, app.KeySpace, app.KeyDown)
+
+	reopened, err := progress.Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if seen, right := reopened.Status("addition.json", "1 + 1"); !seen || right {
+		t.Errorf("saved status = seen %v right %v, want seen and wrong", seen, right)
+	}
+}
+
+func TestSaveFailureIsShownAndPlayContinues(t *testing.T) {
+	sub := t.TempDir() + "/sub"
+	store, err := progress.Open(sub + "/progress.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(sub, nil, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	a := newAppWith(t, testFS(), store)
+	selectInPicker(t, a, "Addition")
+	press(a, app.KeyEnter, app.KeySpace, app.KeyUp)
+
+	v := a.View()
+	if !strings.Contains(v.Status, "save progress") || v.Card != "2 + 2" {
+		t.Errorf("view = %+v, want save error and the next card", v)
+	}
+}
+
+func TestBadgesShowCardCountsAndProgress(t *testing.T) {
+	a := newAppWith(t, testFS(), historyStore(t, map[string]bool{"addition.json|1 + 1": false, "math/mul.json|2 x 3": true}))
+
+	details := map[string]string{}
+	for _, it := range a.View().Items {
+		details[it.Label] = it.Detail
+	}
+	if details["Addition"] != "1/2 seen, 1 missed" {
+		t.Errorf("Addition detail = %q", details["Addition"])
+	}
+	if details["Math"] != "1/3 seen, 0 missed" {
+		t.Errorf("Math detail = %q", details["Math"])
+	}
+	if details["broken.json"] != "" || details["Quit"] != "" {
+		t.Errorf("invalid and command rows should have no detail: %v", details)
+	}
+
+	selectInPicker(t, a, "Math")
+	group := map[string]string{}
+	for _, it := range a.View().Items {
+		group[it.Label] = it.Detail
+	}
+	if group["Subtraction"] != "1 card" || group["Multiplication"] != "1/2 seen, 0 missed" {
+		t.Errorf("group details = %v", group)
+	}
+}
+
+func TestSetStatusShowsUntilNextKey(t *testing.T) {
+	a := newApp(t, testFS())
+	a.SetStatus("Progress could not be loaded")
+	if a.View().Status != "Progress could not be loaded" {
+		t.Fatalf("status = %q", a.View().Status)
+	}
+	press(a, app.KeyDown)
+	if a.View().Status != "" {
+		t.Error("status should clear on the next key")
+	}
+}
+
+func TestBadgesUpdateAfterStudying(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Addition")
+	press(a, app.KeyEnter, app.KeySpace, app.KeyDown, app.KeyEscape, app.KeyEscape)
+	for _, it := range a.View().Items {
+		if it.Label == "Addition" && it.Detail != "1/2 seen, 1 missed" {
+			t.Errorf("Addition detail = %q after studying", it.Detail)
+		}
 	}
 }
 

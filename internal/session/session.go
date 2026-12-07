@@ -35,6 +35,9 @@ type Options struct {
 	// TimerTicks is the number of ticks allowed per card. Zero turns the
 	// timer off.
 	TimerTicks int
+	// OnAnswer, when set, is called with each card as it is marked right
+	// or wrong, including when its timer runs out.
+	OnAnswer func(card deck.Card, right bool)
 }
 
 // Session is one study session. Scores count first attempts only.
@@ -162,6 +165,9 @@ func (s *Session) mark(right bool) {
 	i := s.queue[0]
 	s.queue = s.queue[1:]
 	s.score(i, right)
+	if s.opts.OnAnswer != nil {
+		s.opts.OnAnswer(s.cards[i], right)
+	}
 	if !right && s.opts.Order == ShuffleRetry {
 		s.queue = append(s.queue, i)
 	}

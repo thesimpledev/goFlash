@@ -11,11 +11,19 @@ import (
 	"github.com/hajimehoshi/ebiten/v2"
 
 	"github.com/thesimpledev/goFlash/internal/app"
+	"github.com/thesimpledev/goFlash/internal/progress"
 	"github.com/thesimpledev/goFlash/internal/ui"
 )
 
 func main() {
-	a := app.New(os.DirFS(cardsDir()), rand.New(rand.NewPCG(rand.Uint64(), rand.Uint64())))
+	store, storeErr := progress.Open(progressPath())
+	if storeErr != nil {
+		store, _ = progress.Open("") // an empty path never reads a file, so it cannot fail
+	}
+	a := app.New(os.DirFS(cardsDir()), rand.New(rand.NewPCG(rand.Uint64(), rand.Uint64())), store)
+	if storeErr != nil {
+		a.SetStatus("Progress could not be loaded and will not be saved: " + storeErr.Error())
+	}
 	game, err := ui.New(a)
 	if err != nil {
 		log.Fatal(err)
@@ -38,4 +46,14 @@ func cardsDir() string {
 		}
 	}
 	return "cards"
+}
+
+// progressPath returns the progress file in the user's config folder, or ""
+// to keep progress in memory when there is no config folder.
+func progressPath() string {
+	dir, err := os.UserConfigDir()
+	if err != nil {
+		return ""
+	}
+	return filepath.Join(dir, "goFlash", "progress.json")
 }

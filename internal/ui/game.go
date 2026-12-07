@@ -102,7 +102,7 @@ func (g *Game) Draw(screen *ebiten.Image) {
 		g.drawText(screen, "Search: "+v.Filter, rowSize, float64(g.width)/2, margin+6, colorRight)
 	}
 	switch v.Screen {
-	case app.ScreenPicker, app.ScreenGroup, app.ScreenMode:
+	case app.ScreenPicker, app.ScreenGroup, app.ScreenMode, app.ScreenProgress:
 		g.drawList(screen, v)
 	case app.ScreenStudy:
 		g.drawStudy(screen, v)
@@ -189,6 +189,13 @@ func (g *Game) drawItem(dst *ebiten.Image, screen app.Screen, it app.Item, y flo
 		label += "  (invalid)"
 	}
 	g.drawText(dst, label, rowSize, margin, y, clr)
+	if it.Detail != "" {
+		op := &text.DrawOptions{}
+		op.GeoM.Translate(float64(g.width)-margin, y+(rowSize-smallSize)/2)
+		op.ColorScale.ScaleWithColor(colorDim)
+		op.PrimaryAlign = text.AlignEnd
+		text.Draw(dst, it.Detail, g.face(smallSize), op)
+	}
 }
 
 func (g *Game) drawStudy(dst *ebiten.Image, v app.View) {

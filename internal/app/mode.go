@@ -18,9 +18,11 @@ const (
 	modeBackRow = 3
 )
 
-func (a *App) showMode(paths []string, title string) {
-	a.chosen = paths
-	a.title = title
+// showMode opens the study options for cards. clear says whether the chosen
+// sets' progress is wiped when studying starts.
+func (a *App) showMode(cards []deck.Card, clear bool) {
+	a.studyCards = cards
+	a.clearOnStart = clear
 	a.modeRow = 0
 	a.screen = ScreenMode
 }
@@ -46,8 +48,18 @@ func (a *App) pressMode(k Key) {
 	}
 }
 
-// leaveMode returns to the group the sets came from, or to the picker.
+// leaveMode returns to the progress screen when it was shown, otherwise to
+// where the sets were chosen.
 func (a *App) leaveMode() {
+	if a.viaProgress {
+		a.screen = ScreenProgress
+		return
+	}
+	a.leaveSelection()
+}
+
+// leaveSelection returns to the group the sets came from, or to the picker.
+func (a *App) leaveSelection() {
 	if a.inGroup {
 		a.screen = ScreenGroup
 	} else {
@@ -71,16 +83,16 @@ func (a *App) options() session.Options {
 		Order:      orders[a.order],
 		Reverse:    a.reverse,
 		TimerTicks: timerSecs[a.timer] * TicksPerSecond,
+		OnAnswer:   a.recordAnswer,
 	}
 }
 
 func (a *App) startChosen() {
-	cards, err := deck.LoadCards(a.fsys, a.chosen)
-	if err != nil {
-		a.status = err.Error()
-		return
+	if a.clearOnStart {
+		a.store.Clear(a.chosen...)
+		a.saveProgress()
 	}
-	a.startSession(cards)
+	a.startSession(a.studyCards)
 }
 
 func (a *App) modeView() View {
