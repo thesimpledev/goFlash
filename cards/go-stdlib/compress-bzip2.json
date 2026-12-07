@@ -1,9 +1,0 @@
-{
-  "title": "compress/bzip2",
-  "cards": [
-    {
-      "front": "compress/bzip2.NewReader",
-      "back": "func NewReader(r io.Reader) io.Reader\n\nNewReader returns an io.Reader which decompresses bzip2 data from r."
-    }
-  ]
-}

@@ -133,11 +133,33 @@ func TestShippedGoCardsLeaveOutSyscallAndInternal(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, m := range group.Members {
-		if strings.HasPrefix(m.Title, "syscall") || strings.Contains(m.Title, "internal") || strings.HasPrefix(m.Title, "cmd/") {
-			t.Errorf("unexpected package %q", m.Title)
+		if m.Title == "syscall" || m.Title == "internal" || m.Title == "cmd" || m.Title == "vendor" {
+			t.Errorf("unexpected package set %q", m.Title)
+		}
+		if strings.Contains(m.Title, "/") {
+			t.Errorf("set %q should be a combined top-level set", m.Title)
 		}
 	}
-	if len(group.Members) < 100 {
-		t.Errorf("only %d packages", len(group.Members))
+	if len(group.Members) < 30 {
+		t.Errorf("only %d package sets", len(group.Members))
+	}
+}
+
+func TestShippedGoSubpackagesShareTheirTopLevelSet(t *testing.T) {
+	set, err := deck.LoadSet(os.DirFS(shippedCards), "go-stdlib/crypto.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	fronts := map[string]bool{}
+	for _, c := range set.Cards {
+		fronts[c.Front] = true
+		if strings.Contains(c.Front, "/internal/") || strings.HasPrefix(c.Front, "syscall") {
+			t.Errorf("unexpected card %q", c.Front)
+		}
+	}
+	for _, want := range []string{"crypto.RegisterHash", "crypto/sha256.Sum256", "crypto/aes.NewCipher"} {
+		if !fronts[want] {
+			t.Errorf("crypto set is missing %s", want)
+		}
 	}
 }

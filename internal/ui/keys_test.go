@@ -18,6 +18,7 @@ func TestKeyForMapsGameKeys(t *testing.T) {
 		ebiten.KeyEnter:      app.KeyEnter,
 		ebiten.KeyNumpadEnter: app.KeyEnter,
 		ebiten.KeyEscape:     app.KeyEscape,
+		ebiten.KeyBackspace:  app.KeyBackspace,
 	}
 	for in, want := range tests {
 		got, ok := keyFor(in)
@@ -32,6 +33,42 @@ func TestKeyForIgnoresOtherKeys(t *testing.T) {
 		if _, ok := keyFor(k); ok {
 			t.Errorf("keyFor(%v) should be ignored", k)
 		}
+	}
+}
+
+func TestFiresOnPressThenRepeatsAfterDelay(t *testing.T) {
+	var fired []int
+	for ticks := 1; ticks <= repeatDelay+3*repeatInterval; ticks++ {
+		if fires(ticks, true) {
+			fired = append(fired, ticks)
+		}
+	}
+	want := []int{1, repeatDelay, repeatDelay + repeatInterval, repeatDelay + 2*repeatInterval, repeatDelay + 3*repeatInterval}
+	if len(fired) != len(want) {
+		t.Fatalf("fired at %v, want %v", fired, want)
+	}
+	for i := range want {
+		if fired[i] != want[i] {
+			t.Errorf("fired at %v, want %v", fired, want)
+			break
+		}
+	}
+}
+
+func TestFiresOnlyOnPressWhenKeyDoesNotRepeat(t *testing.T) {
+	for ticks := 1; ticks <= 120; ticks++ {
+		if got := fires(ticks, false); got != (ticks == 1) {
+			t.Errorf("fires(%d, false) = %v", ticks, got)
+		}
+	}
+}
+
+func TestRepeatRateIsReasonable(t *testing.T) {
+	if repeatDelay < 12 || repeatDelay > 30 {
+		t.Errorf("repeat delay %d ticks, want 0.2 to 0.5 seconds", repeatDelay)
+	}
+	if perSecond := app.TicksPerSecond / repeatInterval; perSecond < 10 || perSecond > 30 {
+		t.Errorf("repeat rate %d per second, want 10 to 30", perSecond)
 	}
 }
 

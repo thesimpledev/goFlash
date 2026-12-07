@@ -140,6 +140,178 @@
     {
       "front": "runtime.Version",
       "back": "func Version() string\n\nVersion returns the Go tree's version string."
+    },
+    {
+      "front": "runtime/cgo.NewHandle",
+      "back": "func NewHandle(v any) Handle\n\nNewHandle returns a handle for a given value."
+    },
+    {
+      "front": "runtime/coverage.ClearCounters",
+      "back": "func ClearCounters() error\n\nClearCounters clears/resets all coverage counter variables in the currently running program."
+    },
+    {
+      "front": "runtime/coverage.WriteCounters",
+      "back": "func WriteCounters(w io.Writer) error\n\nWriteCounters writes coverage counter-data content for the currently running program to the writer 'w'."
+    },
+    {
+      "front": "runtime/coverage.WriteCountersDir",
+      "back": "func WriteCountersDir(dir string) error\n\nWriteCountersDir writes a coverage counter-data file for the currently running program to the directory specified in 'dir'."
+    },
+    {
+      "front": "runtime/coverage.WriteMeta",
+      "back": "func WriteMeta(w io.Writer) error\n\nWriteMeta writes the meta-data content (the payload that would normally be emitted to a meta-data file) for the currently running program to the writer 'w'."
+    },
+    {
+      "front": "runtime/coverage.WriteMetaDir",
+      "back": "func WriteMetaDir(dir string) error\n\nWriteMetaDir writes a coverage meta-data file for the currently running program to the directory specified in 'dir'."
+    },
+    {
+      "front": "runtime/debug.FreeOSMemory",
+      "back": "func FreeOSMemory()\n\nFreeOSMemory forces a garbage collection followed by an attempt to return as much memory to the operating system as possible."
+    },
+    {
+      "front": "runtime/debug.ParseBuildInfo",
+      "back": "func ParseBuildInfo(data string) (bi *BuildInfo, err error)\n\nParseBuildInfo parses the string returned by *BuildInfo.String, restoring the original BuildInfo, except that the GoVersion field is not set."
+    },
+    {
+      "front": "runtime/debug.PrintStack",
+      "back": "func PrintStack()\n\nPrintStack prints to standard error the stack trace returned by runtime.Stack."
+    },
+    {
+      "front": "runtime/debug.ReadBuildInfo",
+      "back": "func ReadBuildInfo() (info *BuildInfo, ok bool)\n\nReadBuildInfo returns the build information embedded in the running binary."
+    },
+    {
+      "front": "runtime/debug.ReadGCStats",
+      "back": "func ReadGCStats(stats *GCStats)\n\nReadGCStats reads statistics about garbage collection into stats."
+    },
+    {
+      "front": "runtime/debug.SetCrashOutput",
+      "back": "func SetCrashOutput(f *os.File, opts CrashOptions) error\n\nSetCrashOutput configures a single additional file where unhandled panics and other fatal errors are printed, in addition to standard error."
+    },
+    {
+      "front": "runtime/debug.SetGCPercent",
+      "back": "func SetGCPercent(percent int) int\n\nSetGCPercent sets the garbage collection target percentage: a collection is triggered when the ratio of freshly allocated data to live data remaining after the previous collection reaches this percentage."
+    },
+    {
+      "front": "runtime/debug.SetMaxStack",
+      "back": "func SetMaxStack(bytes int) int\n\nSetMaxStack sets the maximum amount of memory that can be used by a single goroutine stack."
+    },
+    {
+      "front": "runtime/debug.SetMaxThreads",
+      "back": "func SetMaxThreads(threads int) int\n\nSetMaxThreads sets the maximum number of operating system threads that the Go program can use."
+    },
+    {
+      "front": "runtime/debug.SetMemoryLimit",
+      "back": "func SetMemoryLimit(limit int64) int64\n\nSetMemoryLimit provides the runtime with a soft memory limit."
+    },
+    {
+      "front": "runtime/debug.SetPanicOnFault",
+      "back": "func SetPanicOnFault(enabled bool) bool\n\nSetPanicOnFault controls the runtime's behavior when a program faults at an unexpected (non-nil) address."
+    },
+    {
+      "front": "runtime/debug.SetTraceback",
+      "back": "func SetTraceback(level string)\n\nSetTraceback sets the amount of detail printed by the runtime in the traceback it prints before exiting due to an unrecovered panic or an internal runtime error."
+    },
+    {
+      "front": "runtime/debug.Stack",
+      "back": "func Stack() []byte\n\nStack returns a formatted stack trace of the goroutine that calls it."
+    },
+    {
+      "front": "runtime/debug.WriteHeapDump",
+      "back": "func WriteHeapDump(fd uintptr)\n\nWriteHeapDump writes a description of the heap and the objects in it to the given file descriptor."
+    },
+    {
+      "front": "runtime/metrics.All",
+      "back": "func All() []Description\n\nAll returns a slice of containing metric descriptions for all supported metrics."
+    },
+    {
+      "front": "runtime/metrics.Read",
+      "back": "func Read(m []Sample)\n\nRead populates each Value field in the given slice of metric samples."
+    },
+    {
+      "front": "runtime/pprof.Do",
+      "back": "func Do(ctx context.Context, labels LabelSet, f func(context.Context))\n\nDo calls f with a copy of the parent context with the given labels added to the parent's label map."
+    },
+    {
+      "front": "runtime/pprof.ForLabels",
+      "back": "func ForLabels(ctx context.Context, f func(key, value string) bool)\n\nForLabels invokes f with each label set on the context."
+    },
+    {
+      "front": "runtime/pprof.Label",
+      "back": "func Label(ctx context.Context, key string) (string, bool)\n\nLabel returns the value of the label with the given key on ctx, and a boolean indicating whether that label exists."
+    },
+    {
+      "front": "runtime/pprof.Labels",
+      "back": "func Labels(args ...string) LabelSet\n\nLabels takes an even number of strings representing key-value pairs and makes a LabelSet containing them."
+    },
+    {
+      "front": "runtime/pprof.Lookup",
+      "back": "func Lookup(name string) *Profile\n\nLookup returns the profile with the given name, or nil if no such profile exists."
+    },
+    {
+      "front": "runtime/pprof.NewProfile",
+      "back": "func NewProfile(name string) *Profile\n\nNewProfile creates a new profile with the given name."
+    },
+    {
+      "front": "runtime/pprof.Profiles",
+      "back": "func Profiles() []*Profile\n\nProfiles returns a slice of all the known profiles, sorted by name."
+    },
+    {
+      "front": "runtime/pprof.SetGoroutineLabels",
+      "back": "func SetGoroutineLabels(ctx context.Context)\n\nSetGoroutineLabels sets the current goroutine's labels to match ctx."
+    },
+    {
+      "front": "runtime/pprof.StartCPUProfile",
+      "back": "func StartCPUProfile(w io.Writer) error\n\nStartCPUProfile enables CPU profiling for the current process."
+    },
+    {
+      "front": "runtime/pprof.StopCPUProfile",
+      "back": "func StopCPUProfile()\n\nStopCPUProfile stops the current CPU profile, if any."
+    },
+    {
+      "front": "runtime/pprof.WithLabels",
+      "back": "func WithLabels(ctx context.Context, labels LabelSet) context.Context\n\nWithLabels returns a new context.Context with the given labels added."
+    },
+    {
+      "front": "runtime/pprof.WriteHeapProfile",
+      "back": "func WriteHeapProfile(w io.Writer) error\n\nWriteHeapProfile is shorthand for Lookup(\"heap\").WriteTo(w, 0)."
+    },
+    {
+      "front": "runtime/trace.IsEnabled",
+      "back": "func IsEnabled() bool\n\nIsEnabled reports whether tracing is enabled."
+    },
+    {
+      "front": "runtime/trace.Log",
+      "back": "func Log(ctx context.Context, category, message string)\n\nLog emits a one-off event with the given category and message."
+    },
+    {
+      "front": "runtime/trace.Logf",
+      "back": "func Logf(ctx context.Context, category, format string, args ...any)\n\nLogf is like Log, but the value is formatted using the specified format spec."
+    },
+    {
+      "front": "runtime/trace.NewFlightRecorder",
+      "back": "func NewFlightRecorder(cfg FlightRecorderConfig) *FlightRecorder\n\nNewFlightRecorder creates a new flight recorder from the provided configuration."
+    },
+    {
+      "front": "runtime/trace.NewTask",
+      "back": "func NewTask(pctx context.Context, taskType string) (ctx context.Context, task *Task)\n\nNewTask creates a task instance with the type taskType and returns it along with a Context that carries the task."
+    },
+    {
+      "front": "runtime/trace.Start",
+      "back": "func Start(w io.Writer) error\n\nStart enables tracing for the current program."
+    },
+    {
+      "front": "runtime/trace.StartRegion",
+      "back": "func StartRegion(ctx context.Context, regionType string) *Region\n\nStartRegion starts a region and returns it."
+    },
+    {
+      "front": "runtime/trace.Stop",
+      "back": "func Stop()\n\nStop stops the current tracing, if any."
+    },
+    {
+      "front": "runtime/trace.WithRegion",
+      "back": "func WithRegion(ctx context.Context, regionType string, fn func())\n\nWithRegion starts a region associated with its calling goroutine, runs fn, and then ends the region."
     }
   ]
 }

@@ -17,6 +17,22 @@ var keys = map[ebiten.Key]app.Key{
 	ebiten.KeyEnter:       app.KeyEnter,
 	ebiten.KeyNumpadEnter: app.KeyEnter,
 	ebiten.KeyEscape:      app.KeyEscape,
+	ebiten.KeyBackspace:   app.KeyBackspace,
+}
+
+// Held keys repeat after repeatDelay ticks, then every repeatInterval ticks.
+const (
+	repeatDelay    = 18
+	repeatInterval = 4
+)
+
+// fires reports whether a key held for ticks ticks acts this tick: always on
+// the first tick, and at the repeat rate after the delay when it repeats.
+func fires(ticks int, repeats bool) bool {
+	if ticks == 1 {
+		return true
+	}
+	return repeats && ticks >= repeatDelay && (ticks-repeatDelay)%repeatInterval == 0
 }
 
 // keyFor maps a keyboard key to a game key. Keys the game does not use

@@ -1,9 +1,0 @@
-{
-  "title": "text/scanner",
-  "cards": [
-    {
-      "front": "text/scanner.TokenString",
-      "back": "func TokenString(tok rune) string\n\nTokenString returns a printable string for a token or Unicode character."
-    }
-  ]
-}

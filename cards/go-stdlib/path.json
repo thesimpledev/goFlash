@@ -32,6 +32,90 @@
     {
       "front": "path.Split",
       "back": "func Split(path string) (dir, file string)\n\nSplit splits path immediately following the final slash, separating it into a directory and file name component."
+    },
+    {
+      "front": "path/filepath.Abs",
+      "back": "func Abs(path string) (string, error)\n\nAbs returns an absolute representation of path."
+    },
+    {
+      "front": "path/filepath.Base",
+      "back": "func Base(path string) string\n\nBase returns the last element of path."
+    },
+    {
+      "front": "path/filepath.Clean",
+      "back": "func Clean(path string) string\n\nClean returns the shortest path name equivalent to path by purely lexical processing."
+    },
+    {
+      "front": "path/filepath.Dir",
+      "back": "func Dir(path string) string\n\nDir returns all but the last element of path, typically the path's directory."
+    },
+    {
+      "front": "path/filepath.EvalSymlinks",
+      "back": "func EvalSymlinks(path string) (string, error)\n\nEvalSymlinks returns the path name after the evaluation of any symbolic links."
+    },
+    {
+      "front": "path/filepath.Ext",
+      "back": "func Ext(path string) string\n\nExt returns the file name extension used by path."
+    },
+    {
+      "front": "path/filepath.FromSlash",
+      "back": "func FromSlash(path string) string\n\nFromSlash returns the result of replacing each slash ('/') character in path with a separator character."
+    },
+    {
+      "front": "path/filepath.Glob",
+      "back": "func Glob(pattern string) (matches []string, err error)\n\nGlob returns the names of all files matching pattern or nil if there is no matching file."
+    },
+    {
+      "front": "path/filepath.HasPrefix",
+      "back": "func HasPrefix(p, prefix string) bool\n\nHasPrefix exists for historical compatibility and should not be used."
+    },
+    {
+      "front": "path/filepath.IsAbs",
+      "back": "func IsAbs(path string) bool\n\nIsAbs reports whether the path is absolute."
+    },
+    {
+      "front": "path/filepath.IsLocal",
+      "back": "func IsLocal(path string) bool\n\nIsLocal reports whether path, using lexical analysis only, has all of these properties:"
+    },
+    {
+      "front": "path/filepath.Join",
+      "back": "func Join(elem ...string) string\n\nJoin joins any number of path elements into a single path, separating them with an OS specific Separator."
+    },
+    {
+      "front": "path/filepath.Localize",
+      "back": "func Localize(path string) (string, error)\n\nLocalize converts a slash-separated path into an operating system path."
+    },
+    {
+      "front": "path/filepath.Match",
+      "back": "func Match(pattern, name string) (matched bool, err error)\n\nMatch reports whether name matches the shell file name pattern."
+    },
+    {
+      "front": "path/filepath.Rel",
+      "back": "func Rel(basePath, targPath string) (string, error)\n\nRel returns a relative path that is lexically equivalent to targPath when joined to basePath with an intervening separator."
+    },
+    {
+      "front": "path/filepath.Split",
+      "back": "func Split(path string) (dir, file string)\n\nSplit splits path immediately following the final Separator, separating it into a directory and file name component."
+    },
+    {
+      "front": "path/filepath.SplitList",
+      "back": "func SplitList(path string) []string\n\nSplitList splits a list of paths joined by the OS-specific ListSeparator, usually found in PATH or GOPATH environment variables."
+    },
+    {
+      "front": "path/filepath.ToSlash",
+      "back": "func ToSlash(path string) string\n\nToSlash returns the result of replacing each separator character in path with a slash ('/') character."
+    },
+    {
+      "front": "path/filepath.VolumeName",
+      "back": "func VolumeName(path string) string\n\nVolumeName returns leading volume name."
+    },
+    {
+      "front": "path/filepath.Walk",
+      "back": "func Walk(root string, fn WalkFunc) error\n\nWalk walks the file tree rooted at root, calling fn for each file or directory in the tree, including root."
+    },
+    {
+      "front": "path/filepath.WalkDir",
+      "back": "func WalkDir(root string, fn fs.WalkDirFunc) error\n\nWalkDir walks the file tree rooted at root, calling fn for each file or directory in the tree, including root."
     }
   ]
 }

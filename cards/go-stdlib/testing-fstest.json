@@ -1,9 +1,0 @@
-{
-  "title": "testing/fstest",
-  "cards": [
-    {
-      "front": "testing/fstest.TestFS",
-      "back": "func TestFS(fsys fs.FS, expected ...string) error\n\nTestFS tests a file system implementation."
-    }
-  ]
-}

@@ -56,6 +56,82 @@
     {
       "front": "testing.Verbose",
       "back": "func Verbose() bool\n\nVerbose reports whether the -test.v flag is set."
+    },
+    {
+      "front": "testing/cryptotest.SetGlobalRandom",
+      "back": "func SetGlobalRandom(t *testing.T, seed uint64)\n\nSetGlobalRandom sets a global, deterministic cryptographic randomness source for the duration of test t."
+    },
+    {
+      "front": "testing/fstest.TestFS",
+      "back": "func TestFS(fsys fs.FS, expected ...string) error\n\nTestFS tests a file system implementation."
+    },
+    {
+      "front": "testing/iotest.DataErrReader",
+      "back": "func DataErrReader(r io.Reader) io.Reader\n\nDataErrReader changes the way errors are handled by a Reader."
+    },
+    {
+      "front": "testing/iotest.ErrReader",
+      "back": "func ErrReader(err error) io.Reader\n\nErrReader returns an io.Reader that returns 0, err from all Read calls."
+    },
+    {
+      "front": "testing/iotest.HalfReader",
+      "back": "func HalfReader(r io.Reader) io.Reader\n\nHalfReader returns a Reader that implements Read by reading half as many requested bytes from r."
+    },
+    {
+      "front": "testing/iotest.NewReadLogger",
+      "back": "func NewReadLogger(prefix string, r io.Reader) io.Reader\n\nNewReadLogger returns a reader that behaves like r except that it logs (using log.Printf) each read to standard error, printing the prefix and the hexadecimal data read."
+    },
+    {
+      "front": "testing/iotest.NewWriteLogger",
+      "back": "func NewWriteLogger(prefix string, w io.Writer) io.Writer\n\nNewWriteLogger returns a writer that behaves like w except that it logs (using log.Printf) each write to standard error, printing the prefix and the hexadecimal data written."
+    },
+    {
+      "front": "testing/iotest.OneByteReader",
+      "back": "func OneByteReader(r io.Reader) io.Reader\n\nOneByteReader returns a Reader that implements each non-empty Read by reading one byte from r."
+    },
+    {
+      "front": "testing/iotest.TestReader",
+      "back": "func TestReader(r io.Reader, content []byte) error\n\nTestReader tests that reading from r returns the expected file content."
+    },
+    {
+      "front": "testing/iotest.TimeoutReader",
+      "back": "func TimeoutReader(r io.Reader) io.Reader\n\nTimeoutReader returns ErrTimeout on the second read with no data."
+    },
+    {
+      "front": "testing/iotest.TruncateWriter",
+      "back": "func TruncateWriter(w io.Writer, n int64) io.Writer\n\nTruncateWriter returns a Writer that writes to w but stops silently after n bytes."
+    },
+    {
+      "front": "testing/quick.Check",
+      "back": "func Check(f any, config *Config) error\n\nCheck looks for an input to f, any function that returns bool, such that f returns false."
+    },
+    {
+      "front": "testing/quick.CheckEqual",
+      "back": "func CheckEqual(f, g any, config *Config) error\n\nCheckEqual looks for an input on which f and g return different results."
+    },
+    {
+      "front": "testing/quick.Value",
+      "back": "func Value(t reflect.Type, rand *rand.Rand) (value reflect.Value, ok bool)\n\nValue returns an arbitrary value of the given type."
+    },
+    {
+      "front": "testing/slogtest.Run",
+      "back": "func Run(t *testing.T, newHandler func(*testing.T) slog.Handler, result func(*testing.T) map[string]any)\n\nRun exercises a slog.Handler on the same test cases as TestHandler, but runs each case in a subtest."
+    },
+    {
+      "front": "testing/slogtest.TestHandler",
+      "back": "func TestHandler(h slog.Handler, results func() []map[string]any) error\n\nTestHandler tests a slog.Handler."
+    },
+    {
+      "front": "testing/synctest.Sleep",
+      "back": "func Sleep(d time.Duration)\n\nSleep blocks until the current bubble's clock has advanced by the duration of d and every goroutine within the current bubble, other than the current goroutine, is durably blocked."
+    },
+    {
+      "front": "testing/synctest.Test",
+      "back": "func Test(t *testing.T, f func(*testing.T))\n\nTest executes f in a new bubble."
+    },
+    {
+      "front": "testing/synctest.Wait",
+      "back": "func Wait()\n\nWait blocks until every goroutine within the current bubble, other than the current goroutine, is durably blocked."
     }
   ]
 }

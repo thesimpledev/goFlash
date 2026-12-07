@@ -20,6 +20,26 @@
     {
       "front": "mime.TypeByExtension",
       "back": "func TypeByExtension(ext string) string\n\nTypeByExtension returns the MIME type associated with the file extension ext."
+    },
+    {
+      "front": "mime/multipart.FileContentDisposition",
+      "back": "func FileContentDisposition(fieldname, filename string) string\n\nFileContentDisposition returns the value of a Content-Disposition header with the provided field name and file name."
+    },
+    {
+      "front": "mime/multipart.NewReader",
+      "back": "func NewReader(r io.Reader, boundary string) *Reader\n\nNewReader creates a new multipart Reader reading from r using the given MIME boundary."
+    },
+    {
+      "front": "mime/multipart.NewWriter",
+      "back": "func NewWriter(w io.Writer) *Writer\n\nNewWriter returns a new multipart Writer with a random boundary, writing to w."
+    },
+    {
+      "front": "mime/quotedprintable.NewReader",
+      "back": "func NewReader(r io.Reader) *Reader\n\nNewReader returns a quoted-printable reader, decoding from r."
+    },
+    {
+      "front": "mime/quotedprintable.NewWriter",
+      "back": "func NewWriter(w io.Writer) *Writer\n\nNewWriter returns a new Writer that writes to w."
     }
   ]
 }

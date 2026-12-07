@@ -268,6 +268,498 @@
     {
       "front": "math.Yn",
       "back": "func Yn(n int, x float64) float64\n\nYn returns the order-n Bessel function of the second kind."
+    },
+    {
+      "front": "math/big.Jacobi",
+      "back": "func Jacobi(x, y *Int) int\n\nJacobi returns the Jacobi symbol (x/y), either +1, -1, or 0."
+    },
+    {
+      "front": "math/big.NewFloat",
+      "back": "func NewFloat(x float64) *Float\n\nNewFloat allocates and returns a new Float set to x, with precision 53 and rounding mode ToNearestEven."
+    },
+    {
+      "front": "math/big.NewInt",
+      "back": "func NewInt(x int64) *Int\n\nNewInt allocates and returns a new Int set to x."
+    },
+    {
+      "front": "math/big.NewRat",
+      "back": "func NewRat(a, b int64) *Rat\n\nNewRat creates a new Rat with numerator a and denominator b."
+    },
+    {
+      "front": "math/big.ParseFloat",
+      "back": "func ParseFloat(s string, base int, prec uint, mode RoundingMode) (f *Float, b int, err error)\n\nParseFloat is like f.Parse(s, base) with f set to the given precision and rounding mode."
+    },
+    {
+      "front": "math/bits.Add",
+      "back": "func Add(x, y, carry uint) (sum, carryOut uint)\n\nAdd returns the sum with carry of x, y and carry: sum = x + y + carry."
+    },
+    {
+      "front": "math/bits.Add32",
+      "back": "func Add32(x, y, carry uint32) (sum, carryOut uint32)\n\nAdd32 returns the sum with carry of x, y and carry: sum = x + y + carry."
+    },
+    {
+      "front": "math/bits.Add64",
+      "back": "func Add64(x, y, carry uint64) (sum, carryOut uint64)\n\nAdd64 returns the sum with carry of x, y and carry: sum = x + y + carry."
+    },
+    {
+      "front": "math/bits.Div",
+      "back": "func Div(hi, lo, y uint) (quo, rem uint)\n\nDiv returns the quotient and remainder of (hi, lo) divided by y: quo = (hi, lo)/y, rem = (hi, lo)%y with the dividend bits' upper half in parameter hi and the lower half in parameter lo."
+    },
+    {
+      "front": "math/bits.Div32",
+      "back": "func Div32(hi, lo, y uint32) (quo, rem uint32)\n\nDiv32 returns the quotient and remainder of (hi, lo) divided by y: quo = (hi, lo)/y, rem = (hi, lo)%y with the dividend bits' upper half in parameter hi and the lower half in parameter lo."
+    },
+    {
+      "front": "math/bits.Div64",
+      "back": "func Div64(hi, lo, y uint64) (quo, rem uint64)\n\nDiv64 returns the quotient and remainder of (hi, lo) divided by y: quo = (hi, lo)/y, rem = (hi, lo)%y with the dividend bits' upper half in parameter hi and the lower half in parameter lo."
+    },
+    {
+      "front": "math/bits.LeadingZeros",
+      "back": "func LeadingZeros(x uint) int\n\nLeadingZeros returns the number of leading zero bits in x; the result is UintSize for x == 0."
+    },
+    {
+      "front": "math/bits.LeadingZeros16",
+      "back": "func LeadingZeros16(x uint16) int\n\nLeadingZeros16 returns the number of leading zero bits in x; the result is 16 for x == 0."
+    },
+    {
+      "front": "math/bits.LeadingZeros32",
+      "back": "func LeadingZeros32(x uint32) int\n\nLeadingZeros32 returns the number of leading zero bits in x; the result is 32 for x == 0."
+    },
+    {
+      "front": "math/bits.LeadingZeros64",
+      "back": "func LeadingZeros64(x uint64) int\n\nLeadingZeros64 returns the number of leading zero bits in x; the result is 64 for x == 0."
+    },
+    {
+      "front": "math/bits.LeadingZeros8",
+      "back": "func LeadingZeros8(x uint8) int\n\nLeadingZeros8 returns the number of leading zero bits in x; the result is 8 for x == 0."
+    },
+    {
+      "front": "math/bits.Len",
+      "back": "func Len(x uint) int\n\nLen returns the minimum number of bits required to represent x; the result is 0 for x == 0."
+    },
+    {
+      "front": "math/bits.Len16",
+      "back": "func Len16(x uint16) (n int)\n\nLen16 returns the minimum number of bits required to represent x; the result is 0 for x == 0."
+    },
+    {
+      "front": "math/bits.Len32",
+      "back": "func Len32(x uint32) (n int)\n\nLen32 returns the minimum number of bits required to represent x; the result is 0 for x == 0."
+    },
+    {
+      "front": "math/bits.Len64",
+      "back": "func Len64(x uint64) (n int)\n\nLen64 returns the minimum number of bits required to represent x; the result is 0 for x == 0."
+    },
+    {
+      "front": "math/bits.Len8",
+      "back": "func Len8(x uint8) int\n\nLen8 returns the minimum number of bits required to represent x; the result is 0 for x == 0."
+    },
+    {
+      "front": "math/bits.Mul",
+      "back": "func Mul(x, y uint) (hi, lo uint)\n\nMul returns the full-width product of x and y: (hi, lo) = x * y with the product bits' upper half returned in hi and the lower half returned in lo."
+    },
+    {
+      "front": "math/bits.Mul32",
+      "back": "func Mul32(x, y uint32) (hi, lo uint32)\n\nMul32 returns the 64-bit product of x and y: (hi, lo) = x * y with the product bits' upper half returned in hi and the lower half returned in lo."
+    },
+    {
+      "front": "math/bits.Mul64",
+      "back": "func Mul64(x, y uint64) (hi, lo uint64)\n\nMul64 returns the 128-bit product of x and y: (hi, lo) = x * y with the product bits' upper half returned in hi and the lower half returned in lo."
+    },
+    {
+      "front": "math/bits.OnesCount",
+      "back": "func OnesCount(x uint) int\n\nOnesCount returns the number of one bits (\"population count\") in x."
+    },
+    {
+      "front": "math/bits.OnesCount16",
+      "back": "func OnesCount16(x uint16) int\n\nOnesCount16 returns the number of one bits (\"population count\") in x."
+    },
+    {
+      "front": "math/bits.OnesCount32",
+      "back": "func OnesCount32(x uint32) int\n\nOnesCount32 returns the number of one bits (\"population count\") in x."
+    },
+    {
+      "front": "math/bits.OnesCount64",
+      "back": "func OnesCount64(x uint64) int\n\nOnesCount64 returns the number of one bits (\"population count\") in x."
+    },
+    {
+      "front": "math/bits.OnesCount8",
+      "back": "func OnesCount8(x uint8) int\n\nOnesCount8 returns the number of one bits (\"population count\") in x."
+    },
+    {
+      "front": "math/bits.Rem",
+      "back": "func Rem(hi, lo, y uint) uint\n\nRem returns the remainder of (hi, lo) divided by y."
+    },
+    {
+      "front": "math/bits.Rem32",
+      "back": "func Rem32(hi, lo, y uint32) uint32\n\nRem32 returns the remainder of (hi, lo) divided by y."
+    },
+    {
+      "front": "math/bits.Rem64",
+      "back": "func Rem64(hi, lo, y uint64) uint64\n\nRem64 returns the remainder of (hi, lo) divided by y."
+    },
+    {
+      "front": "math/bits.Reverse",
+      "back": "func Reverse(x uint) uint\n\nReverse returns the value of x with its bits in reversed order."
+    },
+    {
+      "front": "math/bits.Reverse16",
+      "back": "func Reverse16(x uint16) uint16\n\nReverse16 returns the value of x with its bits in reversed order."
+    },
+    {
+      "front": "math/bits.Reverse32",
+      "back": "func Reverse32(x uint32) uint32\n\nReverse32 returns the value of x with its bits in reversed order."
+    },
+    {
+      "front": "math/bits.Reverse64",
+      "back": "func Reverse64(x uint64) uint64\n\nReverse64 returns the value of x with its bits in reversed order."
+    },
+    {
+      "front": "math/bits.Reverse8",
+      "back": "func Reverse8(x uint8) uint8\n\nReverse8 returns the value of x with its bits in reversed order."
+    },
+    {
+      "front": "math/bits.ReverseBytes",
+      "back": "func ReverseBytes(x uint) uint\n\nReverseBytes returns the value of x with its bytes in reversed order."
+    },
+    {
+      "front": "math/bits.ReverseBytes16",
+      "back": "func ReverseBytes16(x uint16) uint16\n\nReverseBytes16 returns the value of x with its bytes in reversed order."
+    },
+    {
+      "front": "math/bits.ReverseBytes32",
+      "back": "func ReverseBytes32(x uint32) uint32\n\nReverseBytes32 returns the value of x with its bytes in reversed order."
+    },
+    {
+      "front": "math/bits.ReverseBytes64",
+      "back": "func ReverseBytes64(x uint64) uint64\n\nReverseBytes64 returns the value of x with its bytes in reversed order."
+    },
+    {
+      "front": "math/bits.RotateLeft",
+      "back": "func RotateLeft(x uint, k int) uint\n\nRotateLeft returns the value of x rotated left by (k mod UintSize) bits."
+    },
+    {
+      "front": "math/bits.RotateLeft16",
+      "back": "func RotateLeft16(x uint16, k int) uint16\n\nRotateLeft16 returns the value of x rotated left by (k mod 16) bits."
+    },
+    {
+      "front": "math/bits.RotateLeft32",
+      "back": "func RotateLeft32(x uint32, k int) uint32\n\nRotateLeft32 returns the value of x rotated left by (k mod 32) bits."
+    },
+    {
+      "front": "math/bits.RotateLeft64",
+      "back": "func RotateLeft64(x uint64, k int) uint64\n\nRotateLeft64 returns the value of x rotated left by (k mod 64) bits."
+    },
+    {
+      "front": "math/bits.RotateLeft8",
+      "back": "func RotateLeft8(x uint8, k int) uint8\n\nRotateLeft8 returns the value of x rotated left by (k mod 8) bits."
+    },
+    {
+      "front": "math/bits.Sub",
+      "back": "func Sub(x, y, borrow uint) (diff, borrowOut uint)\n\nSub returns the difference of x, y and borrow: diff = x - y - borrow."
+    },
+    {
+      "front": "math/bits.Sub32",
+      "back": "func Sub32(x, y, borrow uint32) (diff, borrowOut uint32)\n\nSub32 returns the difference of x, y and borrow, diff = x - y - borrow."
+    },
+    {
+      "front": "math/bits.Sub64",
+      "back": "func Sub64(x, y, borrow uint64) (diff, borrowOut uint64)\n\nSub64 returns the difference of x, y and borrow: diff = x - y - borrow."
+    },
+    {
+      "front": "math/bits.TrailingZeros",
+      "back": "func TrailingZeros(x uint) int\n\nTrailingZeros returns the number of trailing zero bits in x; the result is UintSize for x == 0."
+    },
+    {
+      "front": "math/bits.TrailingZeros16",
+      "back": "func TrailingZeros16(x uint16) int\n\nTrailingZeros16 returns the number of trailing zero bits in x; the result is 16 for x == 0."
+    },
+    {
+      "front": "math/bits.TrailingZeros32",
+      "back": "func TrailingZeros32(x uint32) int\n\nTrailingZeros32 returns the number of trailing zero bits in x; the result is 32 for x == 0."
+    },
+    {
+      "front": "math/bits.TrailingZeros64",
+      "back": "func TrailingZeros64(x uint64) int\n\nTrailingZeros64 returns the number of trailing zero bits in x; the result is 64 for x == 0."
+    },
+    {
+      "front": "math/bits.TrailingZeros8",
+      "back": "func TrailingZeros8(x uint8) int\n\nTrailingZeros8 returns the number of trailing zero bits in x; the result is 8 for x == 0."
+    },
+    {
+      "front": "math/cmplx.Abs",
+      "back": "func Abs(x complex128) float64\n\nAbs returns the absolute value (also called the modulus) of x."
+    },
+    {
+      "front": "math/cmplx.Acos",
+      "back": "func Acos(x complex128) complex128\n\nAcos returns the inverse cosine of x."
+    },
+    {
+      "front": "math/cmplx.Acosh",
+      "back": "func Acosh(x complex128) complex128\n\nAcosh returns the inverse hyperbolic cosine of x."
+    },
+    {
+      "front": "math/cmplx.Asin",
+      "back": "func Asin(x complex128) complex128\n\nAsin returns the inverse sine of x."
+    },
+    {
+      "front": "math/cmplx.Asinh",
+      "back": "func Asinh(x complex128) complex128\n\nAsinh returns the inverse hyperbolic sine of x."
+    },
+    {
+      "front": "math/cmplx.Atan",
+      "back": "func Atan(x complex128) complex128\n\nAtan returns the inverse tangent of x."
+    },
+    {
+      "front": "math/cmplx.Atanh",
+      "back": "func Atanh(x complex128) complex128\n\nAtanh returns the inverse hyperbolic tangent of x."
+    },
+    {
+      "front": "math/cmplx.Conj",
+      "back": "func Conj(x complex128) complex128\n\nConj returns the complex conjugate of x."
+    },
+    {
+      "front": "math/cmplx.Cos",
+      "back": "func Cos(x complex128) complex128\n\nCos returns the cosine of x."
+    },
+    {
+      "front": "math/cmplx.Cosh",
+      "back": "func Cosh(x complex128) complex128\n\nCosh returns the hyperbolic cosine of x."
+    },
+    {
+      "front": "math/cmplx.Cot",
+      "back": "func Cot(x complex128) complex128\n\nCot returns the cotangent of x."
+    },
+    {
+      "front": "math/cmplx.Exp",
+      "back": "func Exp(x complex128) complex128\n\nExp returns e**x, the base-e exponential of x."
+    },
+    {
+      "front": "math/cmplx.Inf",
+      "back": "func Inf() complex128\n\nInf returns a complex infinity, complex(+Inf, +Inf)."
+    },
+    {
+      "front": "math/cmplx.IsInf",
+      "back": "func IsInf(x complex128) bool\n\nIsInf reports whether either real(x) or imag(x) is an infinity."
+    },
+    {
+      "front": "math/cmplx.IsNaN",
+      "back": "func IsNaN(x complex128) bool\n\nIsNaN reports whether either real(x) or imag(x) is NaN and neither is an infinity."
+    },
+    {
+      "front": "math/cmplx.Log",
+      "back": "func Log(x complex128) complex128\n\nLog returns the natural logarithm of x."
+    },
+    {
+      "front": "math/cmplx.Log10",
+      "back": "func Log10(x complex128) complex128\n\nLog10 returns the decimal logarithm of x."
+    },
+    {
+      "front": "math/cmplx.NaN",
+      "back": "func NaN() complex128\n\nNaN returns a complex “not-a-number” value."
+    },
+    {
+      "front": "math/cmplx.Phase",
+      "back": "func Phase(x complex128) float64\n\nPhase returns the phase (also called the argument) of x."
+    },
+    {
+      "front": "math/cmplx.Polar",
+      "back": "func Polar(x complex128) (r, θ float64)\n\nPolar returns the absolute value r and phase θ of x, such that x = r * e**θi."
+    },
+    {
+      "front": "math/cmplx.Pow",
+      "back": "func Pow(x, y complex128) complex128\n\nPow returns x**y, the base-x exponential of y."
+    },
+    {
+      "front": "math/cmplx.Rect",
+      "back": "func Rect(r, θ float64) complex128\n\nRect returns the complex number x with polar coordinates r, θ."
+    },
+    {
+      "front": "math/cmplx.Sin",
+      "back": "func Sin(x complex128) complex128\n\nSin returns the sine of x."
+    },
+    {
+      "front": "math/cmplx.Sinh",
+      "back": "func Sinh(x complex128) complex128\n\nSinh returns the hyperbolic sine of x."
+    },
+    {
+      "front": "math/cmplx.Sqrt",
+      "back": "func Sqrt(x complex128) complex128\n\nSqrt returns the square root of x."
+    },
+    {
+      "front": "math/cmplx.Tan",
+      "back": "func Tan(x complex128) complex128\n\nTan returns the tangent of x."
+    },
+    {
+      "front": "math/cmplx.Tanh",
+      "back": "func Tanh(x complex128) complex128\n\nTanh returns the hyperbolic tangent of x."
+    },
+    {
+      "front": "math/rand.ExpFloat64",
+      "back": "func ExpFloat64() float64\n\nExpFloat64 returns an exponentially distributed float64 in the range (0, +[math.MaxFloat64]] with an exponential distribution whose rate parameter (lambda) is 1 and whose mean is 1/lambda (1) from the default Source."
+    },
+    {
+      "front": "math/rand.Float32",
+      "back": "func Float32() float32\n\nFloat32 returns, as a float32, a pseudo-random number in the half-open interval [0.0,1.0) from the default Source."
+    },
+    {
+      "front": "math/rand.Float64",
+      "back": "func Float64() float64\n\nFloat64 returns, as a float64, a pseudo-random number in the half-open interval [0.0,1.0) from the default Source."
+    },
+    {
+      "front": "math/rand.Int",
+      "back": "func Int() int\n\nInt returns a non-negative pseudo-random int from the default Source."
+    },
+    {
+      "front": "math/rand.Int31",
+      "back": "func Int31() int32\n\nInt31 returns a non-negative pseudo-random 31-bit integer as an int32 from the default Source."
+    },
+    {
+      "front": "math/rand.Int31n",
+      "back": "func Int31n(n int32) int32\n\nInt31n returns, as an int32, a non-negative pseudo-random number in the half-open interval [0,n) from the default Source."
+    },
+    {
+      "front": "math/rand.Int63",
+      "back": "func Int63() int64\n\nInt63 returns a non-negative pseudo-random 63-bit integer as an int64 from the default Source."
+    },
+    {
+      "front": "math/rand.Int63n",
+      "back": "func Int63n(n int64) int64\n\nInt63n returns, as an int64, a non-negative pseudo-random number in the half-open interval [0,n) from the default Source."
+    },
+    {
+      "front": "math/rand.Intn",
+      "back": "func Intn(n int) int\n\nIntn returns, as an int, a non-negative pseudo-random number in the half-open interval [0,n) from the default Source."
+    },
+    {
+      "front": "math/rand.New",
+      "back": "func New(src Source) *Rand\n\nNew returns a new Rand that uses random values from src to generate other random values."
+    },
+    {
+      "front": "math/rand.NewSource",
+      "back": "func NewSource(seed int64) Source\n\nNewSource returns a new pseudo-random Source seeded with the given value."
+    },
+    {
+      "front": "math/rand.NewZipf",
+      "back": "func NewZipf(r *Rand, s float64, v float64, imax uint64) *Zipf\n\nNewZipf returns a Zipf variate generator."
+    },
+    {
+      "front": "math/rand.NormFloat64",
+      "back": "func NormFloat64() float64\n\nNormFloat64 returns a normally distributed float64 in the range [-math.MaxFloat64, +[math.MaxFloat64]] with standard normal distribution (mean = 0, stddev = 1) from the default Source."
+    },
+    {
+      "front": "math/rand.Perm",
+      "back": "func Perm(n int) []int\n\nPerm returns, as a slice of n ints, a pseudo-random permutation of the integers in the half-open interval [0,n) from the default Source."
+    },
+    {
+      "front": "math/rand.Read",
+      "back": "func Read(p []byte) (n int, err error)\n\nRead generates len(p) random bytes from the default Source and writes them into p."
+    },
+    {
+      "front": "math/rand.Seed",
+      "back": "func Seed(seed int64)\n\nSeed uses the provided seed value to initialize the default Source to a deterministic state."
+    },
+    {
+      "front": "math/rand.Shuffle",
+      "back": "func Shuffle(n int, swap func(i, j int))\n\nShuffle pseudo-randomizes the order of elements using the default Source."
+    },
+    {
+      "front": "math/rand.Uint32",
+      "back": "func Uint32() uint32\n\nUint32 returns a pseudo-random 32-bit value as a uint32 from the default Source."
+    },
+    {
+      "front": "math/rand.Uint64",
+      "back": "func Uint64() uint64\n\nUint64 returns a pseudo-random 64-bit value as a uint64 from the default Source."
+    },
+    {
+      "front": "math/rand/v2.ExpFloat64",
+      "back": "func ExpFloat64() float64\n\nExpFloat64 returns an exponentially distributed float64 in the range (0, +math.MaxFloat64] with an exponential distribution whose rate parameter (lambda) is 1 and whose mean is 1/lambda (1) from the default Source."
+    },
+    {
+      "front": "math/rand/v2.Float32",
+      "back": "func Float32() float32\n\nFloat32 returns, as a float32, a pseudo-random number in the half-open interval [0.0,1.0) from the default Source."
+    },
+    {
+      "front": "math/rand/v2.Float64",
+      "back": "func Float64() float64\n\nFloat64 returns, as a float64, a pseudo-random number in the half-open interval [0.0,1.0) from the default Source."
+    },
+    {
+      "front": "math/rand/v2.Int",
+      "back": "func Int() int\n\nInt returns a non-negative pseudo-random int from the default Source."
+    },
+    {
+      "front": "math/rand/v2.Int32",
+      "back": "func Int32() int32\n\nInt32 returns a non-negative pseudo-random 31-bit integer as an int32 from the default Source."
+    },
+    {
+      "front": "math/rand/v2.Int32N",
+      "back": "func Int32N(n int32) int32\n\nInt32N returns, as an int32, a pseudo-random number in the half-open interval [0,n) from the default Source."
+    },
+    {
+      "front": "math/rand/v2.Int64",
+      "back": "func Int64() int64\n\nInt64 returns a non-negative pseudo-random 63-bit integer as an int64 from the default Source."
+    },
+    {
+      "front": "math/rand/v2.Int64N",
+      "back": "func Int64N(n int64) int64\n\nInt64N returns, as an int64, a pseudo-random number in the half-open interval [0,n) from the default Source."
+    },
+    {
+      "front": "math/rand/v2.IntN",
+      "back": "func IntN(n int) int\n\nIntN returns, as an int, a pseudo-random number in the half-open interval [0,n) from the default Source."
+    },
+    {
+      "front": "math/rand/v2.N",
+      "back": "func N[Int intType](n Int) Int\n\nN returns a pseudo-random number in the half-open interval [0,n) from the default Source."
+    },
+    {
+      "front": "math/rand/v2.New",
+      "back": "func New(src Source) *Rand\n\nNew returns a new Rand that uses random values from src to generate other random values."
+    },
+    {
+      "front": "math/rand/v2.NewChaCha8",
+      "back": "func NewChaCha8(seed [32]byte) *ChaCha8\n\nNewChaCha8 returns a new ChaCha8 seeded with the given seed."
+    },
+    {
+      "front": "math/rand/v2.NewPCG",
+      "back": "func NewPCG(seed1, seed2 uint64) *PCG\n\nNewPCG returns a new PCG seeded with the given values."
+    },
+    {
+      "front": "math/rand/v2.NewZipf",
+      "back": "func NewZipf(r *Rand, s float64, v float64, imax uint64) *Zipf\n\nNewZipf returns a Zipf variate generator."
+    },
+    {
+      "front": "math/rand/v2.NormFloat64",
+      "back": "func NormFloat64() float64\n\nNormFloat64 returns a normally distributed float64 in the range [-math.MaxFloat64, +math.MaxFloat64] with standard normal distribution (mean = 0, stddev = 1) from the default Source."
+    },
+    {
+      "front": "math/rand/v2.Perm",
+      "back": "func Perm(n int) []int\n\nPerm returns, as a slice of n ints, a pseudo-random permutation of the integers in the half-open interval [0,n) from the default Source."
+    },
+    {
+      "front": "math/rand/v2.Shuffle",
+      "back": "func Shuffle(n int, swap func(i, j int))\n\nShuffle pseudo-randomizes the order of elements using the default Source."
+    },
+    {
+      "front": "math/rand/v2.Uint",
+      "back": "func Uint() uint\n\nUint returns a pseudo-random uint from the default Source."
+    },
+    {
+      "front": "math/rand/v2.Uint32",
+      "back": "func Uint32() uint32\n\nUint32 returns a pseudo-random 32-bit value as a uint32 from the default Source."
+    },
+    {
+      "front": "math/rand/v2.Uint32N",
+      "back": "func Uint32N(n uint32) uint32\n\nUint32N returns, as a uint32, a pseudo-random number in the half-open interval [0,n) from the default Source."
+    },
+    {
+      "front": "math/rand/v2.Uint64",
+      "back": "func Uint64() uint64\n\nUint64 returns a pseudo-random 64-bit value as a uint64 from the default Source."
+    },
+    {
+      "front": "math/rand/v2.Uint64N",
+      "back": "func Uint64N(n uint64) uint64\n\nUint64N returns, as a uint64, a pseudo-random number in the half-open interval [0,n) from the default Source."
+    },
+    {
+      "front": "math/rand/v2.UintN",
+      "back": "func UintN(n uint) uint\n\nUintN returns, as a uint, a pseudo-random number in the half-open interval [0,n) from the default Source."
     }
   ]
 }

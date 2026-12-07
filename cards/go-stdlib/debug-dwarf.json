@@ -1,9 +1,0 @@
-{
-  "title": "debug/dwarf",
-  "cards": [
-    {
-      "front": "debug/dwarf.New",
-      "back": "func New(abbrev, aranges, frame, info, line, pubnames, ranges, str []byte) (*Data, error)\n\nNew returns a new Data object initialized from the given parameters."
-    }
-  ]
-}

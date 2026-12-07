@@ -1,9 +1,0 @@
-{
-  "title": "net/http/cookiejar",
-  "cards": [
-    {
-      "front": "net/http/cookiejar.New",
-      "back": "func New(o *Options) (*Jar, error)\n\nNew returns a new cookie jar."
-    }
-  ]
-}

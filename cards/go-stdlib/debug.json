@@ -1,0 +1,105 @@
+{
+  "title": "debug",
+  "cards": [
+    {
+      "front": "debug/buildinfo.Read",
+      "back": "func Read(r io.ReaderAt) (*BuildInfo, error)\n\nRead returns build information embedded in a Go binary file accessed through the given ReaderAt."
+    },
+    {
+      "front": "debug/buildinfo.ReadFile",
+      "back": "func ReadFile(name string) (info *BuildInfo, err error)\n\nReadFile returns build information embedded in a Go binary file at the given path."
+    },
+    {
+      "front": "debug/dwarf.New",
+      "back": "func New(abbrev, aranges, frame, info, line, pubnames, ranges, str []byte) (*Data, error)\n\nNew returns a new Data object initialized from the given parameters."
+    },
+    {
+      "front": "debug/elf.NewFile",
+      "back": "func NewFile(r io.ReaderAt) (*File, error)\n\nNewFile creates a new File for accessing an ELF binary in an underlying reader."
+    },
+    {
+      "front": "debug/elf.Open",
+      "back": "func Open(name string) (*File, error)\n\nOpen opens the named file using os.Open and prepares it for use as an ELF binary."
+    },
+    {
+      "front": "debug/elf.R_INFO",
+      "back": "func R_INFO(sym, typ uint32) uint64\n\n(no doc comment)"
+    },
+    {
+      "front": "debug/elf.R_INFO32",
+      "back": "func R_INFO32(sym, typ uint32) uint32\n\n(no doc comment)"
+    },
+    {
+      "front": "debug/elf.R_SYM32",
+      "back": "func R_SYM32(info uint32) uint32\n\n(no doc comment)"
+    },
+    {
+      "front": "debug/elf.R_SYM64",
+      "back": "func R_SYM64(info uint64) uint32\n\n(no doc comment)"
+    },
+    {
+      "front": "debug/elf.R_TYPE32",
+      "back": "func R_TYPE32(info uint32) uint32\n\n(no doc comment)"
+    },
+    {
+      "front": "debug/elf.R_TYPE64",
+      "back": "func R_TYPE64(info uint64) uint32\n\n(no doc comment)"
+    },
+    {
+      "front": "debug/elf.ST_BIND",
+      "back": "func ST_BIND(info uint8) SymBind\n\n(no doc comment)"
+    },
+    {
+      "front": "debug/elf.ST_INFO",
+      "back": "func ST_INFO(bind SymBind, typ SymType) uint8\n\n(no doc comment)"
+    },
+    {
+      "front": "debug/elf.ST_TYPE",
+      "back": "func ST_TYPE(info uint8) SymType\n\n(no doc comment)"
+    },
+    {
+      "front": "debug/elf.ST_VISIBILITY",
+      "back": "func ST_VISIBILITY(other uint8) SymVis\n\n(no doc comment)"
+    },
+    {
+      "front": "debug/gosym.NewLineTable",
+      "back": "func NewLineTable(data []byte, text uint64) *LineTable\n\nNewLineTable returns a new PC/line table corresponding to the encoded data."
+    },
+    {
+      "front": "debug/gosym.NewTable",
+      "back": "func NewTable(symtab []byte, pcln *LineTable) (*Table, error)\n\nNewTable decodes the Go symbol table (the \".gosymtab\" section in ELF), returning an in-memory representation."
+    },
+    {
+      "front": "debug/macho.NewFatFile",
+      "back": "func NewFatFile(r io.ReaderAt) (*FatFile, error)\n\nNewFatFile creates a new FatFile for accessing all the Mach-O images in a universal binary."
+    },
+    {
+      "front": "debug/macho.NewFile",
+      "back": "func NewFile(r io.ReaderAt) (*File, error)\n\nNewFile creates a new File for accessing a Mach-O binary in an underlying reader."
+    },
+    {
+      "front": "debug/macho.Open",
+      "back": "func Open(name string) (*File, error)\n\nOpen opens the named file using os.Open and prepares it for use as a Mach-O binary."
+    },
+    {
+      "front": "debug/macho.OpenFat",
+      "back": "func OpenFat(name string) (*FatFile, error)\n\nOpenFat opens the named file using os.Open and prepares it for use as a Mach-O universal binary."
+    },
+    {
+      "front": "debug/pe.NewFile",
+      "back": "func NewFile(r io.ReaderAt) (*File, error)\n\nNewFile creates a new File for accessing a PE binary in an underlying reader."
+    },
+    {
+      "front": "debug/pe.Open",
+      "back": "func Open(name string) (*File, error)\n\nOpen opens the named file using os.Open and prepares it for use as a PE binary."
+    },
+    {
+      "front": "debug/plan9obj.NewFile",
+      "back": "func NewFile(r io.ReaderAt) (*File, error)\n\nNewFile creates a new File for accessing a Plan 9 binary in an underlying reader."
+    },
+    {
+      "front": "debug/plan9obj.Open",
+      "back": "func Open(name string) (*File, error)\n\nOpen opens the named file using os.Open and prepares it for use as a Plan 9 a.out binary."
+    }
+  ]
+}

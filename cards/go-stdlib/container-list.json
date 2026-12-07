@@ -1,9 +1,0 @@
-{
-  "title": "container/list",
-  "cards": [
-    {
-      "front": "container/list.New",
-      "back": "func New() *List\n\nNew returns an initialized list."
-    }
-  ]
-}

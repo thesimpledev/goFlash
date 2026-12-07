@@ -1,0 +1,41 @@
+{
+  "title": "archive",
+  "cards": [
+    {
+      "front": "archive/tar.FileInfoHeader",
+      "back": "func FileInfoHeader(fi fs.FileInfo, link string) (*Header, error)\n\nFileInfoHeader creates a partially-populated Header from fi."
+    },
+    {
+      "front": "archive/tar.NewReader",
+      "back": "func NewReader(r io.Reader) *Reader\n\nNewReader creates a new Reader reading from r."
+    },
+    {
+      "front": "archive/tar.NewWriter",
+      "back": "func NewWriter(w io.Writer) *Writer\n\nNewWriter creates a new Writer writing to w."
+    },
+    {
+      "front": "archive/zip.FileInfoHeader",
+      "back": "func FileInfoHeader(fi fs.FileInfo) (*FileHeader, error)\n\nFileInfoHeader creates a partially-populated FileHeader from an fs.FileInfo."
+    },
+    {
+      "front": "archive/zip.NewReader",
+      "back": "func NewReader(r io.ReaderAt, size int64) (*Reader, error)\n\nNewReader returns a new Reader reading from r, which is assumed to have the given size in bytes."
+    },
+    {
+      "front": "archive/zip.NewWriter",
+      "back": "func NewWriter(w io.Writer) *Writer\n\nNewWriter returns a new Writer writing a zip file to w."
+    },
+    {
+      "front": "archive/zip.OpenReader",
+      "back": "func OpenReader(name string) (*ReadCloser, error)\n\nOpenReader will open the Zip file specified by name and return a ReadCloser."
+    },
+    {
+      "front": "archive/zip.RegisterCompressor",
+      "back": "func RegisterCompressor(method uint16, comp Compressor)\n\nRegisterCompressor registers custom compressors for a specified method ID."
+    },
+    {
+      "front": "archive/zip.RegisterDecompressor",
+      "back": "func RegisterDecompressor(method uint16, dcomp Decompressor)\n\nRegisterDecompressor allows custom decompressors for a specified method ID."
+    }
+  ]
+}

@@ -252,6 +252,62 @@
     {
       "front": "os.WriteFile",
       "back": "func WriteFile(name string, data []byte, perm FileMode) error\n\nWriteFile writes data to the named file, creating it if necessary."
+    },
+    {
+      "front": "os/exec.Command",
+      "back": "func Command(name string, arg ...string) *Cmd\n\nCommand returns the Cmd struct to execute the named program with the given arguments."
+    },
+    {
+      "front": "os/exec.CommandContext",
+      "back": "func CommandContext(ctx context.Context, name string, arg ...string) *Cmd\n\nCommandContext is like Command but includes a context."
+    },
+    {
+      "front": "os/exec.LookPath",
+      "back": "func LookPath(file string) (string, error)\n\nLookPath searches for an executable named file in the current path, following the conventions of the host operating system."
+    },
+    {
+      "front": "os/signal.Ignore",
+      "back": "func Ignore(sig ...os.Signal)\n\nIgnore causes the provided signals to be ignored."
+    },
+    {
+      "front": "os/signal.Ignored",
+      "back": "func Ignored(sig os.Signal) bool\n\nIgnored reports whether sig is currently ignored."
+    },
+    {
+      "front": "os/signal.Notify",
+      "back": "func Notify(c chan<- os.Signal, sig ...os.Signal)\n\nNotify causes package signal to relay incoming signals to c."
+    },
+    {
+      "front": "os/signal.NotifyContext",
+      "back": "func NotifyContext(parent context.Context, signals ...os.Signal) (ctx context.Context, stop context.CancelFunc)\n\nNotifyContext returns a copy of the parent context that is marked done (its Done channel is closed) when one of the listed signals arrives, when the returned stop function is called, or when the parent context's Done channel is closed, whichever happens first."
+    },
+    {
+      "front": "os/signal.Reset",
+      "back": "func Reset(sig ...os.Signal)\n\nReset undoes the effect of any prior calls to Notify for the provided signals."
+    },
+    {
+      "front": "os/signal.Stop",
+      "back": "func Stop(c chan<- os.Signal)\n\nStop causes package signal to stop relaying incoming signals to c."
+    },
+    {
+      "front": "os/user.Current",
+      "back": "func Current() (*User, error)\n\nCurrent returns the current user."
+    },
+    {
+      "front": "os/user.Lookup",
+      "back": "func Lookup(username string) (*User, error)\n\nLookup looks up a user by username."
+    },
+    {
+      "front": "os/user.LookupGroup",
+      "back": "func LookupGroup(name string) (*Group, error)\n\nLookupGroup looks up a group by name."
+    },
+    {
+      "front": "os/user.LookupGroupId",
+      "back": "func LookupGroupId(gid string) (*Group, error)\n\nLookupGroupId looks up a group by groupid."
+    },
+    {
+      "front": "os/user.LookupId",
+      "back": "func LookupId(uid string) (*User, error)\n\nLookupId looks up a user by userid."
     }
   ]
 }

@@ -17,7 +17,8 @@ var keys = map[string]app.Key{
 	"right":  app.KeyRight,
 	"space":  app.KeySpace,
 	"enter":  app.KeyEnter,
-	"escape": app.KeyEscape,
+	"escape":    app.KeyEscape,
+	"backspace": app.KeyBackspace,
 }
 
 var screens = map[app.Screen]string{
@@ -47,6 +48,13 @@ func (d *Driver) Press(key string) {
 		panic("inprocess: unknown key " + key)
 	}
 	d.a.Press(k)
+}
+
+// Type types text.
+func (d *Driver) Type(text string) {
+	for _, r := range text {
+		d.a.Type(r)
+	}
 }
 
 // WaitSeconds lets the given number of seconds of ticks pass.

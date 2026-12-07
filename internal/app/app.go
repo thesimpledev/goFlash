@@ -6,6 +6,8 @@ package app
 import (
 	"io/fs"
 	"math/rand/v2"
+	"strings"
+	"unicode"
 
 	"github.com/thesimpledev/goFlash/internal/deck"
 	"github.com/thesimpledev/goFlash/internal/session"
@@ -26,6 +28,7 @@ const (
 	KeySpace
 	KeyEnter
 	KeyEscape
+	KeyBackspace
 )
 
 // Screen identifies what is on screen.
@@ -65,6 +68,7 @@ type View struct {
 	SecondsLeft int
 	Hint        string
 	Status      string
+	Filter      string
 }
 
 // App is the game state.
@@ -74,6 +78,7 @@ type App struct {
 	screen Screen
 	status string
 	quit   bool
+	filter string
 
 	entries []deck.Entry
 	pick    int
@@ -120,6 +125,53 @@ func (a *App) Press(k Key) {
 	}
 }
 
+// Type adds a typed character to the search filter on the picker and group
+// screens. Spaces are ignored because Space is a command key there.
+func (a *App) Type(r rune) {
+	if a.screen != ScreenPicker && a.screen != ScreenGroup {
+		return
+	}
+	if r == ' ' || !unicode.IsPrint(r) {
+		return
+	}
+	a.status = ""
+	a.filter += string(r)
+	a.pick, a.groupCursor = 0, 0
+}
+
+// editFilter handles the filter keys shared by the list screens. It reports
+// whether the key was used.
+func (a *App) editFilter(k Key) bool {
+	switch {
+	case k == KeyBackspace && a.filter != "":
+		runes := []rune(a.filter)
+		a.filter = string(runes[:len(runes)-1])
+	case k == KeyEscape && a.filter != "":
+		a.filter = ""
+	default:
+		return false
+	}
+	a.pick, a.groupCursor = 0, 0
+	return true
+}
+
+func (a *App) matches(label string) bool {
+	return strings.Contains(strings.ToLower(label), strings.ToLower(a.filter))
+}
+
+// Repeats reports whether holding key down on screen repeats it: list
+// movement and filter editing repeat, commands and study keys do not.
+func Repeats(screen Screen, key Key) bool {
+	switch screen {
+	case ScreenPicker, ScreenGroup:
+		return key == KeyUp || key == KeyDown || key == KeyBackspace
+	case ScreenMode:
+		return key == KeyUp || key == KeyDown || key == KeyLeft || key == KeyRight
+	default:
+		return false
+	}
+}
+
 // Tick advances time by one tick.
 func (a *App) Tick() {
 	if a.screen != ScreenStudy {
@@ -128,6 +180,9 @@ func (a *App) Tick() {
 	a.sess.Tick()
 	a.checkDone()
 }
+
+// Screen returns the current screen.
+func (a *App) Screen() Screen { return a.screen }
 
 // Quit reports whether the player asked to leave the game.
 func (a *App) Quit() bool { return a.quit }
@@ -149,6 +204,7 @@ func (a *App) View() View {
 	}
 	v.Screen = a.screen
 	v.Status = a.status
+	v.Filter = a.filter
 	return v
 }
 

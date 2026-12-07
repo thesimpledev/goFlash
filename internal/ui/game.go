@@ -46,6 +46,7 @@ type Game struct {
 	app     *app.App
 	source  *text.GoTextFaceSource
 	pressed []ebiten.Key
+	typed   []rune
 	width   int
 	height  int
 }
@@ -62,11 +63,20 @@ func New(a *app.App) (*Game, error) {
 	return &Game{app: a, source: source}, nil
 }
 
-// Update reads this frame's key presses and advances the game one tick.
+// Update reads this frame's typing and key presses, repeating held keys, and
+// advances the game one tick.
 func (g *Game) Update() error {
-	g.pressed = inpututil.AppendJustPressedKeys(g.pressed[:0])
+	g.typed = ebiten.AppendInputChars(g.typed[:0])
+	for _, r := range g.typed {
+		g.app.Type(r)
+	}
+	g.pressed = inpututil.AppendPressedKeys(g.pressed[:0])
 	for _, k := range g.pressed {
-		if key, ok := keyFor(k); ok {
+		key, ok := keyFor(k)
+		if !ok {
+			continue
+		}
+		if fires(inpututil.KeyPressDuration(k), app.Repeats(g.app.Screen(), key)) {
 			g.app.Press(key)
 		}
 	}
@@ -88,6 +98,9 @@ func (g *Game) Draw(screen *ebiten.Image) {
 	screen.Fill(colorBackground)
 	v := g.app.View()
 	g.drawText(screen, v.Title, titleSize, margin, margin, colorText)
+	if v.Filter != "" {
+		g.drawText(screen, "Search: "+v.Filter, rowSize, float64(g.width)/2, margin+6, colorRight)
+	}
 	switch v.Screen {
 	case app.ScreenPicker, app.ScreenGroup, app.ScreenMode:
 		g.drawList(screen, v)
@@ -124,7 +137,11 @@ func (g *Game) listRows() int {
 
 func (g *Game) drawList(dst *ebiten.Image, v app.View) {
 	if len(v.Items) == 0 && v.Screen == app.ScreenPicker {
-		g.drawText(dst, "No card files found in the cards folder.", rowSize, margin, listTop, colorDim)
+		msg := "No card files found in the cards folder."
+		if v.Filter != "" {
+			msg = "No card sets match the search."
+		}
+		g.drawText(dst, msg, rowSize, margin, listTop, colorDim)
 		return
 	}
 	rows := g.listRows()

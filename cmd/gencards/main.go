@@ -98,9 +98,12 @@ func writeMath(out string) error {
 	return writeJSON(filepath.Join(out, "math.json"), group{"Math", links})
 }
 
+// writeStdlib writes one set per top-level path element, so crypto and every
+// crypto/... package share one set. Card fronts keep the full import path.
 func writeStdlib(goroot, out string) error {
 	src := filepath.Join(goroot, "src")
-	var links []string
+	var tops []string
+	byTop := map[string][]card{}
 	err := filepath.WalkDir(src, func(dir string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
@@ -117,12 +120,23 @@ func writeStdlib(goroot, out string) error {
 		if err != nil || len(cards) == 0 {
 			return err
 		}
-		file := strings.ReplaceAll(importPath, "/", "-") + ".json"
-		links = append(links, "go-stdlib/"+file)
-		return writeJSON(filepath.Join(out, "go-stdlib", file), set{importPath, cards})
+		top, _, _ := strings.Cut(importPath, "/")
+		if _, seen := byTop[top]; !seen {
+			tops = append(tops, top)
+		}
+		byTop[top] = append(byTop[top], cards...)
+		return nil
 	})
 	if err != nil {
 		return err
+	}
+	links := make([]string, 0, len(tops))
+	for _, top := range tops {
+		file := top + ".json"
+		links = append(links, "go-stdlib/"+file)
+		if err := writeJSON(filepath.Join(out, "go-stdlib", file), set{top, byTop[top]}); err != nil {
+			return err
+		}
 	}
 	return writeJSON(filepath.Join(out, "go-stdlib.json"), group{"Go Standard Library", links})
 }

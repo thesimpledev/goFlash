@@ -72,6 +72,78 @@
     {
       "front": "image.RegisterFormat",
       "back": "func RegisterFormat(name, magic string, decode func(io.Reader) (Image, error), decodeConfig func(io.Reader) (Config, error))\n\nRegisterFormat registers an image format for use by Decode."
+    },
+    {
+      "front": "image/color.CMYKToRGB",
+      "back": "func CMYKToRGB(c, m, y, k uint8) (uint8, uint8, uint8)\n\nCMYKToRGB converts a CMYK quadruple to an RGB triple."
+    },
+    {
+      "front": "image/color.ModelFunc",
+      "back": "func ModelFunc(f func(Color) Color) Model\n\nModelFunc returns a Model that invokes f to implement the conversion."
+    },
+    {
+      "front": "image/color.RGBToCMYK",
+      "back": "func RGBToCMYK(r, g, b uint8) (uint8, uint8, uint8, uint8)\n\nRGBToCMYK converts an RGB triple to a CMYK quadruple."
+    },
+    {
+      "front": "image/color.RGBToYCbCr",
+      "back": "func RGBToYCbCr(r, g, b uint8) (uint8, uint8, uint8)\n\nRGBToYCbCr converts an RGB triple to a Y'CbCr triple."
+    },
+    {
+      "front": "image/color.YCbCrToRGB",
+      "back": "func YCbCrToRGB(y, cb, cr uint8) (uint8, uint8, uint8)\n\nYCbCrToRGB converts a Y'CbCr triple to an RGB triple."
+    },
+    {
+      "front": "image/draw.Draw",
+      "back": "func Draw(dst Image, r image.Rectangle, src image.Image, sp image.Point, op Op)\n\nDraw calls DrawMask with a nil mask."
+    },
+    {
+      "front": "image/draw.DrawMask",
+      "back": "func DrawMask(dst Image, r image.Rectangle, src image.Image, sp image.Point, mask image.Image, mp image.Point, op Op)\n\nDrawMask aligns r.Min in dst with sp in src and mp in mask and then replaces the rectangle r in dst with the result of a Porter-Duff composition."
+    },
+    {
+      "front": "image/gif.Decode",
+      "back": "func Decode(r io.Reader) (image.Image, error)\n\nDecode reads a GIF image from r and returns the first embedded image as an image.Image."
+    },
+    {
+      "front": "image/gif.DecodeAll",
+      "back": "func DecodeAll(r io.Reader) (*GIF, error)\n\nDecodeAll reads a GIF image from r and returns the sequential frames and timing information."
+    },
+    {
+      "front": "image/gif.DecodeConfig",
+      "back": "func DecodeConfig(r io.Reader) (image.Config, error)\n\nDecodeConfig returns the global color model and dimensions of a GIF image without decoding the entire image."
+    },
+    {
+      "front": "image/gif.Encode",
+      "back": "func Encode(w io.Writer, m image.Image, o *Options) error\n\nEncode writes the Image m to w in GIF format."
+    },
+    {
+      "front": "image/gif.EncodeAll",
+      "back": "func EncodeAll(w io.Writer, g *GIF) error\n\nEncodeAll writes the images in g to w in GIF format with the given loop count and delay between frames."
+    },
+    {
+      "front": "image/jpeg.Decode",
+      "back": "func Decode(r io.Reader) (image.Image, error)\n\nDecode reads a JPEG image from r and returns it as an image.Image."
+    },
+    {
+      "front": "image/jpeg.DecodeConfig",
+      "back": "func DecodeConfig(r io.Reader) (image.Config, error)\n\nDecodeConfig returns the color model and dimensions of a JPEG image without decoding the entire image."
+    },
+    {
+      "front": "image/jpeg.Encode",
+      "back": "func Encode(w io.Writer, m image.Image, o *Options) error\n\nEncode writes the Image m to w in JPEG 4:2:0 baseline format with the given options."
+    },
+    {
+      "front": "image/png.Decode",
+      "back": "func Decode(r io.Reader) (image.Image, error)\n\nDecode reads a PNG image from r and returns it as an image.Image."
+    },
+    {
+      "front": "image/png.DecodeConfig",
+      "back": "func DecodeConfig(r io.Reader) (image.Config, error)\n\nDecodeConfig returns the color model and dimensions of a PNG image without decoding the entire image."
+    },
+    {
+      "front": "image/png.Encode",
+      "back": "func Encode(w io.Writer, m image.Image) error\n\nEncode writes the Image m to w in PNG format."
     }
   ]
 }

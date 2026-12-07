@@ -228,6 +228,37 @@ func TestFinishingEarlyShowsTheScoreSoFar(t *testing.T) {
 	})
 }
 
+func TestSearchingThePickerNarrowsTheChoices(t *testing.T) {
+	scenario(t, func(t *testing.T, learner *dsl.Learner) {
+		learner.OpensGameWith(mathLibrary(t)).
+			SearchesFor("cap").
+			SeesChoices("Capitals").
+			ErasesLetters(3).
+			SeesChoices("Capitals", "Math").
+			SearchesFor("MATH").
+			Picks("Math").
+			IsOn("group", "Math")
+	})
+}
+
+func TestSearchingAGroupAndTickingAcrossSearches(t *testing.T) {
+	scenario(t, func(t *testing.T, learner *dsl.Learner) {
+		learner.OpensGameWith(mathLibrary(t)).
+			Picks("Math").
+			SearchesFor("add").
+			SeesChoices("All matching", "Addition").
+			Ticks("Addition").
+			GoesBack().
+			SeesChoices("All", "Addition", "Subtraction").
+			SearchesFor("sub").
+			Ticks("Subtraction").
+			StartsTicked().
+			IsOn("mode", "Math").
+			StudiesInOrder().
+			IsStudyingCards(4)
+	})
+}
+
 func TestEscapeWalksBackThroughTheScreens(t *testing.T) {
 	scenario(t, func(t *testing.T, learner *dsl.Learner) {
 		learner.OpensGameWith(mathLibrary(t)).

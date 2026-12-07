@@ -1,0 +1,81 @@
+{
+  "title": "text",
+  "cards": [
+    {
+      "front": "text/scanner.TokenString",
+      "back": "func TokenString(tok rune) string\n\nTokenString returns a printable string for a token or Unicode character."
+    },
+    {
+      "front": "text/tabwriter.NewWriter",
+      "back": "func NewWriter(output io.Writer, minwidth, tabwidth, padding int, padchar byte, flags uint) *Writer\n\nNewWriter allocates and initializes a new Writer."
+    },
+    {
+      "front": "text/template.HTMLEscape",
+      "back": "func HTMLEscape(w io.Writer, b []byte)\n\nHTMLEscape writes to w the escaped HTML equivalent of the plain text data b."
+    },
+    {
+      "front": "text/template.HTMLEscapeString",
+      "back": "func HTMLEscapeString(s string) string\n\nHTMLEscapeString returns the escaped HTML equivalent of the plain text data s."
+    },
+    {
+      "front": "text/template.HTMLEscaper",
+      "back": "func HTMLEscaper(args ...any) string\n\nHTMLEscaper returns the escaped HTML equivalent of the textual representation of its arguments."
+    },
+    {
+      "front": "text/template.IsTrue",
+      "back": "func IsTrue(val any) (truth, ok bool)\n\nIsTrue reports whether the value is 'true', in the sense of not the zero of its type, and whether the value has a meaningful truth value."
+    },
+    {
+      "front": "text/template.JSEscape",
+      "back": "func JSEscape(w io.Writer, b []byte)\n\nJSEscape writes to w the escaped JavaScript equivalent of the plain text data b."
+    },
+    {
+      "front": "text/template.JSEscapeString",
+      "back": "func JSEscapeString(s string) string\n\nJSEscapeString returns the escaped JavaScript equivalent of the plain text data s."
+    },
+    {
+      "front": "text/template.JSEscaper",
+      "back": "func JSEscaper(args ...any) string\n\nJSEscaper returns the escaped JavaScript equivalent of the textual representation of its arguments."
+    },
+    {
+      "front": "text/template.Must",
+      "back": "func Must(t *Template, err error) *Template\n\nMust is a helper that wraps a call to a function returning (*Template, error) and panics if the error is non-nil."
+    },
+    {
+      "front": "text/template.New",
+      "back": "func New(name string) *Template\n\nNew allocates a new, undefined template with the given name."
+    },
+    {
+      "front": "text/template.ParseFS",
+      "back": "func ParseFS(fsys fs.FS, patterns ...string) (*Template, error)\n\nParseFS is like Template.ParseFiles or Template.ParseGlob but reads from the file system fsys instead of the host operating system's file system."
+    },
+    {
+      "front": "text/template.ParseFiles",
+      "back": "func ParseFiles(filenames ...string) (*Template, error)\n\nParseFiles creates a new Template and parses the template definitions from the named files."
+    },
+    {
+      "front": "text/template.ParseGlob",
+      "back": "func ParseGlob(pattern string) (*Template, error)\n\nParseGlob creates a new Template and parses the template definitions from the files identified by the pattern."
+    },
+    {
+      "front": "text/template.URLQueryEscaper",
+      "back": "func URLQueryEscaper(args ...any) string\n\nURLQueryEscaper returns the escaped value of the textual representation of its arguments in a form suitable for embedding in a URL query."
+    },
+    {
+      "front": "text/template/parse.IsEmptyTree",
+      "back": "func IsEmptyTree(n Node) bool\n\nIsEmptyTree reports whether this tree (node) is empty of everything but space or comments."
+    },
+    {
+      "front": "text/template/parse.New",
+      "back": "func New(name string, funcs ...map[string]any) *Tree\n\nNew allocates a new parse tree with the given name."
+    },
+    {
+      "front": "text/template/parse.NewIdentifier",
+      "back": "func NewIdentifier(ident string) *IdentifierNode\n\nNewIdentifier returns a new IdentifierNode with the given identifier name."
+    },
+    {
+      "front": "text/template/parse.Parse",
+      "back": "func Parse(name, text, leftDelim, rightDelim string, funcs ...map[string]any) (map[string]*Tree, error)\n\nParse returns a map from template name to Tree, created by parsing the templates described in the argument string."
+    }
+  ]
+}

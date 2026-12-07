@@ -9,20 +9,33 @@ import (
 func (a *App) showGroup(group deck.Group) {
 	a.group = group
 	a.inGroup = true
+	a.filter = ""
 	a.groupCursor = 0
 	a.checked = make([]bool, len(group.Members))
 	a.screen = ScreenGroup
 }
 
-// rows is the number of group rows: All followed by each member.
-func (a *App) groupRows() int { return len(a.group.Members) + 1 }
+// groupMatches returns the indexes of the members matching the filter.
+func (a *App) groupMatches() []int {
+	out := make([]int, 0, len(a.group.Members))
+	for i, m := range a.group.Members {
+		if a.matches(m.Title) {
+			out = append(out, i)
+		}
+	}
+	return out
+}
 
 func (a *App) pressGroup(k Key) {
+	if a.editFilter(k) {
+		return
+	}
+	rows := len(a.groupMatches()) + 1
 	switch k {
 	case KeyUp:
-		a.groupCursor = wrap(a.groupCursor-1, a.groupRows())
+		a.groupCursor = wrap(a.groupCursor-1, rows)
 	case KeyDown:
-		a.groupCursor = wrap(a.groupCursor+1, a.groupRows())
+		a.groupCursor = wrap(a.groupCursor+1, rows)
 	case KeySpace:
 		a.toggleGroupRow()
 	case KeyEnter:
@@ -32,26 +45,32 @@ func (a *App) pressGroup(k Key) {
 	}
 }
 
+// toggleGroupRow ticks or clears the member under the cursor. On the All
+// row it ticks every matching member, or clears them all if they are ticked.
 func (a *App) toggleGroupRow() {
+	matches := a.groupMatches()
 	if a.groupCursor > 0 {
-		a.checked[a.groupCursor-1] = !a.checked[a.groupCursor-1]
+		i := matches[a.groupCursor-1]
+		a.checked[i] = !a.checked[i]
 		return
 	}
-	all := !a.allChecked()
-	for i := range a.checked {
+	all := !a.allChecked(matches)
+	for _, i := range matches {
 		a.checked[i] = all
 	}
 }
 
-func (a *App) allChecked() bool {
-	for _, c := range a.checked {
-		if !c {
+func (a *App) allChecked(members []int) bool {
+	for _, i := range members {
+		if !a.checked[i] {
 			return false
 		}
 	}
-	return true
+	return len(members) > 0
 }
 
+// startGroupSelection studies every ticked member, whether or not it matches
+// the filter. With nothing ticked it studies the row under the cursor.
 func (a *App) startGroupSelection() {
 	var paths []string
 	for i, m := range a.group.Members {
@@ -59,21 +78,24 @@ func (a *App) startGroupSelection() {
 			paths = append(paths, m.Path)
 		}
 	}
+	matches := a.groupMatches()
 	switch {
 	case len(paths) > 0:
 		a.showMode(paths, a.selectionTitle(paths))
+	case len(matches) == 0:
+		a.status = "No card sets match the search."
 	case a.groupCursor == 0:
-		a.showMode(a.memberPaths(), a.group.Title)
+		a.showMode(a.memberPaths(matches), a.selectionTitle(a.memberPaths(matches)))
 	default:
-		m := a.group.Members[a.groupCursor-1]
+		m := a.group.Members[matches[a.groupCursor-1]]
 		a.showMode([]string{m.Path}, m.Title)
 	}
 }
 
-func (a *App) memberPaths() []string {
-	paths := make([]string, 0, len(a.group.Members))
-	for _, m := range a.group.Members {
-		paths = append(paths, m.Path)
+func (a *App) memberPaths(members []int) []string {
+	paths := make([]string, 0, len(members))
+	for _, i := range members {
+		paths = append(paths, a.group.Members[i].Path)
 	}
 	return paths
 }
@@ -93,15 +115,20 @@ func (a *App) selectionTitle(paths []string) string {
 }
 
 func (a *App) groupView() View {
-	items := make([]Item, 0, a.groupRows())
-	items = append(items, Item{Label: "All", Checked: a.allChecked()})
-	for i, m := range a.group.Members {
-		items = append(items, Item{Label: m.Title, Checked: a.checked[i]})
+	matches := a.groupMatches()
+	all := "All"
+	if a.filter != "" {
+		all = "All matching"
+	}
+	items := make([]Item, 0, len(matches)+1)
+	items = append(items, Item{Label: all, Checked: a.allChecked(matches)})
+	for _, i := range matches {
+		items = append(items, Item{Label: a.group.Members[i].Title, Checked: a.checked[i]})
 	}
 	return View{
 		Title:  a.group.Title,
 		Items:  items,
 		Cursor: a.groupCursor,
-		Hint:   "Up/Down move   Space toggle   Enter start   Esc back",
+		Hint:   "Type to search   Up/Down move   Space tick   Enter start   Esc back",
 	}
 }

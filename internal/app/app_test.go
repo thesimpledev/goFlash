@@ -463,6 +463,190 @@ func TestWindowKeepsCursorVisible(t *testing.T) {
 	}
 }
 
+func typeText(a *app.App, s string) {
+	for _, r := range s {
+		a.Type(r)
+	}
+}
+
+func TestPickerTypingFiltersCaseInsensitively(t *testing.T) {
+	a := newApp(t, testFS())
+	press(a, app.KeyDown)
+
+	typeText(a, "MA")
+
+	v := a.View()
+	if got := strings.Join(labels(v), ","); got != "Math" {
+		t.Errorf("items = %s, want Math", got)
+	}
+	if v.Filter != "MA" || v.Cursor != 0 {
+		t.Errorf("filter %q cursor %d, want MA and 0", v.Filter, v.Cursor)
+	}
+	press(a, app.KeyEnter)
+	if a.View().Screen != app.ScreenGroup {
+		t.Errorf("screen = %v, want group for Math", a.View().Screen)
+	}
+}
+
+func TestPickerBackspaceRemovesLastCharacter(t *testing.T) {
+	a := newApp(t, testFS())
+	typeText(a, "add")
+	press(a, app.KeyBackspace, app.KeyBackspace)
+	if v := a.View(); v.Filter != "a" || len(v.Items) != 2 {
+		t.Errorf("filter %q items %v, want a with Addition and Math", v.Filter, labels(v))
+	}
+	press(a, app.KeyBackspace, app.KeyBackspace)
+	if a.View().Filter != "" {
+		t.Error("backspace on empty filter should do nothing")
+	}
+}
+
+func TestPickerEscapeClearsFilterBeforeQuitting(t *testing.T) {
+	a := newApp(t, testFS())
+	typeText(a, "math")
+	press(a, app.KeyEscape)
+	if a.Quit() || a.View().Filter != "" || len(a.View().Items) != 3 {
+		t.Fatalf("first escape should clear the filter, view %+v quit %v", a.View(), a.Quit())
+	}
+	press(a, app.KeyEscape)
+	if !a.Quit() {
+		t.Error("second escape should quit")
+	}
+}
+
+func TestPickerNoMatchesShowsStatusOnEnter(t *testing.T) {
+	a := newApp(t, testFS())
+	typeText(a, "zzz")
+	press(a, app.KeyEnter)
+	if v := a.View(); len(v.Items) != 0 || v.Status == "" || v.Screen != app.ScreenPicker {
+		t.Errorf("view = %+v, want no items and a status", v)
+	}
+	press(a, app.KeyDown, app.KeyUp)
+}
+
+func TestTypedSpaceIsNotPartOfFilter(t *testing.T) {
+	a := newApp(t, testFS())
+	a.Type(' ')
+	if a.View().Filter != "" {
+		t.Errorf("filter = %q, want empty", a.View().Filter)
+	}
+}
+
+func TestTypingOutsideListsIsIgnored(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Addition")
+	typeText(a, "abc")
+	press(a, app.KeyEnter)
+	typeText(a, "abc")
+	if v := a.View(); v.Filter != "" || v.Card != "1 + 1" {
+		t.Errorf("view = %+v, want no filter and unchanged card", v)
+	}
+}
+
+func TestPickerFilterResetsWhenReturning(t *testing.T) {
+	a := newApp(t, testFS())
+	typeText(a, "add")
+	press(a, app.KeyEnter, app.KeyEscape)
+	if v := a.View(); v.Filter != "" || len(v.Items) != 3 {
+		t.Errorf("view = %+v, want unfiltered picker", v)
+	}
+}
+
+func TestGroupTypingFiltersMembersAndAllMeansMatching(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Math")
+
+	typeText(a, "mul")
+
+	v := a.View()
+	if got := strings.Join(labels(v), ","); got != "All matching,Multiplication" {
+		t.Fatalf("items = %s", got)
+	}
+	press(a, app.KeyEnter)
+	if v = a.View(); v.Screen != app.ScreenMode || v.Title != "Multiplication" {
+		t.Errorf("view = %+v, want mode for Multiplication", v)
+	}
+}
+
+func TestGroupTicksSurviveFilterChanges(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Math")
+	typeText(a, "sub")
+	press(a, app.KeyDown, app.KeySpace)
+	press(a, app.KeyEscape) // clears the filter
+	if v := a.View(); v.Screen != app.ScreenGroup || !v.Items[1].Checked || v.Items[2].Checked {
+		t.Fatalf("view = %+v, want Subtraction still ticked", v)
+	}
+	typeText(a, "mul")
+	press(a, app.KeyDown, app.KeySpace, app.KeyEnter)
+	if v := a.View(); v.Title != "Math" {
+		t.Errorf("title = %q, want Math (both sets ticked)", v.Title)
+	}
+	press(a, app.KeyEnter)
+	if a.View().Total != 3 {
+		t.Errorf("total = %d, want 3", a.View().Total)
+	}
+}
+
+func TestGroupToggleAllMatchingTicksOnlyVisibleSets(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Math")
+	typeText(a, "sub")
+	press(a, app.KeySpace)
+	press(a, app.KeyEscape)
+	v := a.View()
+	if !v.Items[1].Checked || v.Items[2].Checked || v.Items[0].Checked {
+		t.Errorf("items = %+v, want only Subtraction ticked", v.Items)
+	}
+}
+
+func TestGroupNoMatchesShowsStatusOnEnter(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Math")
+	typeText(a, "zzz")
+	press(a, app.KeySpace, app.KeyEnter)
+	if v := a.View(); v.Screen != app.ScreenGroup || v.Status == "" {
+		t.Errorf("view = %+v, want group with status", v)
+	}
+}
+
+func TestScreenMatchesView(t *testing.T) {
+	a := newApp(t, testFS())
+	selectInPicker(t, a, "Addition")
+	if a.Screen() != app.ScreenMode || a.Screen() != a.View().Screen {
+		t.Errorf("Screen() = %v, view %v, want mode", a.Screen(), a.View().Screen)
+	}
+}
+
+func TestRepeatsWhenHeld(t *testing.T) {
+	tests := []struct {
+		screen app.Screen
+		key    app.Key
+		want   bool
+	}{
+		{app.ScreenPicker, app.KeyUp, true},
+		{app.ScreenPicker, app.KeyDown, true},
+		{app.ScreenPicker, app.KeyBackspace, true},
+		{app.ScreenPicker, app.KeyEnter, false},
+		{app.ScreenPicker, app.KeyLeft, false},
+		{app.ScreenGroup, app.KeyDown, true},
+		{app.ScreenGroup, app.KeySpace, false},
+		{app.ScreenMode, app.KeyUp, true},
+		{app.ScreenMode, app.KeyLeft, true},
+		{app.ScreenMode, app.KeyRight, true},
+		{app.ScreenStudy, app.KeyUp, false},
+		{app.ScreenStudy, app.KeyDown, false},
+		{app.ScreenStudy, app.KeySpace, false},
+		{app.ScreenStudy, app.KeyRight, false},
+		{app.ScreenScore, app.KeyEnter, false},
+	}
+	for _, tt := range tests {
+		if got := app.Repeats(tt.screen, tt.key); got != tt.want {
+			t.Errorf("Repeats(%v, %v) = %v, want %v", tt.screen, tt.key, got, tt.want)
+		}
+	}
+}
+
 func TestPickerHintAndStudyHintArePresent(t *testing.T) {
 	a := newApp(t, testFS())
 	if a.View().Hint == "" {

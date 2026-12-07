@@ -1,0 +1,37 @@
+{
+  "title": "database",
+  "cards": [
+    {
+      "front": "database/sql.ConvertAssign",
+      "back": "func ConvertAssign(scanCtx driver.ScanContext, dest any, src driver.Value) error\n\nConvertAssign copies the value in src to the value pointed at by dest."
+    },
+    {
+      "front": "database/sql.Drivers",
+      "back": "func Drivers() []string\n\nDrivers returns a sorted list of the names of the registered drivers."
+    },
+    {
+      "front": "database/sql.Named",
+      "back": "func Named(name string, value any) NamedArg\n\nNamed provides a more concise way to create NamedArg values."
+    },
+    {
+      "front": "database/sql.Open",
+      "back": "func Open(driverName, dataSourceName string) (*DB, error)\n\nOpen opens a database specified by its database driver name and a driver-specific data source name, usually consisting of at least a database name and connection information."
+    },
+    {
+      "front": "database/sql.OpenDB",
+      "back": "func OpenDB(c driver.Connector) *DB\n\nOpenDB opens a database using a driver.Connector, allowing drivers to bypass a string based data source name."
+    },
+    {
+      "front": "database/sql.Register",
+      "back": "func Register(name string, driver driver.Driver)\n\nRegister makes a database driver available by the provided name."
+    },
+    {
+      "front": "database/sql/driver.IsScanValue",
+      "back": "func IsScanValue(v any) bool\n\nIsScanValue is equivalent to IsValue."
+    },
+    {
+      "front": "database/sql/driver.IsValue",
+      "back": "func IsValue(v any) bool\n\nIsValue reports whether v is a valid Value parameter type."
+    }
+  ]
+}

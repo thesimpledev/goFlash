@@ -22,6 +22,7 @@ type Item struct {
 type Driver interface {
 	Start(cardsDir string)
 	Press(key string)
+	Type(text string)
 	WaitSeconds(seconds int)
 	Screen() string
 	Title() string
@@ -173,6 +174,20 @@ func (l *Learner) Ticks(labels ...string) *Learner {
 	for _, label := range labels {
 		l.HighlightsChoice(label)
 		l.d.Press("space")
+	}
+	return l
+}
+
+// SearchesFor types text into the list search.
+func (l *Learner) SearchesFor(text string) *Learner {
+	l.d.Type(text)
+	return l
+}
+
+// ErasesLetters presses backspace n times.
+func (l *Learner) ErasesLetters(n int) *Learner {
+	for range n {
+		l.d.Press("backspace")
 	}
 	return l
 }

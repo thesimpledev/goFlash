@@ -1,9 +1,0 @@
-{
-  "title": "runtime/cgo",
-  "cards": [
-    {
-      "front": "runtime/cgo.NewHandle",
-      "back": "func NewHandle(v any) Handle\n\nNewHandle returns a handle for a given value."
-    }
-  ]
-}

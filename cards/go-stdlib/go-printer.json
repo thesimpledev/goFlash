@@ -1,9 +1,0 @@
-{
-  "title": "go/printer",
-  "cards": [
-    {
-      "front": "go/printer.Fprint",
-      "back": "func Fprint(output io.Writer, fset *token.FileSet, node any) error\n\nFprint \"pretty-prints\" an AST node to output."
-    }
-  ]
-}

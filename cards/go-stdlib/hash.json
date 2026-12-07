@@ -1,0 +1,97 @@
+{
+  "title": "hash",
+  "cards": [
+    {
+      "front": "hash/adler32.Checksum",
+      "back": "func Checksum(data []byte) uint32\n\nChecksum returns the Adler-32 checksum of data."
+    },
+    {
+      "front": "hash/adler32.New",
+      "back": "func New() hash.Hash32\n\nNew returns a new hash.Hash32 computing the Adler-32 checksum."
+    },
+    {
+      "front": "hash/crc32.Checksum",
+      "back": "func Checksum(data []byte, tab *Table) uint32\n\nChecksum returns the CRC-32 checksum of data using the polynomial represented by the Table."
+    },
+    {
+      "front": "hash/crc32.ChecksumIEEE",
+      "back": "func ChecksumIEEE(data []byte) uint32\n\nChecksumIEEE returns the CRC-32 checksum of data using the IEEE polynomial."
+    },
+    {
+      "front": "hash/crc32.MakeTable",
+      "back": "func MakeTable(poly uint32) *Table\n\nMakeTable returns a Table constructed from the specified polynomial."
+    },
+    {
+      "front": "hash/crc32.New",
+      "back": "func New(tab *Table) hash.Hash32\n\nNew creates a new hash.Hash32 computing the CRC-32 checksum using the polynomial represented by the Table."
+    },
+    {
+      "front": "hash/crc32.NewIEEE",
+      "back": "func NewIEEE() hash.Hash32\n\nNewIEEE creates a new hash.Hash32 computing the CRC-32 checksum using the IEEE polynomial."
+    },
+    {
+      "front": "hash/crc32.Update",
+      "back": "func Update(crc uint32, tab *Table, p []byte) uint32\n\nUpdate returns the result of adding the bytes in p to the crc."
+    },
+    {
+      "front": "hash/crc64.Checksum",
+      "back": "func Checksum(data []byte, tab *Table) uint64\n\nChecksum returns the CRC-64 checksum of data using the polynomial represented by the Table."
+    },
+    {
+      "front": "hash/crc64.MakeTable",
+      "back": "func MakeTable(poly uint64) *Table\n\nMakeTable returns a Table constructed from the specified polynomial."
+    },
+    {
+      "front": "hash/crc64.New",
+      "back": "func New(tab *Table) hash.Hash64\n\nNew creates a new hash.Hash64 computing the CRC-64 checksum using the polynomial represented by the Table."
+    },
+    {
+      "front": "hash/crc64.Update",
+      "back": "func Update(crc uint64, tab *Table, p []byte) uint64\n\nUpdate returns the result of adding the bytes in p to the crc."
+    },
+    {
+      "front": "hash/fnv.New128",
+      "back": "func New128() hash.Hash\n\nNew128 returns a new 128-bit FNV-1 hash.Hash."
+    },
+    {
+      "front": "hash/fnv.New128a",
+      "back": "func New128a() hash.Hash\n\nNew128a returns a new 128-bit FNV-1a hash.Hash."
+    },
+    {
+      "front": "hash/fnv.New32",
+      "back": "func New32() hash.Hash32\n\nNew32 returns a new 32-bit FNV-1 hash.Hash."
+    },
+    {
+      "front": "hash/fnv.New32a",
+      "back": "func New32a() hash.Hash32\n\nNew32a returns a new 32-bit FNV-1a hash.Hash."
+    },
+    {
+      "front": "hash/fnv.New64",
+      "back": "func New64() hash.Hash64\n\nNew64 returns a new 64-bit FNV-1 hash.Hash."
+    },
+    {
+      "front": "hash/fnv.New64a",
+      "back": "func New64a() hash.Hash64\n\nNew64a returns a new 64-bit FNV-1a hash.Hash."
+    },
+    {
+      "front": "hash/maphash.Bytes",
+      "back": "func Bytes(seed Seed, b []byte) uint64\n\nBytes returns the hash of b with the given seed."
+    },
+    {
+      "front": "hash/maphash.Comparable",
+      "back": "func Comparable[T comparable](seed Seed, v T) uint64\n\nComparable returns the hash of comparable value v with the given seed such that Comparable(s, v1) == Comparable(s, v2) if v1 == v2."
+    },
+    {
+      "front": "hash/maphash.MakeSeed",
+      "back": "func MakeSeed() Seed\n\nMakeSeed returns a new random seed."
+    },
+    {
+      "front": "hash/maphash.String",
+      "back": "func String(seed Seed, s string) uint64\n\nString returns the hash of s with the given seed."
+    },
+    {
+      "front": "hash/maphash.WriteComparable",
+      "back": "func WriteComparable[T comparable](h *Hash, x T)\n\nWriteComparable adds x to the data hashed by h."
+    }
+  ]
+}

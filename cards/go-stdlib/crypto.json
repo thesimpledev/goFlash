@@ -8,6 +8,786 @@
     {
       "front": "crypto.SignMessage",
       "back": "func SignMessage(signer Signer, rand io.Reader, msg []byte, opts SignerOpts) (signature []byte, err error)\n\nSignMessage signs msg with signer."
+    },
+    {
+      "front": "crypto/aes.NewCipher",
+      "back": "func NewCipher(key []byte) (cipher.Block, error)\n\nNewCipher creates and returns a new cipher.Block."
+    },
+    {
+      "front": "crypto/cipher.NewCBCDecrypter",
+      "back": "func NewCBCDecrypter(b Block, iv []byte) BlockMode\n\nNewCBCDecrypter returns a BlockMode which decrypts in cipher block chaining mode, using the given Block."
+    },
+    {
+      "front": "crypto/cipher.NewCBCEncrypter",
+      "back": "func NewCBCEncrypter(b Block, iv []byte) BlockMode\n\nNewCBCEncrypter returns a BlockMode which encrypts in cipher block chaining mode, using the given Block."
+    },
+    {
+      "front": "crypto/cipher.NewCFBDecrypter",
+      "back": "func NewCFBDecrypter(block Block, iv []byte) Stream\n\nNewCFBDecrypter returns a Stream which decrypts with cipher feedback mode, using the given Block."
+    },
+    {
+      "front": "crypto/cipher.NewCFBEncrypter",
+      "back": "func NewCFBEncrypter(block Block, iv []byte) Stream\n\nNewCFBEncrypter returns a Stream which encrypts with cipher feedback mode, using the given Block."
+    },
+    {
+      "front": "crypto/cipher.NewCTR",
+      "back": "func NewCTR(block Block, iv []byte) Stream\n\nNewCTR returns a Stream which encrypts/decrypts using the given Block in counter mode."
+    },
+    {
+      "front": "crypto/cipher.NewGCM",
+      "back": "func NewGCM(cipher Block) (AEAD, error)\n\nNewGCM returns the given 128-bit, block cipher wrapped in Galois Counter Mode with the standard nonce length."
+    },
+    {
+      "front": "crypto/cipher.NewGCMWithNonceSize",
+      "back": "func NewGCMWithNonceSize(cipher Block, size int) (AEAD, error)\n\nNewGCMWithNonceSize returns the given 128-bit, block cipher wrapped in Galois Counter Mode, which accepts nonces of the given length."
+    },
+    {
+      "front": "crypto/cipher.NewGCMWithRandomNonce",
+      "back": "func NewGCMWithRandomNonce(cipher Block) (AEAD, error)\n\nNewGCMWithRandomNonce returns the given cipher wrapped in Galois Counter Mode, with randomly-generated nonces."
+    },
+    {
+      "front": "crypto/cipher.NewGCMWithTagSize",
+      "back": "func NewGCMWithTagSize(cipher Block, tagSize int) (AEAD, error)\n\nNewGCMWithTagSize returns the given 128-bit, block cipher wrapped in Galois Counter Mode, which generates tags with the given length."
+    },
+    {
+      "front": "crypto/cipher.NewOFB",
+      "back": "func NewOFB(b Block, iv []byte) Stream\n\nNewOFB returns a Stream that encrypts or decrypts using the block cipher b in output feedback mode."
+    },
+    {
+      "front": "crypto/des.NewCipher",
+      "back": "func NewCipher(key []byte) (cipher.Block, error)\n\nNewCipher creates and returns a new cipher.Block."
+    },
+    {
+      "front": "crypto/des.NewTripleDESCipher",
+      "back": "func NewTripleDESCipher(key []byte) (cipher.Block, error)\n\nNewTripleDESCipher creates and returns a new cipher.Block."
+    },
+    {
+      "front": "crypto/dsa.GenerateKey",
+      "back": "func GenerateKey(priv *PrivateKey, rand io.Reader) error\n\nGenerateKey generates a public&private key pair."
+    },
+    {
+      "front": "crypto/dsa.GenerateParameters",
+      "back": "func GenerateParameters(params *Parameters, rand io.Reader, sizes ParameterSizes) error\n\nGenerateParameters puts a random, valid set of DSA parameters into params."
+    },
+    {
+      "front": "crypto/dsa.Sign",
+      "back": "func Sign(random io.Reader, priv *PrivateKey, hash []byte) (r, s *big.Int, err error)\n\nSign signs an arbitrary length hash (which should be the result of hashing a larger message) using the private key, priv."
+    },
+    {
+      "front": "crypto/dsa.Verify",
+      "back": "func Verify(pub *PublicKey, hash []byte, r, s *big.Int) bool\n\nVerify verifies the signature in r, s of hash using the public key, pub."
+    },
+    {
+      "front": "crypto/ecdh.P256",
+      "back": "func P256() Curve\n\nP256 returns a Curve which implements NIST P-256 (FIPS 186-3, section D.2.3), also known as secp256r1 or prime256v1."
+    },
+    {
+      "front": "crypto/ecdh.P384",
+      "back": "func P384() Curve\n\nP384 returns a Curve which implements NIST P-384 (FIPS 186-3, section D.2.4), also known as secp384r1."
+    },
+    {
+      "front": "crypto/ecdh.P521",
+      "back": "func P521() Curve\n\nP521 returns a Curve which implements NIST P-521 (FIPS 186-3, section D.2.5), also known as secp521r1."
+    },
+    {
+      "front": "crypto/ecdh.X25519",
+      "back": "func X25519() Curve\n\nX25519 returns a Curve which implements the X25519 function over Curve25519 (RFC 7748, Section 5)."
+    },
+    {
+      "front": "crypto/ecdsa.GenerateKey",
+      "back": "func GenerateKey(c elliptic.Curve, r io.Reader) (*PrivateKey, error)\n\nGenerateKey generates a new ECDSA private key for the specified curve."
+    },
+    {
+      "front": "crypto/ecdsa.ParseRawPrivateKey",
+      "back": "func ParseRawPrivateKey(curve elliptic.Curve, data []byte) (*PrivateKey, error)\n\nParseRawPrivateKey parses a private key encoded as a fixed-length big-endian integer, according to SEC 1, Version 2.0, Section 2.3.6 (sometimes referred to as the raw format)."
+    },
+    {
+      "front": "crypto/ecdsa.ParseUncompressedPublicKey",
+      "back": "func ParseUncompressedPublicKey(curve elliptic.Curve, data []byte) (*PublicKey, error)\n\nParseUncompressedPublicKey parses a public key encoded as an uncompressed point according to SEC 1, Version 2.0, Section 2.3.3 (also known as the X9.62 uncompressed format)."
+    },
+    {
+      "front": "crypto/ecdsa.Sign",
+      "back": "func Sign(rand io.Reader, priv *PrivateKey, hash []byte) (r, s *big.Int, err error)\n\nSign signs a hash (which should be the result of hashing a larger message) using the private key, priv."
+    },
+    {
+      "front": "crypto/ecdsa.SignASN1",
+      "back": "func SignASN1(r io.Reader, priv *PrivateKey, hash []byte) ([]byte, error)\n\nSignASN1 signs a hash (which should be the result of hashing a larger message) using the private key, priv."
+    },
+    {
+      "front": "crypto/ecdsa.Verify",
+      "back": "func Verify(pub *PublicKey, hash []byte, r, s *big.Int) bool\n\nVerify verifies the signature in r, s of hash using the public key, pub."
+    },
+    {
+      "front": "crypto/ecdsa.VerifyASN1",
+      "back": "func VerifyASN1(pub *PublicKey, hash, sig []byte) bool\n\nVerifyASN1 verifies the ASN.1 encoded signature, sig, of hash using the public key, pub."
+    },
+    {
+      "front": "crypto/ed25519.GenerateKey",
+      "back": "func GenerateKey(random io.Reader) (PublicKey, PrivateKey, error)\n\nGenerateKey generates a public/private key pair using entropy from random."
+    },
+    {
+      "front": "crypto/ed25519.NewKeyFromSeed",
+      "back": "func NewKeyFromSeed(seed []byte) PrivateKey\n\nNewKeyFromSeed calculates a private key from a seed."
+    },
+    {
+      "front": "crypto/ed25519.Sign",
+      "back": "func Sign(privateKey PrivateKey, message []byte) []byte\n\nSign signs the message with privateKey and returns a signature."
+    },
+    {
+      "front": "crypto/ed25519.Verify",
+      "back": "func Verify(publicKey PublicKey, message, sig []byte) bool\n\nVerify reports whether sig is a valid signature of message by publicKey."
+    },
+    {
+      "front": "crypto/ed25519.VerifyWithOptions",
+      "back": "func VerifyWithOptions(publicKey PublicKey, message, sig []byte, opts *Options) error\n\nVerifyWithOptions reports whether sig is a valid signature of message by publicKey."
+    },
+    {
+      "front": "crypto/elliptic.GenerateKey",
+      "back": "func GenerateKey(curve Curve, rand io.Reader) (priv []byte, x, y *big.Int, err error)\n\nGenerateKey returns a public/private key pair."
+    },
+    {
+      "front": "crypto/elliptic.Marshal",
+      "back": "func Marshal(curve Curve, x, y *big.Int) []byte\n\nMarshal converts a point on the curve into the uncompressed form specified in SEC 1, Version 2.0, Section 2.3.3."
+    },
+    {
+      "front": "crypto/elliptic.MarshalCompressed",
+      "back": "func MarshalCompressed(curve Curve, x, y *big.Int) []byte\n\nMarshalCompressed converts a point on the curve into the compressed form specified in SEC 1, Version 2.0, Section 2.3.3."
+    },
+    {
+      "front": "crypto/elliptic.P224",
+      "back": "func P224() Curve\n\nP224 returns a Curve which implements NIST P-224 (FIPS 186-3, section D.2.2), also known as secp224r1."
+    },
+    {
+      "front": "crypto/elliptic.P256",
+      "back": "func P256() Curve\n\nP256 returns a Curve which implements NIST P-256 (FIPS 186-3, section D.2.3), also known as secp256r1 or prime256v1."
+    },
+    {
+      "front": "crypto/elliptic.P384",
+      "back": "func P384() Curve\n\nP384 returns a Curve which implements NIST P-384 (FIPS 186-3, section D.2.4), also known as secp384r1."
+    },
+    {
+      "front": "crypto/elliptic.P521",
+      "back": "func P521() Curve\n\nP521 returns a Curve which implements NIST P-521 (FIPS 186-3, section D.2.5), also known as secp521r1."
+    },
+    {
+      "front": "crypto/elliptic.Unmarshal",
+      "back": "func Unmarshal(curve Curve, data []byte) (x, y *big.Int)\n\nUnmarshal converts a point, serialized by Marshal, into an x, y pair."
+    },
+    {
+      "front": "crypto/elliptic.UnmarshalCompressed",
+      "back": "func UnmarshalCompressed(curve Curve, data []byte) (x, y *big.Int)\n\nUnmarshalCompressed converts a point, serialized by MarshalCompressed, into an x, y pair."
+    },
+    {
+      "front": "crypto/fips140.Enabled",
+      "back": "func Enabled() bool\n\nEnabled reports whether the cryptography libraries are operating in FIPS 140-3 mode."
+    },
+    {
+      "front": "crypto/fips140.Enforced",
+      "back": "func Enforced() bool\n\nEnforced indicates if strict FIPS 140-3 enforcement is enabled."
+    },
+    {
+      "front": "crypto/fips140.Version",
+      "back": "func Version() string\n\nVersion returns the FIPS 140-3 Go Cryptographic Module version (such as \"v1.0.0\"), as referenced in the Security Policy for the module, if building against a frozen module with GOFIPS140."
+    },
+    {
+      "front": "crypto/fips140.WithoutEnforcement",
+      "back": "func WithoutEnforcement(f func())\n\nWithoutEnforcement disables strict FIPS 140-3 enforcement while executing f."
+    },
+    {
+      "front": "crypto/hkdf.Expand",
+      "back": "func Expand[H hash.Hash](h func() H, pseudorandomKey []byte, info string, keyLength int) ([]byte, error)\n\nExpand derives a key from the given hash, key, and optional context info, returning a []byte of length keyLength that can be used as cryptographic key."
+    },
+    {
+      "front": "crypto/hkdf.Extract",
+      "back": "func Extract[H hash.Hash](h func() H, secret, salt []byte) ([]byte, error)\n\nExtract generates a pseudorandom key for use with Expand from an input secret and an optional independent salt."
+    },
+    {
+      "front": "crypto/hkdf.Key",
+      "back": "func Key[Hash hash.Hash](h func() Hash, secret, salt []byte, info string, keyLength int) ([]byte, error)\n\nKey derives a key from the given hash, secret, salt and context info, returning a []byte of length keyLength that can be used as cryptographic key."
+    },
+    {
+      "front": "crypto/hmac.Equal",
+      "back": "func Equal(mac1, mac2 []byte) bool\n\nEqual compares two MACs for equality without leaking timing information."
+    },
+    {
+      "front": "crypto/hmac.New",
+      "back": "func New(h func() hash.Hash, key []byte) hash.Hash\n\nNew returns a new HMAC hash using the given hash.Hash type and key."
+    },
+    {
+      "front": "crypto/hpke.AES128GCM",
+      "back": "func AES128GCM() AEAD\n\nAES128GCM returns an AES-128-GCM AEAD implementation."
+    },
+    {
+      "front": "crypto/hpke.AES256GCM",
+      "back": "func AES256GCM() AEAD\n\nAES256GCM returns an AES-256-GCM AEAD implementation."
+    },
+    {
+      "front": "crypto/hpke.ChaCha20Poly1305",
+      "back": "func ChaCha20Poly1305() AEAD\n\nChaCha20Poly1305 returns a ChaCha20Poly1305 AEAD implementation."
+    },
+    {
+      "front": "crypto/hpke.DHKEM",
+      "back": "func DHKEM(curve ecdh.Curve) KEM\n\nDHKEM returns a KEM implementing one of"
+    },
+    {
+      "front": "crypto/hpke.ExportOnly",
+      "back": "func ExportOnly() AEAD\n\nExportOnly returns a placeholder AEAD implementation that cannot encrypt or decrypt, but only export secrets with Sender.Export or Recipient.Export."
+    },
+    {
+      "front": "crypto/hpke.HKDFSHA256",
+      "back": "func HKDFSHA256() KDF\n\nHKDFSHA256 returns an HKDF-SHA256 KDF implementation."
+    },
+    {
+      "front": "crypto/hpke.HKDFSHA384",
+      "back": "func HKDFSHA384() KDF\n\nHKDFSHA384 returns an HKDF-SHA384 KDF implementation."
+    },
+    {
+      "front": "crypto/hpke.HKDFSHA512",
+      "back": "func HKDFSHA512() KDF\n\nHKDFSHA512 returns an HKDF-SHA512 KDF implementation."
+    },
+    {
+      "front": "crypto/hpke.MLKEM1024",
+      "back": "func MLKEM1024() KEM\n\nMLKEM1024 returns a KEM implementing ML-KEM-1024 from draft-ietf-hpke-pq."
+    },
+    {
+      "front": "crypto/hpke.MLKEM1024P384",
+      "back": "func MLKEM1024P384() KEM\n\nMLKEM1024P384 returns a KEM implementing MLKEM1024-P384 from draft-ietf-hpke-pq."
+    },
+    {
+      "front": "crypto/hpke.MLKEM768",
+      "back": "func MLKEM768() KEM\n\nMLKEM768 returns a KEM implementing ML-KEM-768 from draft-ietf-hpke-pq."
+    },
+    {
+      "front": "crypto/hpke.MLKEM768P256",
+      "back": "func MLKEM768P256() KEM\n\nMLKEM768P256 returns a KEM implementing MLKEM768-P256 from draft-ietf-hpke-pq."
+    },
+    {
+      "front": "crypto/hpke.MLKEM768X25519",
+      "back": "func MLKEM768X25519() KEM\n\nMLKEM768X25519 returns a KEM implementing MLKEM768-X25519 (a.k.a."
+    },
+    {
+      "front": "crypto/hpke.NewAEAD",
+      "back": "func NewAEAD(id uint16) (AEAD, error)\n\nNewAEAD returns the AEAD implementation for the given AEAD ID."
+    },
+    {
+      "front": "crypto/hpke.NewDHKEMPrivateKey",
+      "back": "func NewDHKEMPrivateKey(priv ecdh.KeyExchanger) (PrivateKey, error)\n\nNewDHKEMPrivateKey returns a PrivateKey implementing"
+    },
+    {
+      "front": "crypto/hpke.NewDHKEMPublicKey",
+      "back": "func NewDHKEMPublicKey(pub *ecdh.PublicKey) (PublicKey, error)\n\nNewDHKEMPublicKey returns a PublicKey implementing"
+    },
+    {
+      "front": "crypto/hpke.NewHybridPrivateKey",
+      "back": "func NewHybridPrivateKey(pq crypto.Decapsulator, t ecdh.KeyExchanger) (PrivateKey, error)\n\nNewHybridPrivateKey returns a PrivateKey implementing"
+    },
+    {
+      "front": "crypto/hpke.NewHybridPublicKey",
+      "back": "func NewHybridPublicKey(pq crypto.Encapsulator, t *ecdh.PublicKey) (PublicKey, error)\n\nNewHybridPublicKey returns a PublicKey implementing one of"
+    },
+    {
+      "front": "crypto/hpke.NewKDF",
+      "back": "func NewKDF(id uint16) (KDF, error)\n\nNewKDF returns the KDF implementation for the given KDF ID."
+    },
+    {
+      "front": "crypto/hpke.NewKEM",
+      "back": "func NewKEM(id uint16) (KEM, error)\n\nNewKEM returns the KEM implementation for the given KEM ID."
+    },
+    {
+      "front": "crypto/hpke.NewMLKEMPrivateKey",
+      "back": "func NewMLKEMPrivateKey(priv crypto.Decapsulator) (PrivateKey, error)\n\nNewMLKEMPrivateKey returns a KEMPrivateKey implementing"
+    },
+    {
+      "front": "crypto/hpke.NewMLKEMPublicKey",
+      "back": "func NewMLKEMPublicKey(pub crypto.Encapsulator) (PublicKey, error)\n\nNewMLKEMPublicKey returns a KEMPublicKey implementing"
+    },
+    {
+      "front": "crypto/hpke.NewRecipient",
+      "back": "func NewRecipient(enc []byte, k PrivateKey, kdf KDF, aead AEAD, info []byte) (*Recipient, error)\n\nNewRecipient returns a receiving HPKE context for the provided KEM decapsulation key (i.e."
+    },
+    {
+      "front": "crypto/hpke.NewSender",
+      "back": "func NewSender(pk PublicKey, kdf KDF, aead AEAD, info []byte) (enc []byte, s *Sender, err error)\n\nNewSender returns a sending HPKE context for the provided KEM encapsulation key (i.e."
+    },
+    {
+      "front": "crypto/hpke.Open",
+      "back": "func Open(k PrivateKey, kdf KDF, aead AEAD, info, ciphertext []byte) ([]byte, error)\n\nOpen instantiates a single-use HPKE receiving HPKE context like NewRecipient, and then decrypts the provided ciphertext like Recipient.Open (with no aad)."
+    },
+    {
+      "front": "crypto/hpke.SHAKE128",
+      "back": "func SHAKE128() KDF\n\nSHAKE128 returns a SHAKE128 KDF implementation."
+    },
+    {
+      "front": "crypto/hpke.SHAKE256",
+      "back": "func SHAKE256() KDF\n\nSHAKE256 returns a SHAKE256 KDF implementation."
+    },
+    {
+      "front": "crypto/hpke.Seal",
+      "back": "func Seal(pk PublicKey, kdf KDF, aead AEAD, info, plaintext []byte) ([]byte, error)\n\nSeal instantiates a single-use HPKE sending HPKE context like NewSender, and then encrypts the provided plaintext like Sender.Seal (with no aad)."
+    },
+    {
+      "front": "crypto/md5.New",
+      "back": "func New() hash.Hash\n\nNew returns a new hash.Hash computing the MD5 checksum."
+    },
+    {
+      "front": "crypto/md5.Sum",
+      "back": "func Sum(data []byte) [Size]byte\n\nSum returns the MD5 checksum of the data."
+    },
+    {
+      "front": "crypto/mldsa.GenerateKey",
+      "back": "func GenerateKey(params Parameters) (*PrivateKey, error)\n\nGenerateKey generates a new random ML-DSA private key."
+    },
+    {
+      "front": "crypto/mldsa.MLDSA44",
+      "back": "func MLDSA44() Parameters\n\nMLDSA44 returns the ML-DSA-44 parameter set defined in FIPS 204."
+    },
+    {
+      "front": "crypto/mldsa.MLDSA65",
+      "back": "func MLDSA65() Parameters\n\nMLDSA65 returns the ML-DSA-65 parameter set defined in FIPS 204."
+    },
+    {
+      "front": "crypto/mldsa.MLDSA87",
+      "back": "func MLDSA87() Parameters\n\nMLDSA87 returns the ML-DSA-87 parameter set defined in FIPS 204."
+    },
+    {
+      "front": "crypto/mldsa.NewPrivateKey",
+      "back": "func NewPrivateKey(params Parameters, seed []byte) (*PrivateKey, error)\n\nNewPrivateKey decodes an ML-DSA private key from the given seed."
+    },
+    {
+      "front": "crypto/mldsa.NewPublicKey",
+      "back": "func NewPublicKey(params Parameters, encoding []byte) (*PublicKey, error)\n\nNewPublicKey creates a new ML-DSA public key from the given encoding."
+    },
+    {
+      "front": "crypto/mldsa.Verify",
+      "back": "func Verify(pk *PublicKey, message []byte, signature []byte, opts *Options) error\n\nVerify reports whether signature is a valid signature of message by pk."
+    },
+    {
+      "front": "crypto/mlkem.GenerateKey1024",
+      "back": "func GenerateKey1024() (*DecapsulationKey1024, error)\n\nGenerateKey1024 generates a new decapsulation key, drawing random bytes from a secure source."
+    },
+    {
+      "front": "crypto/mlkem.GenerateKey768",
+      "back": "func GenerateKey768() (*DecapsulationKey768, error)\n\nGenerateKey768 generates a new decapsulation key, drawing random bytes from a secure source."
+    },
+    {
+      "front": "crypto/mlkem.NewDecapsulationKey1024",
+      "back": "func NewDecapsulationKey1024(seed []byte) (*DecapsulationKey1024, error)\n\nNewDecapsulationKey1024 expands a decapsulation key from a 64-byte seed in the \"d || z\" form."
+    },
+    {
+      "front": "crypto/mlkem.NewDecapsulationKey768",
+      "back": "func NewDecapsulationKey768(seed []byte) (*DecapsulationKey768, error)\n\nNewDecapsulationKey768 expands a decapsulation key from a 64-byte seed in the \"d || z\" form."
+    },
+    {
+      "front": "crypto/mlkem.NewEncapsulationKey1024",
+      "back": "func NewEncapsulationKey1024(encapsulationKey []byte) (*EncapsulationKey1024, error)\n\nNewEncapsulationKey1024 parses an encapsulation key from its encoded form."
+    },
+    {
+      "front": "crypto/mlkem.NewEncapsulationKey768",
+      "back": "func NewEncapsulationKey768(encapsulationKey []byte) (*EncapsulationKey768, error)\n\nNewEncapsulationKey768 parses an encapsulation key from its encoded form."
+    },
+    {
+      "front": "crypto/mlkem/mlkemtest.Encapsulate1024",
+      "back": "func Encapsulate1024(ek *mlkem.EncapsulationKey1024, random []byte) (sharedKey, ciphertext []byte, err error)\n\nEncapsulate1024 implements derandomized ML-KEM-1024 encapsulation (ML-KEM.Encaps_internal from FIPS 203) using the provided encapsulation key ek and 32 bytes of randomness."
+    },
+    {
+      "front": "crypto/mlkem/mlkemtest.Encapsulate768",
+      "back": "func Encapsulate768(ek *mlkem.EncapsulationKey768, random []byte) (sharedKey, ciphertext []byte, err error)\n\nEncapsulate768 implements derandomized ML-KEM-768 encapsulation (ML-KEM.Encaps_internal from FIPS 203) using the provided encapsulation key ek and 32 bytes of randomness."
+    },
+    {
+      "front": "crypto/pbkdf2.Key",
+      "back": "func Key[Hash hash.Hash](h func() Hash, password string, salt []byte, iter, keyLength int) ([]byte, error)\n\nKey derives a key from the password, salt and iteration count, returning a []byte of length keyLength that can be used as cryptographic key."
+    },
+    {
+      "front": "crypto/rand.Int",
+      "back": "func Int(rand io.Reader, max *big.Int) (n *big.Int, err error)\n\nInt returns a uniform random value in [0, max)."
+    },
+    {
+      "front": "crypto/rand.Prime",
+      "back": "func Prime(r io.Reader, bits int) (*big.Int, error)\n\nPrime returns a number of the given bit length that is prime with high probability."
+    },
+    {
+      "front": "crypto/rand.Read",
+      "back": "func Read(b []byte) (n int, err error)\n\nRead fills b with cryptographically secure random bytes."
+    },
+    {
+      "front": "crypto/rand.Text",
+      "back": "func Text() string\n\nText returns a cryptographically random string using the standard RFC 4648 base32 alphabet for use when a secret string, token, password, or other text is needed."
+    },
+    {
+      "front": "crypto/rc4.NewCipher",
+      "back": "func NewCipher(key []byte) (*Cipher, error)\n\nNewCipher creates and returns a new Cipher."
+    },
+    {
+      "front": "crypto/rsa.DecryptOAEP",
+      "back": "func DecryptOAEP(hash hash.Hash, random io.Reader, priv *PrivateKey, ciphertext []byte, label []byte) ([]byte, error)\n\nDecryptOAEP decrypts ciphertext using RSA-OAEP."
+    },
+    {
+      "front": "crypto/rsa.DecryptPKCS1v15",
+      "back": "func DecryptPKCS1v15(random io.Reader, priv *PrivateKey, ciphertext []byte) ([]byte, error)\n\nDecryptPKCS1v15 decrypts a plaintext using RSA and the padding scheme from PKCS #1 v1.5."
+    },
+    {
+      "front": "crypto/rsa.DecryptPKCS1v15SessionKey",
+      "back": "func DecryptPKCS1v15SessionKey(random io.Reader, priv *PrivateKey, ciphertext []byte, key []byte) error\n\nDecryptPKCS1v15SessionKey decrypts a session key using RSA and the padding scheme from PKCS #1 v1.5."
+    },
+    {
+      "front": "crypto/rsa.EncryptOAEP",
+      "back": "func EncryptOAEP(hash hash.Hash, random io.Reader, pub *PublicKey, msg []byte, label []byte) ([]byte, error)\n\nEncryptOAEP encrypts the given message with RSA-OAEP."
+    },
+    {
+      "front": "crypto/rsa.EncryptOAEPWithOptions",
+      "back": "func EncryptOAEPWithOptions(random io.Reader, pub *PublicKey, msg []byte, opts *OAEPOptions) ([]byte, error)\n\nEncryptOAEPWithOptions encrypts the given message with RSA-OAEP using the provided options."
+    },
+    {
+      "front": "crypto/rsa.EncryptPKCS1v15",
+      "back": "func EncryptPKCS1v15(random io.Reader, pub *PublicKey, msg []byte) ([]byte, error)\n\nEncryptPKCS1v15 encrypts the given message with RSA and the padding scheme from PKCS #1 v1.5."
+    },
+    {
+      "front": "crypto/rsa.GenerateKey",
+      "back": "func GenerateKey(random io.Reader, bits int) (*PrivateKey, error)\n\nGenerateKey generates a random RSA private key of the given bit size."
+    },
+    {
+      "front": "crypto/rsa.GenerateMultiPrimeKey",
+      "back": "func GenerateMultiPrimeKey(random io.Reader, nprimes int, bits int) (*PrivateKey, error)\n\nGenerateMultiPrimeKey generates a multi-prime RSA keypair of the given bit size and the given random source."
+    },
+    {
+      "front": "crypto/rsa.SignPKCS1v15",
+      "back": "func SignPKCS1v15(random io.Reader, priv *PrivateKey, hash crypto.Hash, hashed []byte) ([]byte, error)\n\nSignPKCS1v15 calculates the signature of hashed using RSASSA-PKCS1-V1_5-SIGN from RSA PKCS #1 v1.5."
+    },
+    {
+      "front": "crypto/rsa.SignPSS",
+      "back": "func SignPSS(random io.Reader, priv *PrivateKey, hash crypto.Hash, digest []byte, opts *PSSOptions) ([]byte, error)\n\nSignPSS calculates the signature of digest using PSS."
+    },
+    {
+      "front": "crypto/rsa.VerifyPKCS1v15",
+      "back": "func VerifyPKCS1v15(pub *PublicKey, hash crypto.Hash, hashed []byte, sig []byte) error\n\nVerifyPKCS1v15 verifies an RSA PKCS #1 v1.5 signature."
+    },
+    {
+      "front": "crypto/rsa.VerifyPSS",
+      "back": "func VerifyPSS(pub *PublicKey, hash crypto.Hash, digest []byte, sig []byte, opts *PSSOptions) error\n\nVerifyPSS verifies a PSS signature."
+    },
+    {
+      "front": "crypto/sha1.New",
+      "back": "func New() hash.Hash\n\nNew returns a new hash.Hash computing the SHA1 checksum."
+    },
+    {
+      "front": "crypto/sha1.Sum",
+      "back": "func Sum(data []byte) [Size]byte\n\nSum returns the SHA-1 checksum of the data."
+    },
+    {
+      "front": "crypto/sha256.New",
+      "back": "func New() hash.Hash\n\nNew returns a new hash.Hash computing the SHA256 checksum."
+    },
+    {
+      "front": "crypto/sha256.New224",
+      "back": "func New224() hash.Hash\n\nNew224 returns a new hash.Hash computing the SHA224 checksum."
+    },
+    {
+      "front": "crypto/sha256.Sum224",
+      "back": "func Sum224(data []byte) [Size224]byte\n\nSum224 returns the SHA224 checksum of the data."
+    },
+    {
+      "front": "crypto/sha256.Sum256",
+      "back": "func Sum256(data []byte) [Size]byte\n\nSum256 returns the SHA256 checksum of the data."
+    },
+    {
+      "front": "crypto/sha3.New224",
+      "back": "func New224() *SHA3\n\nNew224 creates a new SHA3-224 hash."
+    },
+    {
+      "front": "crypto/sha3.New256",
+      "back": "func New256() *SHA3\n\nNew256 creates a new SHA3-256 hash."
+    },
+    {
+      "front": "crypto/sha3.New384",
+      "back": "func New384() *SHA3\n\nNew384 creates a new SHA3-384 hash."
+    },
+    {
+      "front": "crypto/sha3.New512",
+      "back": "func New512() *SHA3\n\nNew512 creates a new SHA3-512 hash."
+    },
+    {
+      "front": "crypto/sha3.NewCSHAKE128",
+      "back": "func NewCSHAKE128(N, S []byte) *SHAKE\n\nNewCSHAKE128 creates a new cSHAKE128 XOF."
+    },
+    {
+      "front": "crypto/sha3.NewCSHAKE256",
+      "back": "func NewCSHAKE256(N, S []byte) *SHAKE\n\nNewCSHAKE256 creates a new cSHAKE256 XOF."
+    },
+    {
+      "front": "crypto/sha3.NewSHAKE128",
+      "back": "func NewSHAKE128() *SHAKE\n\nNewSHAKE128 creates a new SHAKE128 XOF."
+    },
+    {
+      "front": "crypto/sha3.NewSHAKE256",
+      "back": "func NewSHAKE256() *SHAKE\n\nNewSHAKE256 creates a new SHAKE256 XOF."
+    },
+    {
+      "front": "crypto/sha3.Sum224",
+      "back": "func Sum224(data []byte) [28]byte\n\nSum224 returns the SHA3-224 hash of data."
+    },
+    {
+      "front": "crypto/sha3.Sum256",
+      "back": "func Sum256(data []byte) [32]byte\n\nSum256 returns the SHA3-256 hash of data."
+    },
+    {
+      "front": "crypto/sha3.Sum384",
+      "back": "func Sum384(data []byte) [48]byte\n\nSum384 returns the SHA3-384 hash of data."
+    },
+    {
+      "front": "crypto/sha3.Sum512",
+      "back": "func Sum512(data []byte) [64]byte\n\nSum512 returns the SHA3-512 hash of data."
+    },
+    {
+      "front": "crypto/sha3.SumSHAKE128",
+      "back": "func SumSHAKE128(data []byte, length int) []byte\n\nSumSHAKE128 applies the SHAKE128 extendable output function to data and returns an output of the given length in bytes."
+    },
+    {
+      "front": "crypto/sha3.SumSHAKE256",
+      "back": "func SumSHAKE256(data []byte, length int) []byte\n\nSumSHAKE256 applies the SHAKE256 extendable output function to data and returns an output of the given length in bytes."
+    },
+    {
+      "front": "crypto/sha512.New",
+      "back": "func New() hash.Hash\n\nNew returns a new hash.Hash computing the SHA-512 checksum."
+    },
+    {
+      "front": "crypto/sha512.New384",
+      "back": "func New384() hash.Hash\n\nNew384 returns a new hash.Hash computing the SHA-384 checksum."
+    },
+    {
+      "front": "crypto/sha512.New512_224",
+      "back": "func New512_224() hash.Hash\n\nNew512_224 returns a new hash.Hash computing the SHA-512/224 checksum."
+    },
+    {
+      "front": "crypto/sha512.New512_256",
+      "back": "func New512_256() hash.Hash\n\nNew512_256 returns a new hash.Hash computing the SHA-512/256 checksum."
+    },
+    {
+      "front": "crypto/sha512.Sum384",
+      "back": "func Sum384(data []byte) [Size384]byte\n\nSum384 returns the SHA384 checksum of the data."
+    },
+    {
+      "front": "crypto/sha512.Sum512",
+      "back": "func Sum512(data []byte) [Size]byte\n\nSum512 returns the SHA512 checksum of the data."
+    },
+    {
+      "front": "crypto/sha512.Sum512_224",
+      "back": "func Sum512_224(data []byte) [Size224]byte\n\nSum512_224 returns the Sum512/224 checksum of the data."
+    },
+    {
+      "front": "crypto/sha512.Sum512_256",
+      "back": "func Sum512_256(data []byte) [Size256]byte\n\nSum512_256 returns the Sum512/256 checksum of the data."
+    },
+    {
+      "front": "crypto/subtle.ConstantTimeByteEq",
+      "back": "func ConstantTimeByteEq(x, y uint8) int\n\nConstantTimeByteEq returns 1 if x == y and 0 otherwise."
+    },
+    {
+      "front": "crypto/subtle.ConstantTimeCompare",
+      "back": "func ConstantTimeCompare(x, y []byte) int\n\nConstantTimeCompare returns 1 if the two slices, x and y, have equal contents and 0 otherwise."
+    },
+    {
+      "front": "crypto/subtle.ConstantTimeCopy",
+      "back": "func ConstantTimeCopy(v int, x, y []byte)\n\nConstantTimeCopy copies the contents of y into x (a slice of equal length) if v == 1."
+    },
+    {
+      "front": "crypto/subtle.ConstantTimeEq",
+      "back": "func ConstantTimeEq(x, y int32) int\n\nConstantTimeEq returns 1 if x == y and 0 otherwise."
+    },
+    {
+      "front": "crypto/subtle.ConstantTimeLessOrEq",
+      "back": "func ConstantTimeLessOrEq(x, y int) int\n\nConstantTimeLessOrEq returns 1 if x <= y and 0 otherwise."
+    },
+    {
+      "front": "crypto/subtle.ConstantTimeSelect",
+      "back": "func ConstantTimeSelect(v, x, y int) int\n\nConstantTimeSelect returns x if v == 1 and y if v == 0."
+    },
+    {
+      "front": "crypto/subtle.WithDataIndependentTiming",
+      "back": "func WithDataIndependentTiming(f func())\n\nWithDataIndependentTiming enables architecture specific features which ensure that the timing of specific instructions is independent of their inputs before executing f."
+    },
+    {
+      "front": "crypto/subtle.XORBytes",
+      "back": "func XORBytes(dst, x, y []byte) int\n\nXORBytes sets dst[i] = x[i] ^ y[i] for all i < n = min(len(x), len(y)), returning n, the number of bytes written to dst."
+    },
+    {
+      "front": "crypto/tls.CipherSuiteName",
+      "back": "func CipherSuiteName(id uint16) string\n\nCipherSuiteName returns the standard name for the passed cipher suite ID (e.g."
+    },
+    {
+      "front": "crypto/tls.CipherSuites",
+      "back": "func CipherSuites() []*CipherSuite\n\nCipherSuites returns a list of cipher suites currently implemented by this package, excluding those with security issues, which are returned by InsecureCipherSuites."
+    },
+    {
+      "front": "crypto/tls.Client",
+      "back": "func Client(conn net.Conn, config *Config) *Conn\n\nClient returns a new TLS client side connection using conn as the underlying transport."
+    },
+    {
+      "front": "crypto/tls.Dial",
+      "back": "func Dial(network, addr string, config *Config) (*Conn, error)\n\nDial connects to the given network address using net.Dial and then initiates a TLS handshake, returning the resulting TLS connection."
+    },
+    {
+      "front": "crypto/tls.DialWithDialer",
+      "back": "func DialWithDialer(dialer *net.Dialer, network, addr string, config *Config) (*Conn, error)\n\nDialWithDialer connects to the given network address using dialer.Dial and then initiates a TLS handshake, returning the resulting TLS connection."
+    },
+    {
+      "front": "crypto/tls.InsecureCipherSuites",
+      "back": "func InsecureCipherSuites() []*CipherSuite\n\nInsecureCipherSuites returns a list of cipher suites currently implemented by this package and which have security issues."
+    },
+    {
+      "front": "crypto/tls.Listen",
+      "back": "func Listen(network, laddr string, config *Config) (net.Listener, error)\n\nListen creates a TLS listener accepting connections on the given network address using net.Listen."
+    },
+    {
+      "front": "crypto/tls.LoadX509KeyPair",
+      "back": "func LoadX509KeyPair(certFile, keyFile string) (Certificate, error)\n\nLoadX509KeyPair reads and parses a public/private key pair from a pair of files."
+    },
+    {
+      "front": "crypto/tls.NewLRUClientSessionCache",
+      "back": "func NewLRUClientSessionCache(capacity int) ClientSessionCache\n\nNewLRUClientSessionCache returns a ClientSessionCache with the given capacity that uses an LRU strategy."
+    },
+    {
+      "front": "crypto/tls.NewListener",
+      "back": "func NewListener(inner net.Listener, config *Config) net.Listener\n\nNewListener creates a Listener which accepts connections from an inner Listener and wraps each connection with Server."
+    },
+    {
+      "front": "crypto/tls.NewResumptionState",
+      "back": "func NewResumptionState(ticket []byte, state *SessionState) (*ClientSessionState, error)\n\nNewResumptionState returns a state value that can be returned by ClientSessionCache.Get to resume a previous session."
+    },
+    {
+      "front": "crypto/tls.ParseSessionState",
+      "back": "func ParseSessionState(data []byte) (*SessionState, error)\n\nParseSessionState parses a SessionState encoded by SessionState.Bytes."
+    },
+    {
+      "front": "crypto/tls.QUICClient",
+      "back": "func QUICClient(config *QUICConfig) *QUICConn\n\nQUICClient returns a new TLS client side connection using QUICTransport as the underlying transport."
+    },
+    {
+      "front": "crypto/tls.QUICServer",
+      "back": "func QUICServer(config *QUICConfig) *QUICConn\n\nQUICServer returns a new TLS server side connection using QUICTransport as the underlying transport."
+    },
+    {
+      "front": "crypto/tls.Server",
+      "back": "func Server(conn net.Conn, config *Config) *Conn\n\nServer returns a new TLS server side connection using conn as the underlying transport."
+    },
+    {
+      "front": "crypto/tls.VersionName",
+      "back": "func VersionName(version uint16) string\n\nVersionName returns the name for the provided TLS version number (e.g."
+    },
+    {
+      "front": "crypto/tls.X509KeyPair",
+      "back": "func X509KeyPair(certPEMBlock, keyPEMBlock []byte) (Certificate, error)\n\nX509KeyPair parses a public/private key pair from a pair of PEM encoded data."
+    },
+    {
+      "front": "crypto/x509.CreateCertificate",
+      "back": "func CreateCertificate(rand io.Reader, template, parent *Certificate, pub, priv any) ([]byte, error)\n\nCreateCertificate creates a new X.509 v3 certificate based on a template."
+    },
+    {
+      "front": "crypto/x509.CreateCertificateRequest",
+      "back": "func CreateCertificateRequest(rand io.Reader, template *CertificateRequest, priv any) (csr []byte, err error)\n\nCreateCertificateRequest creates a new certificate request based on a template."
+    },
+    {
+      "front": "crypto/x509.CreateRevocationList",
+      "back": "func CreateRevocationList(rand io.Reader, template *RevocationList, issuer *Certificate, priv crypto.Signer) ([]byte, error)\n\nCreateRevocationList creates a new X.509 v2 Certificate Revocation List, according to RFC 5280, based on template."
+    },
+    {
+      "front": "crypto/x509.DecryptPEMBlock",
+      "back": "func DecryptPEMBlock(b *pem.Block, password []byte) ([]byte, error)\n\nDecryptPEMBlock takes a PEM block encrypted according to RFC 1423 and the password used to encrypt it and returns a slice of decrypted DER encoded bytes."
+    },
+    {
+      "front": "crypto/x509.EncryptPEMBlock",
+      "back": "func EncryptPEMBlock(rand io.Reader, blockType string, data, password []byte, alg PEMCipher) (*pem.Block, error)\n\nEncryptPEMBlock returns a PEM block of the specified type holding the given DER encoded data encrypted with the specified algorithm and password according to RFC 1423."
+    },
+    {
+      "front": "crypto/x509.IsEncryptedPEMBlock",
+      "back": "func IsEncryptedPEMBlock(b *pem.Block) bool\n\nIsEncryptedPEMBlock returns whether the PEM block is password encrypted according to RFC 1423."
+    },
+    {
+      "front": "crypto/x509.MarshalECPrivateKey",
+      "back": "func MarshalECPrivateKey(key *ecdsa.PrivateKey) ([]byte, error)\n\nMarshalECPrivateKey converts an EC private key to SEC 1, ASN.1 DER form."
+    },
+    {
+      "front": "crypto/x509.MarshalPKCS1PrivateKey",
+      "back": "func MarshalPKCS1PrivateKey(key *rsa.PrivateKey) []byte\n\nMarshalPKCS1PrivateKey converts an RSA private key to PKCS #1, ASN.1 DER form."
+    },
+    {
+      "front": "crypto/x509.MarshalPKCS1PublicKey",
+      "back": "func MarshalPKCS1PublicKey(key *rsa.PublicKey) []byte\n\nMarshalPKCS1PublicKey converts an RSA public key to PKCS #1, ASN.1 DER form."
+    },
+    {
+      "front": "crypto/x509.MarshalPKCS8PrivateKey",
+      "back": "func MarshalPKCS8PrivateKey(key any) ([]byte, error)\n\nMarshalPKCS8PrivateKey converts a private key to PKCS #8, ASN.1 DER form."
+    },
+    {
+      "front": "crypto/x509.MarshalPKIXPublicKey",
+      "back": "func MarshalPKIXPublicKey(pub any) ([]byte, error)\n\nMarshalPKIXPublicKey converts a public key to PKIX, ASN.1 DER form."
+    },
+    {
+      "front": "crypto/x509.NewCertPool",
+      "back": "func NewCertPool() *CertPool\n\nNewCertPool returns a new, empty CertPool."
+    },
+    {
+      "front": "crypto/x509.OIDFromASN1OID",
+      "back": "func OIDFromASN1OID(asn1OID asn1.ObjectIdentifier) (OID, error)\n\nOIDFromASN1OID creates a new OID using asn1OID."
+    },
+    {
+      "front": "crypto/x509.OIDFromInts",
+      "back": "func OIDFromInts(oid []uint64) (OID, error)\n\nOIDFromInts creates a new OID using ints, each integer is a separate component."
+    },
+    {
+      "front": "crypto/x509.ParseCRL",
+      "back": "func ParseCRL(crlBytes []byte) (*pkix.CertificateList, error)\n\nParseCRL parses a CRL from the given bytes."
+    },
+    {
+      "front": "crypto/x509.ParseCertificate",
+      "back": "func ParseCertificate(der []byte) (*Certificate, error)\n\nParseCertificate parses a single certificate from the given ASN.1 DER data."
+    },
+    {
+      "front": "crypto/x509.ParseCertificateRequest",
+      "back": "func ParseCertificateRequest(asn1Data []byte) (*CertificateRequest, error)\n\nParseCertificateRequest parses a single certificate request from the given ASN.1 DER data."
+    },
+    {
+      "front": "crypto/x509.ParseCertificates",
+      "back": "func ParseCertificates(der []byte) ([]*Certificate, error)\n\nParseCertificates parses one or more certificates from the given ASN.1 DER data."
+    },
+    {
+      "front": "crypto/x509.ParseDERCRL",
+      "back": "func ParseDERCRL(derBytes []byte) (*pkix.CertificateList, error)\n\nParseDERCRL parses a DER encoded CRL from the given bytes."
+    },
+    {
+      "front": "crypto/x509.ParseECPrivateKey",
+      "back": "func ParseECPrivateKey(der []byte) (*ecdsa.PrivateKey, error)\n\nParseECPrivateKey parses an EC private key in SEC 1, ASN.1 DER form."
+    },
+    {
+      "front": "crypto/x509.ParseOID",
+      "back": "func ParseOID(oid string) (OID, error)\n\nParseOID parses a Object Identifier string, represented by ASCII numbers separated by dots."
+    },
+    {
+      "front": "crypto/x509.ParsePKCS1PrivateKey",
+      "back": "func ParsePKCS1PrivateKey(der []byte) (*rsa.PrivateKey, error)\n\nParsePKCS1PrivateKey parses an RSA private key in PKCS #1, ASN.1 DER form."
+    },
+    {
+      "front": "crypto/x509.ParsePKCS1PublicKey",
+      "back": "func ParsePKCS1PublicKey(der []byte) (*rsa.PublicKey, error)\n\nParsePKCS1PublicKey parses an RSA public key in PKCS #1, ASN.1 DER form."
+    },
+    {
+      "front": "crypto/x509.ParsePKCS8PrivateKey",
+      "back": "func ParsePKCS8PrivateKey(der []byte) (key any, err error)\n\nParsePKCS8PrivateKey parses an unencrypted private key in PKCS #8, ASN.1 DER form."
+    },
+    {
+      "front": "crypto/x509.ParsePKIXPublicKey",
+      "back": "func ParsePKIXPublicKey(derBytes []byte) (pub any, err error)\n\nParsePKIXPublicKey parses a public key in PKIX, ASN.1 DER form."
+    },
+    {
+      "front": "crypto/x509.ParseRevocationList",
+      "back": "func ParseRevocationList(der []byte) (*RevocationList, error)\n\nParseRevocationList parses a X509 v2 Certificate Revocation List from the given ASN.1 DER data."
+    },
+    {
+      "front": "crypto/x509.SetFallbackRoots",
+      "back": "func SetFallbackRoots(roots *CertPool)\n\nSetFallbackRoots sets the roots to use during certificate verification, if no custom roots are specified and a platform verifier or a system certificate pool is not available (for instance in a container which does not have a root certificate bundle)."
+    },
+    {
+      "front": "crypto/x509.SystemCertPool",
+      "back": "func SystemCertPool() (*CertPool, error)\n\nSystemCertPool returns a copy of the system cert pool."
     }
   ]
 }

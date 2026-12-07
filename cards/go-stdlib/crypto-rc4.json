@@ -1,9 +1,0 @@
-{
-  "title": "crypto/rc4",
-  "cards": [
-    {
-      "front": "crypto/rc4.NewCipher",
-      "back": "func NewCipher(key []byte) (*Cipher, error)\n\nNewCipher creates and returns a new Cipher."
-    }
-  ]
-}

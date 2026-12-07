@@ -1,0 +1,65 @@
+{
+  "title": "compress",
+  "cards": [
+    {
+      "front": "compress/bzip2.NewReader",
+      "back": "func NewReader(r io.Reader) io.Reader\n\nNewReader returns an io.Reader which decompresses bzip2 data from r."
+    },
+    {
+      "front": "compress/flate.NewReader",
+      "back": "func NewReader(r io.Reader) io.ReadCloser\n\nNewReader returns a new ReadCloser that can be used to read the uncompressed version of r."
+    },
+    {
+      "front": "compress/flate.NewReaderDict",
+      "back": "func NewReaderDict(r io.Reader, dict []byte) io.ReadCloser\n\nNewReaderDict is like NewReader but initializes the reader with a preset dictionary."
+    },
+    {
+      "front": "compress/flate.NewWriter",
+      "back": "func NewWriter(w io.Writer, level int) (*Writer, error)\n\nNewWriter returns a new Writer compressing data at the given level."
+    },
+    {
+      "front": "compress/flate.NewWriterDict",
+      "back": "func NewWriterDict(w io.Writer, level int, dict []byte) (*Writer, error)\n\nNewWriterDict is like NewWriter but initializes the new Writer with a preset dictionary."
+    },
+    {
+      "front": "compress/gzip.NewReader",
+      "back": "func NewReader(r io.Reader) (*Reader, error)\n\nNewReader creates a new Reader reading the given reader."
+    },
+    {
+      "front": "compress/gzip.NewWriter",
+      "back": "func NewWriter(w io.Writer) *Writer\n\nNewWriter returns a new Writer."
+    },
+    {
+      "front": "compress/gzip.NewWriterLevel",
+      "back": "func NewWriterLevel(w io.Writer, level int) (*Writer, error)\n\nNewWriterLevel is like NewWriter but specifies the compression level instead of assuming DefaultCompression."
+    },
+    {
+      "front": "compress/lzw.NewReader",
+      "back": "func NewReader(r io.Reader, order Order, litWidth int) io.ReadCloser\n\nNewReader creates a new io.ReadCloser."
+    },
+    {
+      "front": "compress/lzw.NewWriter",
+      "back": "func NewWriter(w io.Writer, order Order, litWidth int) io.WriteCloser\n\nNewWriter creates a new io.WriteCloser."
+    },
+    {
+      "front": "compress/zlib.NewReader",
+      "back": "func NewReader(r io.Reader) (io.ReadCloser, error)\n\nNewReader creates a new ReadCloser."
+    },
+    {
+      "front": "compress/zlib.NewReaderDict",
+      "back": "func NewReaderDict(r io.Reader, dict []byte) (io.ReadCloser, error)\n\nNewReaderDict is like NewReader but uses a preset dictionary."
+    },
+    {
+      "front": "compress/zlib.NewWriter",
+      "back": "func NewWriter(w io.Writer) *Writer\n\nNewWriter creates a new Writer."
+    },
+    {
+      "front": "compress/zlib.NewWriterLevel",
+      "back": "func NewWriterLevel(w io.Writer, level int) (*Writer, error)\n\nNewWriterLevel is like NewWriter but specifies the compression level instead of assuming DefaultCompression."
+    },
+    {
+      "front": "compress/zlib.NewWriterLevelDict",
+      "back": "func NewWriterLevelDict(w io.Writer, level int, dict []byte) (*Writer, error)\n\nNewWriterLevelDict is like NewWriterLevel but specifies a dictionary to compress with."
+    }
+  ]
+}

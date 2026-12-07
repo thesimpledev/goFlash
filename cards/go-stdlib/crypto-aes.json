@@ -1,9 +1,0 @@
-{
-  "title": "crypto/aes",
-  "cards": [
-    {
-      "front": "crypto/aes.NewCipher",
-      "back": "func NewCipher(key []byte) (cipher.Block, error)\n\nNewCipher creates and returns a new cipher.Block."
-    }
-  ]
-}
